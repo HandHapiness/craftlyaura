@@ -463,8 +463,8 @@ export default function ReviewsPage({ initialSummary, initialReviews }) {
             {t("reviews.writeReview")}
           </h2>
           <p style={{ fontSize: "12.5px", color: isDark ? "#a1a1aa" : "#666", margin: "0 0 18px" }}>
-            For your privacy, only the first two and last two letters of your name appear publicly
-            (for example, <em>Sarah Johnson</em> displays as <strong>Sa***on</strong>). Overall rating is calculated
+            For your privacy, only your first name and last initial appear publicly
+            (for example, <em>Sarah Johnson</em> displays as <strong>Sarah J.</strong>). Overall rating is calculated
             automatically from your three scores below.
           </p>
 

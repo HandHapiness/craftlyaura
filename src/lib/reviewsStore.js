@@ -14,16 +14,15 @@ const BRANCH = "main";
 const shouldUseGitHubStorage = () => Boolean(process.env.VERCEL && process.env.GITHUB_TOKEN);
 
 export function maskReviewerName(rawName) {
-  const clean = String(rawName || "Guest").trim().replace(/\s+/g, " ");
-  if (!clean) return "Cu***er";
-  const compact = clean.replace(/\s+/g, "");
-  if (compact.length <= 2) return `${compact[0]}*`;
-  if (compact.length === 3) return `${compact[0]}*${compact[2]}`;
-  if (compact.length === 4) return `${compact.slice(0, 2)}**`;
-  if (compact.length === 5) return `${compact.slice(0, 2)}**${compact.slice(-1)}`;
-  const firstTwo = clean.slice(0, 2);
-  const lastTwo = clean.slice(-2);
-  return `${firstTwo}***${lastTwo}`;
+  const clean = String(rawName || "").trim().replace(/\s+/g, " ");
+  if (!clean || clean.includes("@")) return "Customer";
+  const parts = clean.split(" ").filter(Boolean);
+  if (parts.length === 1) {
+    return parts[0];
+  }
+  const first = parts[0];
+  const lastInitial = parts[parts.length - 1][0];
+  return lastInitial ? `${first} ${lastInitial.toUpperCase()}.` : first;
 }
 
 export function clampStar(val, fallback = 5) {

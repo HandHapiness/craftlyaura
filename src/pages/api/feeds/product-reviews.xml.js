@@ -68,13 +68,14 @@ export default async function handler(req, res) {
           Math.max(1, Math.round(Number(r.overall) || 5))
         );
         const reviewerDisplay = maskReviewerName(r.name);
+        const isAnon = !reviewerDisplay || reviewerDisplay === "Customer";
         const content = String(r.comment || "").trim();
         if (!content) continue;
 
         reviewEntries.push(`    <review>
       <review_id>${escapeXml(r.id || entryId)}</review_id>
       <reviewer>
-        <name is_anonymous="true">${escapeXml(reviewerDisplay)}</name>
+        <name is_anonymous="${isAnon ? "true" : "false"}">${escapeXml(isAnon ? "Anonymous" : reviewerDisplay)}</name>
       </reviewer>
       <review_timestamp>${escapeXml(ts)}</review_timestamp>
       <content>${escapeXml(content)}</content>
