@@ -88,7 +88,7 @@ export default async function handler(req, res) {
         if (mode === "replace") {
           finalProducts = parsed.products.map((p, i) => ({
             ...p,
-            id: p.id || `hbs-${Date.now()}-${i}`,
+            id: p.id || `ca-${Date.now()}-${i}`,
             status: p.status === "draft" ? "draft" : "active",
             gmcEnabled: p.gmcEnabled === true,
             createdAt: now,
@@ -98,7 +98,7 @@ export default async function handler(req, res) {
         } else if (mode === "append") {
           const incomingEntries = parsed.products.map((p, i) => ({
             ...p,
-            id: p.id || `hbs-${Date.now()}-${i}`,
+            id: p.id || `ca-${Date.now()}-${i}`,
             status: p.status === "draft" ? "draft" : "active",
             gmcEnabled: p.gmcEnabled === true,
             createdAt: now,
@@ -129,7 +129,7 @@ export default async function handler(req, res) {
               finalProducts[matchIdx] = {
                 ...prev,
                 ...incoming,
-                id: prev.id || incoming.id || `hbs-${Date.now()}-${matchIdx}`,
+                id: prev.id || incoming.id || `ca-${Date.now()}-${matchIdx}`,
                 status: incoming.status ? incoming.status : (prev.status || "active"),
                 gmcEnabled: incoming.gmcEnabled !== undefined ? Boolean(incoming.gmcEnabled) : prev.gmcEnabled === true,
                 image_url: incoming.image_url || prev.image_url,
@@ -150,7 +150,7 @@ export default async function handler(req, res) {
             } else {
               newlyAdded.push({
                 ...incoming,
-                id: incoming.id || `hbs-${Date.now()}-${newlyAdded.length}`,
+                id: incoming.id || `ca-${Date.now()}-${newlyAdded.length}`,
                 status: incoming.status === "draft" ? "draft" : "active",
                 gmcEnabled: incoming.gmcEnabled === true,
                 createdAt: now,

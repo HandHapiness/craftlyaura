@@ -57,7 +57,7 @@ export default async function handler(req, res) {
     const host = req.headers.host;
     const proto = req.headers["x-forwarded-proto"] || "https";
     const origin =
-      req.headers.origin || (host ? `${proto}://${host}` : "https://www.handmadebestseller.com");
+      req.headers.origin || (host ? `${proto}://${host}` : "https://www.craftlyaura.com");
 
     const currency = activeCurrency.toLowerCase();
 

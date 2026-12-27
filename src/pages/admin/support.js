@@ -175,7 +175,7 @@ export default function AdminSupportPage() {
   return (
     <AdminLayout>
       <Head>
-        <title>Support &amp; WhatsApp - handmadebestseller</title>
+        <title>Support &amp; WhatsApp - craftlyaura</title>
       </Head>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>

@@ -128,7 +128,7 @@ export default async function handler(req, res) {
       const now = new Date().toISOString();
       const newOrder = {
         id: `ord_${crypto.randomBytes(5).toString("hex")}`,
-        orderNumber: `HBS-${Date.now().toString().slice(-6)}`,
+        orderNumber: `CA-${Date.now().toString().slice(-6)}`,
         customerId: customer.id,
         customerName: customer.name,
         customerEmail: customer.email,

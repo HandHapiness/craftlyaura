@@ -31,7 +31,7 @@ const modalVariants = {
 
 export default function ContactModal({ isOpen, onClose, initialName = "", initialEmail = "" }) {
   const { t, isDark, businessInfo } = useStorefront();
-  const supportEmail = businessInfo?.email || "contact@handmadebestseller.com";
+  const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
   const addressDisplay = [
     businessInfo?.postalAddress,

@@ -80,7 +80,7 @@ export default function AdminLoginPage() {
   return (
     <>
       <Head>
-        <title>Admin Login - handmadebestseller</title>
+        <title>Admin Login - craftlyaura</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
       <div style={{

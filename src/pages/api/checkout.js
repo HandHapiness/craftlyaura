@@ -174,7 +174,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Title and valid price are required." });
     }
 
-    const orderNumber = `HBS-${Date.now().toString().slice(-6)}`;
+    const orderNumber = `CA-${Date.now().toString().slice(-6)}`;
     const first = rawItems[0] || {};
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],

@@ -246,7 +246,7 @@ export default async function handler(req, res) {
     const branding = sanitizeBranding(contentWrap?.content?.header);
     const gmc = rt.gmc || {};
     const seo = rt.seo || {};
-    const baseUrl = String(seo.canonicalBaseUrl || "https://www.handmadebestseller.com").replace(/\/+$/, "");
+    const baseUrl = String(seo.canonicalBaseUrl || "https://www.craftlyaura.com").replace(/\/+$/, "");
     const currency = String(gmc.currency || "USD").toUpperCase();
 
     const gmcCountry = String(gmc.targetCountry || "US").toUpperCase().slice(0, 2);
@@ -270,7 +270,7 @@ export default async function handler(req, res) {
       })
       .map((p, idx) => {
         const numPrice = parsePriceNumber(p.price);
-        const id = String(p.sku || p.id || `HBS-ITEM-${idx + 1}`).trim();
+        const id = String(p.sku || p.id || `CA-ITEM-${idx + 1}`).trim();
         const price = `${numPrice.toFixed(2)} ${currency}`;
         const image = String(p.image_url).startsWith("http")
           ? p.image_url
@@ -308,7 +308,7 @@ export default async function handler(req, res) {
 ${additionalImgs.map((u) => `      <g:additional_image_link>${escapeXml(u)}</g:additional_image_link>`).join("\n")}
       <g:availability>in_stock</g:availability>
       <g:price>${escapeXml(price)}</g:price>
-      <g:brand>${escapeXml(replaceBrandText(gmc.defaultBrand || branding.brandCompactName || "HandmadeBestSeller", branding))}</g:brand>
+      <g:brand>${escapeXml(replaceBrandText(gmc.defaultBrand || branding.brandCompactName || "CraftlyAura", branding))}</g:brand>
       <g:condition>${escapeXml(gmc.defaultCondition || "new")}</g:condition>
       <g:identifier_exists>false</g:identifier_exists>
       <g:google_product_category>${escapeXml(info.category)}</g:google_product_category>

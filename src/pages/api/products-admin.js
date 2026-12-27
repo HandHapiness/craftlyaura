@@ -68,8 +68,8 @@ export default async function handler(req, res) {
             return img.includes('/images/uploads/') ? '/images/uploads/' + img.split('/images/uploads/')[1] : img;
         });
         const newShoeItem = {
-            id: product.slug || `hbs-${Date.now()}`,
-            sku: product.variants?.[0]?.sku || `HBS-${Date.now()}`,
+            id: product.slug || `ca-${Date.now()}`,
+            sku: product.variants?.[0]?.sku || `CA-${Date.now()}`,
             title: product.title,
             name: product.title,
             price: Number(product.price || 0),

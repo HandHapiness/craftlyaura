@@ -7,12 +7,15 @@ const IMAGEKIT_PREFIX = "https://ik.imagekit.io/76nq6a6sq";
 function isProdHost() {
   if (typeof window === "undefined") return false;
   const host = String(window.location.hostname || "").toLowerCase();
-  return host === "www.handmadebestseller.com" || host === "handmadebestseller.com";
+  return (
+    host === "www.craftlyaura.com" ||
+    host === "craftlyaura.com"
+  );
 }
 
 /**
  * Resolves product/asset image URLs safely for both preview hosts and production:
- * - On handmadebestseller.com, uses ImageKit WebP optimization for local paths.
+ * - On craftlyaura.com, uses ImageKit WebP optimization for local paths.
  * - On preview/localhost hosts, serves local /images/... & /bags/... files directly
  *   from Next.js /public so newly renamed or uploaded images always load locally.
  */
@@ -31,18 +34,21 @@ export function resolveProductTextureUrl(url) {
     return clean;
   }
 
+  const isBrandHost =
+    clean.includes("craftlyaura.com") || clean.includes("handmadebestseller.com");
+
   if (
     clean.startsWith("/api/") ||
     clean.includes("ik.imagekit.io") ||
     clean.includes("cdn.faire.com") ||
-    (clean.startsWith("http") && !clean.includes("handmadebestseller.com"))
+    (clean.startsWith("http") && !isBrandHost)
   ) {
     return clean;
   }
 
   const cleanPath = clean
-    .replace(/^https?:\/\/www\.handmadebestseller\.com/i, "")
-    .replace(/^https?:\/\/handmadebestseller\.com/i, "");
+    .replace(/^https?:\/\/(?:www\.)?craftlyaura\.com/i, "")
+    .replace(/^https?:\/\/(?:www\.)?handmadebestseller\.com/i, "");
   const formattedPath = cleanPath.startsWith("/") ? cleanPath : "/" + cleanPath;
 
   if (!isProdHost()) {
@@ -58,10 +64,10 @@ export function getFallbackOriginPath(url) {
     const stripped = clean.slice(IMAGEKIT_PREFIX.length).split("?")[0];
     return stripped.startsWith("/") ? stripped : "/" + stripped;
   }
-  if (clean.includes("handmadebestseller.com/")) {
+  if (clean.includes("craftlyaura.com/") || clean.includes("handmadebestseller.com/")) {
     const stripped = clean
-      .replace(/^https?:\/\/www\.handmadebestseller\.com/i, "")
-      .replace(/^https?:\/\/handmadebestseller\.com/i, "");
+      .replace(/^https?:\/\/(?:www\.)?craftlyaura\.com/i, "")
+      .replace(/^https?:\/\/(?:www\.)?handmadebestseller\.com/i, "");
     return stripped.startsWith("/") ? stripped : "/" + stripped;
   }
   return "";

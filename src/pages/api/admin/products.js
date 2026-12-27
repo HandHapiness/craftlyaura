@@ -124,9 +124,9 @@ export default async function handler(req, res) {
         }
 
         const now = new Date().toISOString();
-        const autoSku = `HBS-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+        const autoSku = `CA-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
         const newProduct = {
-          id: product.id || `hbs-${Date.now()}-${Math.round(Math.random() * 1000)}`,
+          id: product.id || `ca-${Date.now()}-${Math.round(Math.random() * 1000)}`,
           title: String(product.title).trim(),
           sku: product.sku && String(product.sku).trim() ? String(product.sku).trim() : autoSku,
           price: normalizePrice(product.price),

@@ -80,7 +80,7 @@ export default function AdminDashboard() {
   return (
     <AdminLayout>
       <Head>
-        <title>Dashboard Overview - handmadebestseller</title>
+        <title>Dashboard Overview - craftlyaura</title>
       </Head>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>

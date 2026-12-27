@@ -99,8 +99,8 @@ export default function AdminIntegrationsPage() {
     secure: false,
     username: "",
     password: "",
-    fromName: "HandmadeBestSeller",
-    fromEmail: "contact@handmadebestseller.com",
+    fromName: "CraftlyAura",
+    fromEmail: "contact@craftlyaura.com",
     adminEmails: [],
   });
   const [newAdminEmail, setNewAdminEmail] = useState("");
@@ -125,7 +125,7 @@ export default function AdminIntegrationsPage() {
     autoPostOnCreate: false,
     boardId: "",
     accessToken: "",
-    baseUrl: "https://www.handmadebestseller.com",
+    baseUrl: "https://www.craftlyaura.com",
   });
 
   const [seo, setSeo] = useState({
@@ -136,15 +136,15 @@ export default function AdminIntegrationsPage() {
     h1: "",
     h2: "",
     h3: "",
-    canonicalBaseUrl: "https://www.handmadebestseller.com",
+    canonicalBaseUrl: "https://www.craftlyaura.com",
     ogImage: "/logo.jpg",
     aiSummary: "",
     faqs: [],
   });
 
   const [businessInfo, setBusinessInfo] = useState({
-    legalName: "HandmadeBestSeller",
-    email: "contact@handmadebestseller.com",
+    legalName: "CraftlyAura",
+    email: "contact@craftlyaura.com",
     phone: "",
     postalAddress: "",
     city: "",
@@ -165,7 +165,7 @@ export default function AdminIntegrationsPage() {
 
   const [gmc, setGmc] = useState({
     enabled: true,
-    defaultBrand: "HandmadeBestSeller",
+    defaultBrand: "CraftlyAura",
     defaultCondition: "new",
     defaultGoogleCategory: "Apparel & Accessories > Shoes",
     currency: "USD",
@@ -204,8 +204,8 @@ export default function AdminIntegrationsPage() {
       secure: Boolean(s.smtp?.secure),
       username: s.smtp?.username || "",
       password: "",
-      fromName: s.smtp?.fromName || "HandmadeBestSeller",
-      fromEmail: s.smtp?.fromEmail || "contact@handmadebestseller.com",
+      fromName: s.smtp?.fromName || "CraftlyAura",
+      fromEmail: s.smtp?.fromEmail || "contact@craftlyaura.com",
       adminEmails: Array.isArray(s.smtp?.adminEmails) ? s.smtp.adminEmails : [],
     });
     setTelegram({
@@ -225,7 +225,7 @@ export default function AdminIntegrationsPage() {
       autoPostOnCreate: Boolean(s.pinterest?.autoPostOnCreate),
       boardId: s.pinterest?.boardId || "",
       accessToken: "",
-      baseUrl: s.pinterest?.baseUrl || "https://www.handmadebestseller.com",
+      baseUrl: s.pinterest?.baseUrl || "https://www.craftlyaura.com",
     });
     setSeo({
       siteTitle: s.seo?.siteTitle || "",
@@ -235,14 +235,14 @@ export default function AdminIntegrationsPage() {
       h1: s.seo?.h1 || "",
       h2: s.seo?.h2 || "",
       h3: s.seo?.h3 || "",
-      canonicalBaseUrl: s.seo?.canonicalBaseUrl || "https://www.handmadebestseller.com",
+      canonicalBaseUrl: s.seo?.canonicalBaseUrl || "https://www.craftlyaura.com",
       ogImage: s.seo?.ogImage || "/logo.jpg",
       aiSummary: s.seo?.aiSummary || "",
       faqs: Array.isArray(s.seo?.faqs) ? s.seo.faqs : [],
     });
     setBusinessInfo({
-      legalName: s.businessInfo?.legalName || "HandmadeBestSeller",
-      email: s.businessInfo?.email || "contact@handmadebestseller.com",
+      legalName: s.businessInfo?.legalName || "CraftlyAura",
+      email: s.businessInfo?.email || "contact@craftlyaura.com",
       phone: s.businessInfo?.phone || "",
       postalAddress: s.businessInfo?.postalAddress || "",
       city: s.businessInfo?.city || "",
@@ -261,7 +261,7 @@ export default function AdminIntegrationsPage() {
     });
     setGmc({
       enabled: Boolean(s.gmc?.enabled),
-      defaultBrand: s.gmc?.defaultBrand || "HandmadeBestSeller",
+      defaultBrand: s.gmc?.defaultBrand || "CraftlyAura",
       defaultCondition: s.gmc?.defaultCondition || "new",
       defaultGoogleCategory: s.gmc?.defaultGoogleCategory || "Apparel & Accessories > Shoes",
       currency: s.gmc?.currency || "USD",
@@ -479,7 +479,7 @@ export default function AdminIntegrationsPage() {
   const originBase =
     typeof window !== "undefined"
       ? window.location.origin
-      : seo.canonicalBaseUrl || "https://www.handmadebestseller.com";
+      : seo.canonicalBaseUrl || "https://www.craftlyaura.com";
 
   return (
     <AdminLayout>
@@ -870,7 +870,7 @@ export default function AdminIntegrationsPage() {
                         value={newAdminEmail}
                         onChange={(e) => setNewAdminEmail(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addAdminEmail())}
-                        placeholder="team@handmadebestseller.com"
+                        placeholder="team@craftlyaura.com"
                         style={{ ...inputStyle, flex: 1, minWidth: "220px" }}
                       />
                       <button type="button" onClick={addAdminEmail} style={btnSecondary}>
@@ -1135,7 +1135,7 @@ export default function AdminIntegrationsPage() {
                           type="text"
                           value={seo.canonicalBaseUrl}
                           onChange={(e) => setSeo((p) => ({ ...p, canonicalBaseUrl: e.target.value }))}
-                          placeholder="https://www.handmadebestseller.com"
+                          placeholder="https://www.craftlyaura.com"
                           style={inputStyle}
                         />
                       </div>
@@ -1229,7 +1229,7 @@ export default function AdminIntegrationsPage() {
                         type="text"
                         value={businessInfo.legalName}
                         onChange={(e) => setBusinessInfo((p) => ({ ...p, legalName: e.target.value }))}
-                        placeholder="HandmadeBestSeller"
+                        placeholder="CraftlyAura"
                         style={inputStyle}
                       />
                     </div>
@@ -1239,7 +1239,7 @@ export default function AdminIntegrationsPage() {
                         type="email"
                         value={businessInfo.email}
                         onChange={(e) => setBusinessInfo((p) => ({ ...p, email: e.target.value }))}
-                        placeholder="contact@handmadebestseller.com"
+                        placeholder="contact@craftlyaura.com"
                         style={inputStyle}
                       />
                     </div>
@@ -1637,7 +1637,7 @@ export default function AdminIntegrationsPage() {
                           type="text"
                           value={pinterest.baseUrl}
                           onChange={(e) => setPinterest((p) => ({ ...p, baseUrl: e.target.value }))}
-                          placeholder="https://www.handmadebestseller.com"
+                          placeholder="https://www.craftlyaura.com"
                           style={inputStyle}
                         />
                       </div>

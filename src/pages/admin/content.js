@@ -502,7 +502,7 @@ export default function AdminContent() {
   return (
     <AdminLayout>
       <Head>
-        <title>Website Editor - handmadebestseller</title>
+        <title>Website Editor - craftlyaura</title>
       </Head>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -1660,7 +1660,7 @@ export default function AdminContent() {
                   type="text"
                   value={content.header.brandFullName ?? ""}
                   onChange={(e) => handleHeaderChange("brandFullName", e.target.value)}
-                  placeholder="Handmade Best Seller"
+                  placeholder="Craftly Aura"
                   style={inputStyle}
                 />
                 <span style={{ fontSize: "11px", color: "#888", marginTop: "4px" }}>
@@ -1693,7 +1693,7 @@ export default function AdminContent() {
                   type="text"
                   value={content.header.brandCompactName ?? ""}
                   onChange={(e) => handleHeaderChange("brandCompactName", e.target.value)}
-                  placeholder="HandmadeBestSeller"
+                  placeholder="CraftlyAura"
                   style={inputStyle}
                 />
                 <span style={{ fontSize: "11px", color: "#888", marginTop: "4px" }}>

@@ -3,7 +3,7 @@ import { getRuntimeIntegrations } from "@/lib/integrationsStore";
 
 export default async function handler(req, res) {
   const rt = await getRuntimeIntegrations();
-  const baseUrl = String(rt.seo?.canonicalBaseUrl || "https://www.handmadebestseller.com").replace(/\/+$/, "");
+  const baseUrl = String(rt.seo?.canonicalBaseUrl || "https://www.craftlyaura.com").replace(/\/+$/, "");
 
   const txt = `User-agent: *
 Allow: /

@@ -1,7 +1,7 @@
 [
   {
     "id": "ord_a8b3db82bdd2",
-    "orderNumber": "HBS-356880-391",
+    "orderNumber": "CA-356880-391",
     "customerId": "cust_dbe98b2125bf",
     "customerName": "SOufiane Belgana",
     "customerEmail": "sbelgana@gmail.com",
@@ -11,10 +11,10 @@
     "minOrderApplied": 100,
     "items": [
       {
-        "key": "hbs20261220-002",
+        "key": "ca20261220-002",
         "title": "Handcrafted Leather Woven Duffle Bag | 3 Sizes",
-        "sku": "HBS20261220-002",
-        "image_url": "https://ik.imagekit.io/76nq6a6sq/images/uploads/handcrafted-leather-woven-duffle-bag-3-sizes-1797793205653-25zwt7-hbs-main.png?tr=w-800,f-webp,q-80",
+        "sku": "CA20261220-002",
+        "image_url": "/images/uploads/handcrafted-leather-woven-duffle-bag-3-sizes-1797793205653-25zwt7-CA-main.png",
         "product_url": "",
         "brand": "Moroccan Bags",
         "qty": 2,
@@ -24,10 +24,10 @@
         "lineTotal": 63.5
       },
       {
-        "key": "hbs202701969",
+        "key": "ca202701969",
         "title": "Handwoven Moroccan Floral Straw Tote Pastel Blue Trim",
-        "sku": "HBS202701969",
-        "image_url": "https://ik.imagekit.io/76nq6a6sq/images/uploads/main-images-1797876712039-jfsc9e-product-7579.png?tr=w-800,f-webp,q-80",
+        "sku": "CA202701969",
+        "image_url": "/images/uploads/main-images-1797876712039-jfsc9e-product-7579-CA.png",
         "product_url": "https://www.faire.com/product/p_56663ftup8",
         "brand": "Moroccan Bags",
         "qty": 3,
@@ -50,19 +50,19 @@
   },
   {
     "id": "ord_9b5fccdeee14",
-    "orderNumber": "HBS-400729-534",
+    "orderNumber": "CA-400729-534",
     "customerId": "cust_6418257fe166",
     "customerName": "soufiane belgana",
-    "customerEmail": "contact@handmadebestseller.com",
+    "customerEmail": "contact@craftlyaura.com",
     "businessName": "",
     "orderType": "wholesale",
     "promoApplied": true,
     "minOrderApplied": 100,
     "items": [
       {
-        "key": "hbs20261217-001",
+        "key": "ca20261217-001",
         "title": "Handmade Moroccan Embroidered Straw Tote Bag flowers",
-        "sku": "HBS20261217-001",
+        "sku": "CA20261217-001",
         "image_url": "https://cdn.faire.com/fastly/db953aa9044481d444695bbe68c89c08a4fa94b82681506c667b78311bf021d0.jpeg",
         "product_url": "https://www.faire.com/product/p_f89yu9bjsd",
         "brand": "Moroccan Bags",

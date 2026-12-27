@@ -80,7 +80,7 @@ export default function AdminOrdersPage() {
   return (
     <AdminLayout>
       <Head>
-        <title>Orders &amp; Tracking - handmadebestseller</title>
+        <title>Orders &amp; Tracking - craftlyaura</title>
       </Head>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>

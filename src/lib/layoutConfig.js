@@ -22,7 +22,7 @@ export const LAYOUT_ITEMS = [
   },
   {
     key: "brand",
-    label: "Handmade Best Seller",
+    label: "Craftly Aura",
     desc: "Cinzel brand wordmark",
     shortLabel: "Brand Title",
     defaultSlot: "top-center",

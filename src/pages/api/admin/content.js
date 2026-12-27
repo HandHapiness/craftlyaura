@@ -52,7 +52,7 @@ const DEFAULT_CONTENT = {
   buttonColors: { ...DEFAULT_BUTTON_COLORS },
   preferences: { ...DEFAULT_PREFERENCES },
   footer: {
-    copyright: "© 2026 handmadebestseller. All rights reserved.",
+    copyright: "© 2026 craftlyaura. All rights reserved.",
     links: [
       { label: "About", url: "#" },
       { label: "Shipping", url: "#" },

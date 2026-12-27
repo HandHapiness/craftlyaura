@@ -1,8 +1,8 @@
 // src/lib/branding.js
 // Single source of truth for dynamic store branding (spaced name, compact name, and light/dark logos).
 
-export const DEFAULT_BRAND_NAME = "Handmade Best Seller";
-export const DEFAULT_BRAND_NAME_COMPACT = "HandmadeBestSeller";
+export const DEFAULT_BRAND_NAME = "Craftly Aura";
+export const DEFAULT_BRAND_NAME_COMPACT = "CraftlyAura";
 export const DEFAULT_LOGO_URL = "/logo.jpg";
 
 /**
@@ -38,7 +38,7 @@ export function sanitizeBranding(header) {
 
 /**
  * Splits a compact CamelCase brand name into [primary, secondary] for styled header wordmarks
- * (e.g. "HandmadeBestSeller" -> ["Handmade", "BestSeller"], "AtlasCraft" -> ["Atlas", "Craft"]).
+ * (e.g. "CraftlyAura" -> ["Craftly", "Aura"], "AtlasCraft" -> ["Atlas", "Craft"]).
  */
 export function splitCompactBrand(compactName) {
   const clean = String(compactName || DEFAULT_BRAND_NAME_COMPACT).trim();
@@ -50,8 +50,8 @@ export function splitCompactBrand(compactName) {
 }
 
 /**
- * Replaces display occurrences of the default brand name ("Handmade Best Seller",
- * "HandmadeBestSeller", uppercase/lowercase variants) inside plain text strings
+ * Replaces display occurrences of the brand name ("Craftly Aura", "CraftlyAura",
+ * and legacy "Handmade Best Seller" / "HandmadeBestSeller" variants) inside plain text strings
  * WITHOUT modifying URLs, domain names, or email addresses.
  */
 export function replaceBrandText(input, branding) {
@@ -70,9 +70,16 @@ export function replaceBrandText(input, branding) {
 
   let out = protectedText;
   // Spaced variants -> brandFullName
+  out = out.replace(/CRAFTLY\s+AURA/g, brandFullName.toUpperCase());
+  out = out.replace(/Craftly\s+Aura/gi, brandFullName);
   out = out.replace(/HANDMADE\s+BEST\s+SELLER/g, brandFullName.toUpperCase());
   out = out.replace(/Handmade\s+Best\s+Seller/gi, brandFullName);
   // Compact variants -> brandCompactName
+  out = out.replace(/CRAFTLYAURA/g, brandCompactName.toUpperCase());
+  out = out.replace(/craftlyaura/gi, (m) => {
+    if (m === m.toUpperCase()) return brandCompactName.toUpperCase();
+    return brandCompactName;
+  });
   out = out.replace(/HANDMADEBESTSELLER/g, brandCompactName.toUpperCase());
   out = out.replace(/handmadebestseller/gi, (m) => {
     if (m === m.toUpperCase()) return brandCompactName.toUpperCase();

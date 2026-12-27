@@ -65,7 +65,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
     .map(([key, label]) => ({ key, label, url: String(socialLinks[key] || "").trim() }))
     .filter((s) => s.url.startsWith("https://") || s.url.startsWith("http://"));
 
-  const supportEmail = businessInfo?.email || "contact@handmadebestseller.com";
+  const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
   const ukAddressParts = [
     businessInfo?.postalAddress,
@@ -77,7 +77,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
     .filter(Boolean);
   const ukAddressDisplay = ukAddressParts.join(", ") || "United Kingdom";
   const cleanPath = String(router.pathname || "/").split("?")[0];
-  const canonicalUrl = `https://www.handmadebestseller.com${cleanPath === "/" ? "/" : cleanPath}`;
+  const canonicalUrl = `https://www.craftlyaura.com${cleanPath === "/" ? "/" : cleanPath}`;
   const fullPageTitle = `${replaceBrand(title)} - ${brandNameCompact}`;
 
   return (
@@ -92,7 +92,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
         <meta property="og:title" content={fullPageTitle} />
         <meta property="og:description" content={safeSubtitle} />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:image" content="https://www.handmadebestseller.com/logo.jpg" />
+        <meta property="og:image" content="https://www.craftlyaura.com/logo.jpg" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={fullPageTitle} />
         <meta name="twitter:description" content={safeSubtitle} />
@@ -399,7 +399,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                 ))
               ) : (
                 <a
-                  href="https://instagram.com/handmadebestseller"
+                  href="https://instagram.com/craftlyaura"
                   target="_blank"
                   rel="noreferrer noopener"
                   style={{ color: isDark ? "#a1a1aa" : "#555", textDecoration: "none" }}

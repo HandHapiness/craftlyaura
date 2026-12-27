@@ -263,13 +263,13 @@ export default function AdminProducts() {
     ];
     const sampleRow = [
       "Handmade Leather Sandal - Tan",
-      "HBS-001",
+      "CA-001",
       "$79",
       "100% handmade Moroccan leather sandal. Available sizes: Small, Medium, Large.",
       "https://example.com/images/main.jpg",
       "https://example.com/images/g1.jpg|https://example.com/images/g2.jpg",
       "Moroccan Footwear",
-      "https://example.com/product/hbs-001",
+      "https://example.com/product/ca-001",
       "brown",
       "#8b5a2b",
       "Large",
@@ -282,7 +282,7 @@ export default function AdminProducts() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "handmadebestseller-products-template.csv";
+    link.download = "craftlyaura-products-template.csv";
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -702,7 +702,7 @@ export default function AdminProducts() {
   return (
     <AdminLayout>
       <Head>
-        <title>Manage Products - handmadebestseller</title>
+        <title>Manage Products - craftlyaura</title>
       </Head>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "20px", paddingBottom: selectedIndices.length > 0 ? "80px" : "0" }}>
@@ -1588,7 +1588,7 @@ export default function AdminProducts() {
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <label style={{ fontSize: "12px", color: "#aaa" }}>SKU</label>
-                  <input type="text" value={sku} onChange={(e) => setSku(e.target.value)} placeholder="HBS-001" style={inputStyle} />
+                  <input type="text" value={sku} onChange={(e) => setSku(e.target.value)} placeholder="CA-001" style={inputStyle} />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <label style={{ fontSize: "12px", color: "#aaa" }}>Price (e.g. $86) *</label>

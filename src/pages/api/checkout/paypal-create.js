@@ -84,7 +84,7 @@ export default async function handler(req, res) {
     const protocol = req.headers["x-forwarded-proto"] || "http";
     const host = req.headers.host;
     const origin = `${protocol}://${host}`;
-    const orderNumber = `HBS-${Date.now().toString().slice(-6)}`;
+    const orderNumber = `CA-${Date.now().toString().slice(-6)}`;
     const now = new Date().toISOString();
 
     const ppOrder = await createPayPalOrder({

@@ -490,7 +490,7 @@ export function UnifiedControlBar({
     String(url || "")
       .trim()
       .replace(/^https?:\/\/ik\.imagekit\.io\/[^/]+/i, "")
-      .replace(/^https?:\/\/(?:www\.)?handmadebestseller\.com/i, "")
+      .replace(/^https?:\/\/(?:www\.)?(?:craftlyaura|handmadebestseller)\.com/i, "")
       .split("?")[0]
       .split("#")[0]
       .replace(/\/+$/, "")

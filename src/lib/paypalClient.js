@@ -94,7 +94,7 @@ export async function createPayPalOrder({
       intent: "CAPTURE",
       purchase_units: [
         {
-          reference_id: String(referenceId || "hbs-order").slice(0, 120),
+          reference_id: String(referenceId || "ca-order").slice(0, 120),
           description: String(description || `${branding.brandCompactName} Order`).slice(0, 120),
           amount: {
             currency_code: finalCurrency,

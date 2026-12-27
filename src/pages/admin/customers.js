@@ -61,7 +61,7 @@ export default function AdminCustomersPage() {
   return (
     <AdminLayout>
       <Head>
-        <title>Customers - handmadebestseller</title>
+        <title>Customers - craftlyaura</title>
       </Head>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>

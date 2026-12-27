@@ -21,14 +21,14 @@ function formatEmailWrapper(title, bodyHtml) {
 <body style="margin:0;padding:24px;background:#f4f2ef;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1a1a1a;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e7e2dc;">
     <div style="background:#3b2314;color:#ffffff;padding:22px 26px;">
-      <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;opacity:0.8;">HandmadeBestSeller</div>
+      <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;opacity:0.8;">CraftlyAura</div>
       <h1 style="margin:6px 0 0;font-size:20px;font-weight:700;line-height:1.3;">${escapeHtml(title)}</h1>
     </div>
     <div style="padding:24px 26px;font-size:14px;line-height:1.65;color:#2b2b2b;">
       ${bodyHtml}
     </div>
     <div style="padding:16px 26px;background:#faf8f5;border-top:1px solid #eee7df;font-size:12px;color:#777;">
-      HandmadeBestSeller · Handcrafted in Marrakech, Morocco · <a href="mailto:contact@handmadebestseller.com" style="color:#3b2314;">contact@handmadebestseller.com</a>
+      CraftlyAura · Handcrafted in Marrakech, Morocco · <a href="mailto:contact@craftlyaura.com" style="color:#3b2314;">contact@craftlyaura.com</a>
     </div>
   </div>
 </body>
@@ -186,7 +186,7 @@ export async function notifyOrderReceived(order) {
     const html = formatEmailWrapper(
       `We Received Your Order (${order.orderNumber})`,
       `<p>Hi ${escapeHtml(order.customerName || "there")},</p>
-       <p>Thank you for shopping with <strong>HandmadeBestSeller</strong>. We have received your order and are waiting to confirm your payment.</p>
+       <p>Thank you for shopping with <strong>CraftlyAura</strong>. We have received your order and are waiting to confirm your payment.</p>
        <p style="background:#faf6f1;padding:12px 14px;border-radius:10px;border:1px solid #e6dacd;">
          <strong>Order Number:</strong> ${escapeHtml(order.orderNumber)}<br/>
          <strong>Total:</strong> ${escapeHtml(order.currency || "USD")} ${Number(order.subtotal || 0).toFixed(2)}<br/>
@@ -198,7 +198,7 @@ export async function notifyOrderReceived(order) {
     tasks.push(
       sendEmail({
         to: order.customerEmail,
-        subject: `Order Received — ${order.orderNumber} | HandmadeBestSeller`,
+        subject: `Order Received — ${order.orderNumber} | CraftlyAura`,
         html,
         text: `Hi ${order.customerName || "there"}, we received your order ${order.orderNumber} and are waiting to confirm payment. Total: ${order.currency || "USD"} ${Number(order.subtotal || 0).toFixed(2)}.`,
       })
@@ -240,7 +240,7 @@ export async function notifyPaymentConfirmed(order) {
     tasks.push(
       sendEmail({
         to: order.customerEmail,
-        subject: `Payment Confirmed — ${order.orderNumber} | HandmadeBestSeller`,
+        subject: `Payment Confirmed — ${order.orderNumber} | CraftlyAura`,
         html,
         text: `Your payment for order ${order.orderNumber} has been confirmed. Amount: ${order.currency || "USD"} ${Number(order.subtotal || 0).toFixed(2)}.`,
       })
@@ -297,7 +297,7 @@ export async function notifySupportReply(msg, replyText) {
     to: msg.customerEmail,
     subject: `Reply to your message: ${msg.subject || "Support Request"}`,
     html,
-    text: `Reply from ${msg.agentName || "HandmadeBestSeller"}:\n\n${replyText}`,
+    text: `Reply from ${msg.agentName || "CraftlyAura"}:\n\n${replyText}`,
   });
 }
 
@@ -324,7 +324,7 @@ export async function notifyPartnerInquiry(inquiry) {
     const html = formatEmailWrapper(
       "We Received Your Partner Request",
       `<p>Hi ${escapeHtml(inquiry.name)},</p>
-       <p>Thank you for reaching out about partnering with <strong>HandmadeBestSeller</strong>. We have received your message and will reply within <strong>48 hours maximum</strong>.</p>
+       <p>Thank you for reaching out about partnering with <strong>CraftlyAura</strong>. We have received your message and will reply within <strong>48 hours maximum</strong>.</p>
        <p style="background:#faf6f1;padding:12px 14px;border-radius:10px;border:1px solid #e6dacd;">
          <strong>Request Type:</strong> ${escapeHtml(inquiry.requestType)}<br/>
          <strong>Message:</strong><br/>
@@ -334,7 +334,7 @@ export async function notifyPartnerInquiry(inquiry) {
     tasks.push(
       sendEmail({
         to: inquiry.email,
-        subject: "We received your Partner Inquiry — HandmadeBestSeller",
+        subject: "We received your Partner Inquiry — CraftlyAura",
         html,
         text: `Hi ${inquiry.name}, we received your partner inquiry and will respond within 48 hours maximum.`,
       })

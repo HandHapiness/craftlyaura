@@ -16,7 +16,7 @@ export default async function handler(req, res) {
     getRuntimeIntegrations(),
     getProductsLive().catch(() => ({ products: [] })),
   ]);
-  const baseUrl = String(rt.seo?.canonicalBaseUrl || "https://www.handmadebestseller.com").replace(/\/+$/, "");
+  const baseUrl = String(rt.seo?.canonicalBaseUrl || "https://www.craftlyaura.com").replace(/\/+$/, "");
   const today = new Date().toISOString().split("T")[0];
 
   const routes = [

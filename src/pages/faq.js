@@ -23,7 +23,7 @@ export default function FaqPage() {
   const [search, setSearch] = useState("");
   const [openIdx, setOpenIdx] = useState(0);
 
-  const supportEmail = businessInfo?.email || "contact@handmadebestseller.com";
+  const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
   const flatShipping = Number.isFinite(Number(gmcShipping?.shippingPrice)) ? Number(gmcShipping.shippingPrice) : 15;
   const minTransit = Number.isFinite(Number(gmcShipping?.minTransitDays)) ? Number(gmcShipping.minTransitDays) : 3;
@@ -33,8 +33,8 @@ export default function FaqPage() {
     () => [
       {
         category: "About & Quality",
-        q: "Who is HandmadeBestSeller and where are your products made?",
-        a: "Established in 2018 and based in the United Kingdom, HandmadeBestSeller partners directly with skilled artisans in Marrakech, Morocco. Every leather sandal, babouche slipper, woven straw tote bag, palm leaf basket, and seagrass tray is handcrafted in small batches using eco-friendly, natural materials.",
+        q: "Who is CraftlyAura and where are your products made?",
+        a: "Established in 2018 and based in the United Kingdom, CraftlyAura partners directly with skilled artisans in Marrakech, Morocco. Every leather sandal, babouche slipper, woven straw tote bag, palm leaf basket, and seagrass tray is handcrafted in small batches using eco-friendly, natural materials.",
       },
       {
         category: "About & Quality",
@@ -48,7 +48,7 @@ export default function FaqPage() {
       },
       {
         category: "Photos & Branding",
-        q: "Will my order arrive with the HandmadeBestSeller website logo on it?",
+        q: "Will my order arrive with the CraftlyAura website logo on it?",
         a: "No. All physical products ship clean and unbranded — with zero website logo or watermark — making them ready for personal gifting or direct display inside your own boutique.",
       },
       {
@@ -103,7 +103,7 @@ export default function FaqPage() {
       },
       {
         category: "Wholesale & Partners",
-        q: "How do returns and refunds work on HandmadeBestSeller?",
+        q: "How do returns and refunds work on CraftlyAura?",
         a: `Unused, eligible items ordered directly on this website may be requested for return within 14 days of delivery by emailing ${supportEmail} with your order number. Original outbound shipping fees are non-refundable once dispatched, and customized or bulk wholesale reorders are non-returnable unless damaged or defective on arrival.`,
       },
       {
@@ -113,7 +113,7 @@ export default function FaqPage() {
       },
       {
         category: "Payments & Security",
-        q: "Are my card details stored on HandmadeBestSeller servers?",
+        q: "Are my card details stored on CraftlyAura servers?",
         a: "Never. Full credit/debit card numbers and CVV codes never touch our servers. Even when you save a payment method inside your Account tab, it is vaulted directly by Stripe and only the card brand and last 4 digits are displayed.",
       },
       {

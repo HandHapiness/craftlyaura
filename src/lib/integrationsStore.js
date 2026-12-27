@@ -34,8 +34,8 @@ export const DEFAULT_INTEGRATIONS = {
     secure: false,
     username: "",
     password: "",
-    fromName: "HandmadeBestSeller",
-    fromEmail: "contact@handmadebestseller.com",
+    fromName: "CraftlyAura",
+    fromEmail: "contact@craftlyaura.com",
     adminEmails: [],
   },
   telegram: {
@@ -55,10 +55,10 @@ export const DEFAULT_INTEGRATIONS = {
     autoPostOnCreate: false,
     boardId: "",
     accessToken: "",
-    baseUrl: "https://www.handmadebestseller.com",
+    baseUrl: "https://www.craftlyaura.com",
   },
   seo: {
-    siteTitle: "Handmade Best Seller – Moroccan Leather Sandals, Bags & Decor",
+    siteTitle: "Craftly Aura – Moroccan Leather Sandals, Bags & Decor",
     metaDescription:
       "Shop handcrafted Moroccan leather sandals, woven palm bags, and artisan home decor direct from Marrakech. Worldwide shipping & wholesale 50% off.",
     shortTailKeywords:
@@ -68,10 +68,10 @@ export const DEFAULT_INTEGRATIONS = {
     h1: "Handmade Moroccan Leather Sandals, Bags & Artisan Decor",
     h2: "Ethically Crafted in Marrakech — Retail & 50% Off Wholesale",
     h3: "Direct Worldwide Shipping via DHL & FedEx with Custom Branding Options",
-    canonicalBaseUrl: "https://www.handmadebestseller.com",
+    canonicalBaseUrl: "https://www.craftlyaura.com",
     ogImage: "/logo.jpg",
     aiSummary:
-      "HandmadeBestSeller (established 2018, UK-based with artisan workshops in Marrakech, Morocco) crafts authentic handmade Moroccan leather sandals, embroidered babouche slippers, woven straw and raffia tote bags, palm leaf baskets, and seagrass home decor. Products are made in small batches using natural, eco-friendly materials and presented with studio-lit photographs of the physical items. Both retail shoppers (no minimum order, buy 1+ unit) and wholesale partners (50% off retail pricing with a $100 wholesale minimum — $200 retail value — unbranded physical products, optional custom logo embossing, and clean CSV catalog feeds) are served directly. Orders dispatch from Marrakech within 1–3 business days (3–5 business days handling up to 20 units; 10–15 business days for wholesale orders over 20 units) via DHL and FedEx with worldwide tracked shipping.",
+      "CraftlyAura (established 2018, UK-based with artisan workshops in Marrakech, Morocco) crafts authentic handmade Moroccan leather sandals, embroidered babouche slippers, woven straw and raffia tote bags, palm leaf baskets, and seagrass home decor. Products are made in small batches using natural, eco-friendly materials and presented with studio-lit photographs of the physical items. Both retail shoppers (no minimum order, buy 1+ unit) and wholesale partners (50% off retail pricing with a $100 wholesale minimum — $200 retail value — unbranded physical products, optional custom logo embossing, and clean CSV catalog feeds) are served directly. Orders dispatch from Marrakech within 1–3 business days (3–5 business days handling up to 20 units; 10–15 business days for wholesale orders over 20 units) via DHL and FedEx with worldwide tracked shipping.",
     faqs: [
       {
         q: "Are your Moroccan leather sandals, babouches, and straw bags genuinely handmade?",
@@ -108,8 +108,8 @@ export const DEFAULT_INTEGRATIONS = {
     ],
   },
   businessInfo: {
-    legalName: "HandmadeBestSeller",
-    email: "contact@handmadebestseller.com",
+    legalName: "CraftlyAura",
+    email: "contact@craftlyaura.com",
     phone: "",
     postalAddress: "",
     city: "",
@@ -130,7 +130,7 @@ export const DEFAULT_INTEGRATIONS = {
   },
   gmc: {
     enabled: true,
-    defaultBrand: "HandmadeBestSeller",
+    defaultBrand: "CraftlyAura",
     defaultCondition: "new",
     defaultGoogleCategory: "Apparel & Accessories > Shoes",
     currency: "USD",
@@ -325,8 +325,8 @@ export async function getRuntimeIntegrations() {
       secure: Boolean(data.smtp.secure),
       username: data.smtp.username || process.env.SMTP_USER || "",
       password: decryptSecret(data.smtp.password) || process.env.SMTP_PASS || "",
-      fromName: data.smtp.fromName || "HandmadeBestSeller",
-      fromEmail: data.smtp.fromEmail || process.env.SMTP_FROM || "contact@handmadebestseller.com",
+      fromName: data.smtp.fromName || "CraftlyAura",
+      fromEmail: data.smtp.fromEmail || process.env.SMTP_FROM || "contact@craftlyaura.com",
       adminEmails:
         data.smtp.adminEmails && data.smtp.adminEmails.length > 0
           ? data.smtp.adminEmails
@@ -354,7 +354,7 @@ export async function getRuntimeIntegrations() {
       autoPostOnCreate: Boolean(data.pinterest.autoPostOnCreate),
       boardId: data.pinterest.boardId || "",
       accessToken: decryptSecret(data.pinterest.accessToken) || "",
-      baseUrl: data.pinterest.baseUrl || "https://www.handmadebestseller.com",
+      baseUrl: data.pinterest.baseUrl || "https://www.craftlyaura.com",
     },
     seo: data.seo,
     businessInfo: data.businessInfo,

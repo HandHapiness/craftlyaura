@@ -1,9 +1,9 @@
 {
   "header": {
-    "brandFullName": "Handmade Best Seller",
-    "brandCompactName": "HandmadeBestSeller",
-    "brandName": "Handmade",
-    "brandSuffix": "BestSeller",
+    "brandFullName": "Craftly Aura",
+    "brandCompactName": "CraftlyAura",
+    "brandName": "Craftly",
+    "brandSuffix": "Aura",
     "tagline": "Est. 2018",
     "quoteText": "100% HANDMADE",
     "logoUrl": "/logo.jpg",
@@ -128,7 +128,7 @@
     }
   },
   "footer": {
-    "copyright": "© 2026 handmadebestseller. All rights reserved.",
+    "copyright": "© 2026 CraftlyAura. All rights reserved.",
     "links": [
       {
         "label": "Shipping",

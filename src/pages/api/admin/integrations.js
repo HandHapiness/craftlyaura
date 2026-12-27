@@ -49,7 +49,7 @@ export default async function handler(req, res) {
       }
       const result = await sendEmail({
         to: target,
-        subject: "SMTP Test — HandmadeBestSeller Notifications",
+        subject: "SMTP Test — CraftlyAura Notifications",
         html: `<p>Your SMTP email settings are working properly! You will receive order, payment, chat, ticket, and partner notifications here.</p>`,
         text: "Your SMTP email settings are working properly!",
       });
@@ -61,7 +61,7 @@ export default async function handler(req, res) {
 
     if (action === "test_telegram") {
       const result = await sendTelegramMessage(
-        "Test alert from HandmadeBestSeller Admin Dashboard! Your Telegram bot notifications are connected."
+        "Test alert from CraftlyAura Admin Dashboard! Your Telegram bot notifications are connected."
       );
       if (!result.sent) {
         return res.status(400).json({ error: result.reason || "Telegram test failed." });

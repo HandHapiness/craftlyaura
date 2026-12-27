@@ -7,7 +7,7 @@ function resolvePublicImageUrl(imageUrl, baseUrl) {
   if (!clean) return "";
   if (clean.startsWith("https://")) return clean;
   if (clean.startsWith("http://")) return clean.replace(/^http:\/\//i, "https://");
-  const root = String(baseUrl || "https://www.handmadebestseller.com").replace(/\/+$/, "");
+  const root = String(baseUrl || "https://www.craftlyaura.com").replace(/\/+$/, "");
   return `${root}${clean.startsWith("/") ? "" : "/"}${clean}`;
 }
 
@@ -15,12 +15,12 @@ function buildCaption(template, product, baseUrl) {
   const tpl =
     template ||
     "{{title}} — {{price}}\nHandcrafted in Marrakech, Morocco.\n{{url}}";
-  const url = String(product.product_url || baseUrl || "https://www.handmadebestseller.com");
+  const url = String(product.product_url || baseUrl || "https://www.craftlyaura.com");
   return tpl
     .replace(/\{\{title\}\}/g, String(product.title || ""))
     .replace(/\{\{price\}\}/g, String(product.price || ""))
     .replace(/\{\{sku\}\}/g, String(product.sku || ""))
-    .replace(/\{\{brand\}\}/g, String(product.brand || "HandmadeBestSeller"))
+    .replace(/\{\{brand\}\}/g, String(product.brand || "CraftlyAura"))
     .replace(/\{\{url\}\}/g, url)
     .slice(0, 2000);
 }
@@ -94,7 +94,7 @@ export async function postProductToPinterest(product) {
     return { ok: false, skipped: true, reason: "Pinterest is not enabled or configured." };
   }
 
-  const baseUrl = String(pin.baseUrl || rt.seo?.canonicalBaseUrl || "https://www.handmadebestseller.com").replace(
+  const baseUrl = String(pin.baseUrl || rt.seo?.canonicalBaseUrl || "https://www.craftlyaura.com").replace(
     /\/+$/,
     ""
   );

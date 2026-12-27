@@ -54,8 +54,8 @@ export function StorefrontProvider({ children, initialContent = null }) {
   }, [initialContent]);
 
   const [businessInfo, setBusinessInfo] = useState({
-    legalName: "HandmadeBestSeller",
-    email: "contact@handmadebestseller.com",
+    legalName: "CraftlyAura",
+    email: "contact@craftlyaura.com",
     phone: "",
     postalAddress: "",
     city: "",
@@ -348,8 +348,8 @@ export function useStorefront() {
       convertWholesaleUsd(val, "USD", DEFAULT_PREFERENCES.currencyRates, opts),
     cmsHeader: sanitizeBranding(null),
     businessInfo: {
-      legalName: "HandmadeBestSeller",
-      email: "contact@handmadebestseller.com",
+      legalName: "CraftlyAura",
+      email: "contact@craftlyaura.com",
       phone: "",
       postalAddress: "",
       city: "",

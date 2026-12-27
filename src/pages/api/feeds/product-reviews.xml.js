@@ -33,8 +33,8 @@ export default async function handler(req, res) {
     const branding = sanitizeBranding(contentWrap?.content?.header);
     const seo = rt.seo || {};
     const gmc = rt.gmc || {};
-    const baseUrl = String(seo.canonicalBaseUrl || "https://www.handmadebestseller.com").replace(/\/+$/, "");
-    const publisherName = replaceBrandText(branding.brandCompactName || "HandmadeBestSeller", branding);
+    const baseUrl = String(seo.canonicalBaseUrl || "https://www.craftlyaura.com").replace(/\/+$/, "");
+    const publisherName = replaceBrandText(branding.brandCompactName || "CraftlyAura", branding);
     const brandName = replaceBrandText(gmc.defaultBrand || branding.brandCompactName, branding);
 
     const activeProducts = (Array.isArray(products) ? products : []).filter(

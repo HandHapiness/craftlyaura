@@ -24,7 +24,7 @@ export default function BecomeAPartnerPage() {
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  const supportEmail = businessInfo?.email || "contact@handmadebestseller.com";
+  const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
   const ukAddressDisplay = [
     businessInfo?.postalAddress,

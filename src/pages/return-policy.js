@@ -3,7 +3,7 @@ import { useStorefront } from "@/context/StorefrontContext";
 
 export default function ReturnPolicyPage() {
   const { brandNameCompact, businessInfo } = useStorefront();
-  const supportEmail = businessInfo?.email || "contact@handmadebestseller.com";
+  const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
   const ukAddressDisplay = [
     businessInfo?.postalAddress,

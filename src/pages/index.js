@@ -17,7 +17,7 @@ const ShoeGrid = dynamic(() => import("@/components/grid/ShoeGrid"), {
 });
 
 function buildSafeAbsUrl(base, target, fallback) {
-  const cleanBase = String(base || "https://www.handmadebestseller.com").replace(/\/+$/, "");
+  const cleanBase = String(base || "https://www.craftlyaura.com").replace(/\/+$/, "");
   const t = String(target || fallback || "/logo.jpg").trim();
   if (t.startsWith("https://") || t.startsWith("http://")) return t;
   if (t.startsWith("/")) return `${cleanBase}${t}`;
@@ -142,7 +142,7 @@ export default function HomePage({
     branding
   );
   const canonicalBase = String(
-    seo.canonicalBaseUrl || "https://www.handmadebestseller.com"
+    seo.canonicalBaseUrl || "https://www.craftlyaura.com"
   ).replace(/\/+$/, "");
   const ogImageUrl = buildSafeAbsUrl(canonicalBase, seo.ogImage, branding.logoUrl || "/logo.jpg");
 
@@ -198,7 +198,7 @@ export default function HomePage({
     image: ogImageUrl,
     description: aiSummary,
     foundingDate: "2018",
-    email: biz.email || "contact@handmadebestseller.com",
+    email: biz.email || "contact@craftlyaura.com",
     ...(biz.phone ? { telephone: biz.phone } : {}),
     address: postalAddressObj,
     ...(sameAsUrls.length > 0 ? { sameAs: sameAsUrls } : {}),

@@ -147,7 +147,7 @@ export default function AdminGridStudio() {
   return (
     <>
       <Head>
-        <title>3D Grid & Motion Studio - handmadebestseller</title>
+        <title>3D Grid & Motion Studio - craftlyaura</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
       <ShoeGrid

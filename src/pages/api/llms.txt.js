@@ -28,7 +28,7 @@ export default async function handler(req, res) {
   const seo = rt.seo || {};
   const socialLinks = rt.socialLinks || {};
   const allReviews = Array.isArray(reviewsWrap?.reviews) ? reviewsWrap.reviews : [];
-  const baseUrl = String(seo.canonicalBaseUrl || "https://www.handmadebestseller.com").replace(/\/+$/, "");
+  const baseUrl = String(seo.canonicalBaseUrl || "https://www.craftlyaura.com").replace(/\/+$/, "");
 
   const activeProducts = (Array.isArray(products) ? products : [])
     .filter((p) => p.status !== "draft" && p.title)
