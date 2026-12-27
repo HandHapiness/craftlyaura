@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import * as THREE from "three";
 
-const IMAGEKIT_PREFIX = "https://ik.imagekit.io/76nq6a6sq";
+const IMAGEKIT_PREFIX = "https://ik.imagekit.io/cwqzflnnp";
 
 function isProdHost() {
   if (typeof window === "undefined") return false;

@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
+  ...(process.env.VERCEL ? {} : { output: 'standalone' }),
+  outputFileTracingExcludes: {
+    '/api/*': ['./public/images/uploads/**/*'],
+    '/api/**/*': ['./public/images/uploads/**/*'],
+  },
   reactStrictMode: false,
   devIndicators: false,
   compress: true,
