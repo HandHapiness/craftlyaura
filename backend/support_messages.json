@@ -1,0 +1,136 @@
+[
+  {
+    "id": "msg_3bf9d3aa9731",
+    "type": "issue_report",
+    "customerId": "cust_dbe98b2125bf",
+    "customerName": "SOufiane Belgana",
+    "customerEmail": "sbelgana@gmail.com",
+    "customerPhone": "",
+    "customerBusinessName": "",
+    "customerShippingAddress": "",
+    "agentId": "sarah",
+    "agentName": "Sarah",
+    "orderId": "ord_a8b3db82bdd2",
+    "orderNumber": "HBS-356880-391",
+    "orderTotal": 114.26,
+    "orderStatus": "Delivered",
+    "reportedItems": [
+      {
+        "itemIndex": 0,
+        "title": "Handcrafted Leather Woven Duffle Bag | 3 Sizes",
+        "sku": "HBS20261220-002",
+        "variation": "Standard / As Ordered",
+        "qty": 2,
+        "price": 31.75
+      },
+      {
+        "itemIndex": 1,
+        "title": "Handwoven Moroccan Floral Straw Tote Pastel Blue Trim",
+        "sku": "HBS202701969",
+        "variation": "Standard / As Ordered",
+        "qty": 3,
+        "price": 16.92
+      }
+    ],
+    "explanation": "hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt",
+    "subject": "Issue Report — Order HBS-356880-391",
+    "message": "Order Number: HBS-356880-391 (Total: $114.26)\nShipping Address: —\nReported Items:\n1. Handcrafted Leather Woven Duffle Bag | 3 Sizes | SKU: HBS20261220-002 | Variation: Standard / As Ordered\n2. Handwoven Moroccan Floral Straw Tote Pastel Blue Trim | SKU: HBS202701969 | Variation: Standard / As Ordered\n\nCustomer Explanation (623 chars):\nhvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt",
+    "status": "Resolved",
+    "reply": "ok",
+    "thread": [
+      {
+        "id": "t_1b20c6ee",
+        "sender": "customer",
+        "senderName": "SOufiane Belgana",
+        "text": "Order Number: HBS-356880-391 (Total: $114.26)\nShipping Address: —\nReported Items:\n1. Handcrafted Leather Woven Duffle Bag | 3 Sizes | SKU: HBS20261220-002 | Variation: Standard / As Ordered\n2. Handwoven Moroccan Floral Straw Tote Pastel Blue Trim | SKU: HBS202701969 | Variation: Standard / As Ordered\n\nCustomer Explanation (623 chars):\nhvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt hvhfhdntdtmsnsttttttttttt",
+        "createdAt": "2026-12-25T03:09:09.015Z"
+      },
+      {
+        "id": "r_2001c959",
+        "sender": "agent",
+        "senderName": "Sarah",
+        "text": "ok",
+        "createdAt": "2026-12-25T03:09:37.011Z"
+      }
+    ],
+    "createdAt": "2026-12-25T03:09:09.015Z",
+    "updatedAt": "2026-12-26T16:43:19.111Z",
+    "repliedAt": "2026-12-25T03:09:37.011Z"
+  },
+  {
+    "id": "msg_a4c61f3d3e1b",
+    "type": "contact_form",
+    "customerId": "",
+    "customerName": "SOufiane Belgana",
+    "customerEmail": "sbelgana@gmail.com",
+    "agentId": "sarah",
+    "agentName": "Support Team",
+    "subject": "Contact Form — SOufiane Belgana",
+    "message": "Test",
+    "status": "Open",
+    "reply": "",
+    "thread": [
+      {
+        "id": "t_3b01f09d",
+        "sender": "customer",
+        "senderName": "SOufiane Belgana",
+        "text": "Test",
+        "createdAt": "2026-12-24T22:58:10.489Z"
+      }
+    ],
+    "createdAt": "2026-12-24T22:58:10.489Z",
+    "updatedAt": "2026-12-24T22:58:10.489Z"
+  },
+  {
+    "id": "msg_8470c8ec4130",
+    "customerId": "cust_6418257fe166",
+    "customerName": "soufiane belgana",
+    "customerEmail": "contact@handmadebestseller.com",
+    "agentId": "sufiane",
+    "agentName": "Sufiane",
+    "subject": "test",
+    "message": "test",
+    "status": "Open",
+    "reply": "you camn't",
+    "thread": [
+      {
+        "id": "t_c853b2c9",
+        "sender": "customer",
+        "senderName": "soufiane belgana",
+        "text": "test",
+        "createdAt": "2026-12-20T16:11:06.439Z"
+      },
+      {
+        "id": "r_8fe969f6",
+        "sender": "agent",
+        "senderName": "Sufiane",
+        "text": "hello sir",
+        "createdAt": "2026-12-20T16:11:30.952Z"
+      },
+      {
+        "id": "t_cbb8ef2f",
+        "sender": "customer",
+        "senderName": "soufiane belgana",
+        "text": "how can i purchase my orders",
+        "createdAt": "2026-12-20T16:11:47.304Z"
+      },
+      {
+        "id": "r_a99122a7",
+        "sender": "agent",
+        "senderName": "Sufiane",
+        "text": "you camn't",
+        "createdAt": "2026-12-20T16:14:10.393Z"
+      },
+      {
+        "id": "t_c3baa2bb",
+        "sender": "customer",
+        "senderName": "soufiane belgana",
+        "text": "ok",
+        "createdAt": "2026-12-20T16:15:53.734Z"
+      }
+    ],
+    "createdAt": "2026-12-20T16:11:06.439Z",
+    "updatedAt": "2026-12-20T16:15:53.734Z",
+    "repliedAt": "2026-12-20T16:14:10.393Z"
+  }
+]

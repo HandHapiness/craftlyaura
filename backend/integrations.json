@@ -1,0 +1,130 @@
+{
+  "stripe": {
+    "enabled": true,
+    "mode": "live",
+    "currency": "usd",
+    "publishableKey": "pk_live_51TB64mAnuPsxpbx2beEAxV6tzaKMeAOuHdDkJhejuOzOfZpjoBdntVbYrMsrRc0lwZ65KrItuKe6fBEIFnGCDAGS00v1hyQsC0",
+    "secretKey": "enc:v1:h2hgl1z7rLzQ8hqm:m5pGSqwodu0jCsjbP9laMw==:NUurJW76+SLCD9JJP1xlbH3DwYW4h1+2TBLo5ocbRoIUWXBHd6tZtMnrzzrRVDS1uto2Mu2Z6IOYDXqTdZ/qlUaf7rLZK8hWk3uAxX4j4Ma9SfYgtI0ePVouZIC9V/x3kMDRQbQcAFdLuv8=",
+    "webhookSecret": ""
+  },
+  "paypal": {
+    "enabled": false,
+    "mode": "sandbox",
+    "currency": "USD",
+    "clientId": "",
+    "clientSecret": ""
+  },
+  "smtp": {
+    "enabled": false,
+    "host": "",
+    "port": 587,
+    "secure": false,
+    "username": "",
+    "password": "",
+    "fromName": "HandmadeBestSeller",
+    "fromEmail": "contact@handmadebestseller.com",
+    "adminEmails": []
+  },
+  "telegram": {
+    "enabled": false,
+    "botToken": "",
+    "chatId": ""
+  },
+  "instagram": {
+    "enabled": false,
+    "autoPostOnCreate": false,
+    "businessAccountId": "",
+    "accessToken": "",
+    "captionTemplate": "{{title}} — {{price}}\nHandcrafted in Marrakech, Morocco.\n{{url}}\n#handmade #moroccan #artisan"
+  },
+  "pinterest": {
+    "enabled": false,
+    "autoPostOnCreate": false,
+    "boardId": "",
+    "accessToken": "",
+    "baseUrl": "https://www.handmadebestseller.com"
+  },
+  "seo": {
+    "siteTitle": "Handmade Best Seller – Moroccan Leather Sandals, Bags & Decor",
+    "metaDescription": "Shop handcrafted Moroccan leather sandals, woven palm bags, and artisan home decor direct from Marrakech. Worldwide shipping & wholesale 50% off.",
+    "shortTailKeywords": "Moroccan leather sandals, handmade bags, raffia baskets, Moroccan decor, handmade straw bags, handmade straw baskets, wholesale bags",
+    "longTailKeywords": "handmade moroccan leather sandals wholesale, artisan woven palm leaf tote bag, handcrafted marrakech home decor uk usa, handmade Moroccan home decor uk usa",
+    "h1": "Handmade Moroccan Leather Sandals, Bags & Artisan Decor",
+    "h2": "Ethically Crafted in Marrakech — Retail & 50% Off Wholesale",
+    "h3": "Direct Worldwide Shipping via DHL & FedEx with Custom Branding Options",
+    "canonicalBaseUrl": "https://www.handmadebestseller.com",
+    "ogImage": "/logo.jpg",
+    "aiSummary": "HandmadeBestSeller (established 2018, UK-based with artisan workshops in Marrakech, Morocco) crafts authentic handmade Moroccan leather sandals, embroidered babouche slippers, woven straw and raffia tote bags, palm leaf baskets, and seagrass home decor. Products are made in small batches using natural, eco-friendly materials and presented with studio-lit photographs of the physical items. Both retail shoppers (no minimum order, buy 1+ unit) and wholesale partners (50% off retail pricing with a $100 wholesale minimum — $200 retail value — unbranded physical products, optional custom logo embossing, and clean CSV catalog feeds) are served directly. Orders dispatch from Marrakech within 1–3 business days (3–5 business days handling up to 20 units; 10–15 business days for bulk wholesale orders over 20 units) via DHL and FedEx with worldwide tracked shipping.",
+    "faqs": [
+      {
+        "q": "Are your Moroccan leather sandals, babouches, and straw bags genuinely handmade?",
+        "a": "Yes. Every sandal, slipper, straw tote bag, and woven basket is handcrafted in small batches by skilled artisans in Marrakech, Morocco using traditional leather, natural palm leaf, raffia, and seagrass techniques."
+      },
+      {
+        "q": "Do you offer wholesale pricing and private-label custom branding?",
+        "a": "Yes. Verified wholesale partners receive 50% off retail pricing: add $200 at retail value to your cart ($100 at 50% off wholesale price) to qualify. All physical items ship completely unbranded without our logo, and custom logo embossing is available on eligible products for an additional fee."
+      },
+      {
+        "q": "Is there a minimum order for retail customers?",
+        "a": "No. Retail shoppers can order a single item (1+ unit) at the regular market price shown on every product card with no minimum order required."
+      },
+      {
+        "q": "Where do you ship and how fast is delivery?",
+        "a": "We ship worldwide from Marrakech, Morocco (including the US, UK, EU, Canada, and Australia) with tracked DHL and FedEx delivery. Standard shipping is flat-rate tracked courier delivery (3–7 business days transit) after 1–3 business days fulfillment and 3–5 business days handling (10–15 business days for wholesale orders over 20 units)."
+      },
+      {
+        "q": "Are your product photos accurate to the physical item?",
+        "a": "Yes. Every listing shows studio-lit photographs of our handcrafted Moroccan pieces. Because each piece is handmade from natural leather, palm leaf, and raffia, subtle natural variations in weave, texture, and tone are hallmarks of authentic craftsmanship."
+      },
+      {
+        "q": "How do returns and refunds work?",
+        "a": "Eligible unused items ordered directly on our website may be requested for return within 14 days of delivery with your order number. Customized/personalized pieces and bulk wholesale reorders are final sale unless damaged or defective upon arrival."
+      },
+      {
+        "q": "How can retailers get a clean CSV product catalog feed?",
+        "a": "Verified boutique and retail partners can request a ready-to-import CSV catalog with SKUs, titles, descriptions, pricing, and clean un-watermarked photos via our Become a Partner page."
+      },
+      {
+        "q": "How are customer reviews verified?",
+        "a": "Verified reviews can only be submitted by signed-in customers whose order status is Delivered. Every submitted review enters pending moderation and is approved before appearing on the product and store reviews page."
+      }
+    ]
+  },
+  "businessInfo": {
+    "legalName": "HandmadeBestSeller",
+    "email": "contact@handmadebestseller.com",
+    "phone": "",
+    "postalAddress": "71-75 Shelton Street",
+    "city": "London",
+    "postalCode": "WC2H 9JQ",
+    "country": "United Kingdom",
+    "returnAddress": ""
+  },
+  "socialLinks": {
+    "instagram": "",
+    "pinterest": "",
+    "etsy": "",
+    "fiverr": "",
+    "reddit": "",
+    "faire": "",
+    "tiktok": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "gmc": {
+    "enabled": true,
+    "defaultBrand": "HandmadeBestSeller",
+    "defaultCondition": "new",
+    "defaultGoogleCategory": "Apparel & Accessories > Shoes",
+    "currency": "USD",
+    "country": "US",
+    "includeAllByDefault": false,
+    "shippingPrice": 15,
+    "shippingService": "DHL / FedEx International Express",
+    "freeShippingThreshold": 0,
+    "minHandlingDays": 3,
+    "maxHandlingDays": 5,
+    "minTransitDays": 3,
+    "maxTransitDays": 7
+  }
+}

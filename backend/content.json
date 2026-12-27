@@ -1,0 +1,157 @@
+{
+  "header": {
+    "brandFullName": "Handmade Best Seller",
+    "brandCompactName": "HandmadeBestSeller",
+    "brandName": "Handmade",
+    "brandSuffix": "BestSeller",
+    "tagline": "Est. 2018",
+    "quoteText": "100% HANDMADE",
+    "logoUrl": "/logo.jpg",
+    "darkLogoUrl": ""
+  },
+  "buttons": {
+    "buyNow": "Buy Now",
+    "wholesale": "Wholesale",
+    "description": "Description",
+    "gallery": "Gallery",
+    "contact": "Contact Us"
+  },
+  "collections": [
+    {
+      "name": "Footwear",
+      "brand": "Moroccan Footwear"
+    },
+    {
+      "name": "Bags & Backpacks",
+      "brand": "Moroccan Bags"
+    },
+    {
+      "name": "Baskets & Decor",
+      "brand": "Moroccan Home"
+    },
+    {
+      "name": "All Products",
+      "brand": "all"
+    }
+  ],
+  "grid": {
+    "gridCols": 10,
+    "itemSize": 4,
+    "gap": 1.1,
+    "titleFontSize": 1.35,
+    "priceFontSize": 1.9,
+    "dragSpeed": 2.2,
+    "dampFactor": 0.2,
+    "tiltFactor": 0.08,
+    "clickThreshold": 5,
+    "dragResistance": 0.25,
+    "zoomIn": 20,
+    "zoomOut": 31,
+    "zoomDamp": 0.18,
+    "focusScale": 1.5,
+    "dimScale": 0.5,
+    "dimOpacity": 0.15,
+    "curvatureStrength": 0.028999999999999998,
+    "rotationStrength": 0.6000000000000001,
+    "cullDistance": 16,
+    "mapWidth": 120,
+    "mapDotSize": 2,
+    "fogNear": 106,
+    "fogFar": 210,
+    "enterStartOpacity": 0,
+    "enterStartZ": -50,
+    "exitEndZ": 20,
+    "transitionZDamp": 0.25,
+    "enterOpacityDamp": 0.85,
+    "exitOpacityDamp": 0.15,
+    "enterStaggerDelay": 400,
+    "exitStaggerDelay": 300,
+    "cleanupTimeout": 700,
+    "exitSpreadY": 0.5,
+    "enterSpreadY": 1,
+    "transitionYDamp": 0.08,
+    "filterOpacityDamp": 0.06,
+    "filterScaleTarget": 0.5,
+    "bgPattern": "topography",
+    "bgColor": "#e0e0e0",
+    "bgOpacity": 0.4,
+    "bgSpeed": 0.05,
+    "bgScale": 3,
+    "bgLineThickness": 0.03,
+    "bgImageUrl": "",
+    "bgImageLayout": "tile",
+    "bgImageTint": true,
+    "bgImageBlendMode": "original",
+    "bgImageLibrary": []
+  },
+  "layout": {
+    "logo": "top-left",
+    "brand": "top-center",
+    "policies": "top-right",
+    "customerActions": "bottom-left",
+    "categoryBar": "bottom-center",
+    "storeNav": "bottom-right"
+  },
+  "buttonColors": {
+    "btnBg": "#ffffff",
+    "btnText": "#222222",
+    "btnBorder": "#dcdcdc",
+    "btnHoverBg": "#2c1a0e",
+    "btnHoverText": "#ffffff",
+    "accentBg": "#3b2314",
+    "accentText": "#f8f3ed",
+    "navText": "#111111"
+  },
+  "preferences": {
+    "defaultTheme": "light",
+    "allowDarkMode": false,
+    "defaultLanguage": "en",
+    "enabledLanguages": [
+      "en",
+      "fr",
+      "es",
+      "de"
+    ],
+    "allowLanguageSwitch": true,
+    "defaultCurrency": "USD",
+    "enabledCurrencies": [
+      "USD",
+      "EUR",
+      "GBP"
+    ],
+    "allowCurrencySwitch": true,
+    "currencyRates": {
+      "USD": 1,
+      "EUR": 0.92,
+      "GBP": 0.79,
+      "AED": 3.67
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 handmadebestseller. All rights reserved.",
+    "links": [
+      {
+        "label": "Shipping",
+        "url": "/shipping-policy"
+      },
+      {
+        "label": "Returns",
+        "url": "/return-policy"
+      },
+      {
+        "label": "Privacy",
+        "url": "/privacy-policy"
+      }
+    ]
+  },
+  "stripe": {
+    "enabled": true,
+    "currency": "usd"
+  },
+  "wholesale": {
+    "minOrder": 100,
+    "standardMinOrder": 100,
+    "showFaireLink": false
+  },
+  "customHeadHtml": "<script type=\"text/javascript\">\n    (function(c,l,a,r,i,t,y){\n        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n        t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n    })(window, document, \"clarity\", \"script\", \"zxgovr0wxz\");\n</script>"
+}
