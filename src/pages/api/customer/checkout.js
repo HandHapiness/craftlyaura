@@ -9,6 +9,7 @@ import {
 } from "@/lib/wholesale";
 import { getContentLive } from "@/pages/api/admin/content";
 import { sanitizePreferences, sanitizeCurrency, convertUsdAmount } from "@/lib/currency";
+import { calculateAramexShipping } from "@/lib/aramexShipping";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -32,7 +33,13 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Your wholesale cart is empty." });
     }
 
-    const { shippingAddress = "", notes = "", acceptedPolicies = false, currency: reqCurrency } = req.body || {};
+    const {
+      shippingAddress = "",
+      shippingCountry = "",
+      notes = "",
+      acceptedPolicies = false,
+      currency: reqCurrency,
+    } = req.body || {};
     if (acceptedPolicies !== true) {
       return res.status(400).json({
         error: "Please confirm that you have read and accept the Shipping Policy and Return Policy before continuing.",
@@ -61,6 +68,7 @@ export default async function handler(req, res) {
 
     const currency = activeCurrency.toLowerCase();
 
+    let itemsSubtotalConverted = 0;
     const lineItems = cart
       .map((item) => {
         const retail = parsePriceNumber(item.price || item.retailPrice);
@@ -69,6 +77,7 @@ export default async function handler(req, res) {
         const unitAmount = Math.round(unitPrice * 100);
         const qty = Math.max(1, Number(item.qty) || 1);
         if (!unitAmount || unitAmount <= 0) return null;
+        itemsSubtotalConverted += Math.round(unitPrice * qty * 100) / 100;
 
         let imageList = [];
         if (item.image_url) {
@@ -106,7 +115,39 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "No valid priced items in cart." });
     }
 
-    // Reuses cached warm Stripe client instance
+    const shippingQuote = calculateAramexShipping({
+      items: cart,
+      country: shippingCountry || customer.country || "",
+      shippingAddress: shippingAddress || customer.shippingAddress || "",
+    });
+    const shippingConverted = convertUsdAmount(
+      shippingQuote.shippingUsd,
+      activeCurrency,
+      preferences.currencyRates
+    );
+    const shippingAmountCents = Math.round(shippingConverted * 100);
+
+    if (shippingAmountCents > 0) {
+      lineItems.push({
+        price_data: {
+          currency,
+          product_data: {
+            name: `Aramex Express Shipping (${shippingQuote.zoneCode})`,
+            description: `${shippingQuote.countryName} · ${shippingQuote.weightKg} kg (billed ${shippingQuote.billedWeightKg} kg)`,
+          },
+          unit_amount: shippingAmountCents,
+        },
+        quantity: 1,
+      });
+    }
+
+    const stripeIsoCountry = /^[A-Z]{2}$/.test(shippingQuote.countryCode)
+      ? shippingQuote.countryCode
+      : null;
+    const baseAllowed = ["US", "CA", "GB", "FR", "DE", "ES", "IT", "NL", "BE", "CH", "AU", "AE", "SA", "JP", "MA"];
+    const allowedCountries = stripeIsoCountry && !baseAllowed.includes(stripeIsoCountry)
+      ? [stripeIsoCountry, ...baseAllowed]
+      : baseAllowed;
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -116,15 +157,21 @@ export default async function handler(req, res) {
       shipping_address_collection: shippingAddress
         ? undefined
         : {
-            allowed_countries: [
-              "US", "CA", "GB", "FR", "DE", "ES", "IT", "NL", "BE", "CH", "AU", "AE", "MA",
-            ],
+            allowed_countries: allowedCountries,
           },
       metadata: {
         type: "wholesale_order",
         customerId: String(customer.id),
         customerEmail: String(customer.email),
         shippingAddress: String(shippingAddress || "").trim().slice(0, 480),
+        shippingCountry: String(shippingQuote.countryName || "").slice(0, 120),
+        shippingCountryCode: String(shippingQuote.countryCode || "").slice(0, 12),
+        shippingZone: String(shippingQuote.zone),
+        shippingZoneName: String(shippingQuote.zoneName || "").slice(0, 80),
+        shippingWeightKg: String(shippingQuote.weightKg),
+        shippingBilledWeightKg: String(shippingQuote.billedWeightKg),
+        shippingCost: String(shippingConverted),
+        itemsSubtotal: String(Math.round(itemsSubtotalConverted * 100) / 100),
         notes: String(notes || "").trim().slice(0, 480),
       },
       success_url: `${origin}/account?tab=orders&checkout=success&session_id={CHECKOUT_SESSION_ID}`,

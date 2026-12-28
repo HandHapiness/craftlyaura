@@ -178,6 +178,25 @@ export default function HomePage({
   const minTransit = Number.isFinite(Number(gmc.minTransitDays)) ? Number(gmc.minTransitDays) : 3;
   const maxTransit = Number.isFinite(Number(gmc.maxTransitDays)) ? Number(gmc.maxTransitDays) : 7;
 
+  const targetCountry = String(gmc.targetCountry || gmc.country || "US").toUpperCase().slice(0, 2);
+  const freeThreshold = Number.isFinite(Number(gmc.freeShippingThreshold)) && Number(gmc.freeShippingThreshold) > 0
+    ? Number(gmc.freeShippingThreshold)
+    : 0;
+  const bizCountryRaw = String(biz.country || "United Kingdom").trim();
+  const bizCountryCode = /^united kingdom$|^uk$|^great britain$/i.test(bizCountryRaw) ? "GB" : bizCountryRaw;
+  const applicableReturnCountries = Array.from(new Set([targetCountry, "GB"]));
+
+  const returnPolicySchema = {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: applicableReturnCountries,
+    returnPolicyCountry: "GB",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 14,
+    returnMethod: "https://schema.org/ReturnByMail",
+    returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+    merchantReturnLink: `${canonicalBase}/return-policy`,
+  };
+
   const postalAddressObj =
     biz.postalAddress || biz.city || biz.postalCode || biz.country
       ? {
@@ -185,9 +204,9 @@ export default function HomePage({
           ...(biz.postalAddress ? { streetAddress: biz.postalAddress } : {}),
           ...(biz.city ? { addressLocality: biz.city } : {}),
           ...(biz.postalCode ? { postalCode: biz.postalCode } : {}),
-          addressCountry: biz.country || "United Kingdom",
+          addressCountry: bizCountryCode,
         }
-      : { "@type": "PostalAddress", addressCountry: "United Kingdom" };
+      : { "@type": "PostalAddress", addressCountry: "GB" };
 
   const onlineStoreSchema = {
     "@context": "https://schema.org",
@@ -200,7 +219,17 @@ export default function HomePage({
     foundingDate: "2018",
     email: biz.email || "contact@craftlyaura.com",
     ...(biz.phone ? { telephone: biz.phone } : {}),
+    paymentAccepted: "Visa, Mastercard, American Express, PayPal",
     address: postalAddressObj,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: biz.email || "contact@craftlyaura.com",
+      ...(biz.phone ? { telephone: biz.phone } : {}),
+      url: `${canonicalBase}/contact`,
+      availableLanguage: ["English", "French", "Arabic", "Spanish", "German"],
+    },
+    hasMerchantReturnPolicy: returnPolicySchema,
     ...(sameAsUrls.length > 0 ? { sameAs: sameAsUrls } : {}),
   };
 
@@ -217,6 +246,9 @@ export default function HomePage({
 
   // Product-specific schema ONLY uses reviews genuinely attached to THIS product
   if (productSeo) {
+    const productPriceNum = parseFloat(productSeo.priceNumeric) || 0;
+    const effectiveShipping =
+      freeThreshold > 0 && productPriceNum >= freeThreshold ? 0 : shippingRateNum;
     const productSchema = {
       "@context": "https://schema.org",
       "@type": "Product",
@@ -241,12 +273,12 @@ export default function HomePage({
                 "@type": "OfferShippingDetails",
                 shippingRate: {
                   "@type": "MonetaryAmount",
-                  value: shippingRateNum.toFixed(2),
+                  value: effectiveShipping.toFixed(2),
                   currency: productSeo.currency || "USD",
                 },
                 shippingDestination: {
                   "@type": "DefinedRegion",
-                  addressCountry: String(gmc.targetCountry || "US").toUpperCase(),
+                  addressCountry: targetCountry,
                 },
                 deliveryTime: {
                   "@type": "ShippingDeliveryTime",
@@ -264,14 +296,7 @@ export default function HomePage({
                   },
                 },
               },
-              hasMerchantReturnPolicy: {
-                "@type": "MerchantReturnPolicy",
-                applicableCountry: "GB",
-                returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-                merchantReturnDays: 14,
-                returnMethod: "https://schema.org/ReturnByMail",
-                returnFees: "https://schema.org/ReturnShippingFees",
-              },
+              hasMerchantReturnPolicy: returnPolicySchema,
             },
           }
         : {}),
@@ -531,6 +556,14 @@ export default function HomePage({
                 ·{" "}
                 <Link href="/return-policy" style={{ color: isDark ? "#d6b89c" : "#3b2314", textDecoration: "underline" }}>
                   14-Day Returns
+                </Link>{" "}
+                ·{" "}
+                <Link href="/terms-of-service" style={{ color: isDark ? "#d6b89c" : "#3b2314", textDecoration: "underline" }}>
+                  Terms
+                </Link>{" "}
+                ·{" "}
+                <Link href="/contact" style={{ color: isDark ? "#d6b89c" : "#3b2314", textDecoration: "underline" }}>
+                  Contact
                 </Link>
               </div>
 

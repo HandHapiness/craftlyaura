@@ -1,10 +1,16 @@
 // src/components/BuyNowCheckoutModal.jsx
 // Instant customer info & payment gateway picker shown right before redirecting to Stripe or PayPal.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCustomer } from "@/context/CustomerContext";
 import { useStorefront } from "@/context/StorefrontContext";
+import {
+  calculateAramexShipping,
+  getSelectableAramexCountries,
+  resolveCountryZone,
+} from "@/lib/aramexShipping";
 
 const BUYER_CACHE_KEY = "hbs_buyer_info_v1";
 
@@ -42,6 +48,7 @@ export default function BuyNowCheckoutModal({
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [shippingCountry, setShippingCountry] = useState("US");
   const [shippingAddress, setShippingAddress] = useState("");
   const [note, setNote] = useState("");
   const [gateway, setGateway] = useState("stripe");
@@ -52,33 +59,72 @@ export default function BuyNowCheckoutModal({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [acceptedPolicies, setAcceptedPolicies] = useState(false);
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  const wasOpenRef = useRef(false);
+  const backdropPointerDownRef = useRef(false);
+
+  const countryOptions = useMemo(() => getSelectableAramexCountries(), []);
 
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e) => {
+      if (e.key === "Escape" && !submitting) {
+        onClose?.();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, submitting, onClose]);
+
+  useEffect(() => {
+    if (!open) {
+      wasOpenRef.current = false;
+      return;
+    }
     let cancelled = false;
+    const isFreshOpen = !wasOpenRef.current;
+    wasOpenRef.current = true;
 
-    Promise.resolve().then(() => {
-      if (cancelled) return;
-      setError("");
-      setSubmitting(false);
-      setAcceptedPolicies(false);
+    if (isFreshOpen) {
+      Promise.resolve().then(() => {
+        if (cancelled) return;
+        setError("");
+        setSubmitting(false);
+        setAcceptedPolicies(false);
 
-      let cached = {};
-      try {
-        const raw = localStorage.getItem(BUYER_CACHE_KEY);
-        if (raw) cached = JSON.parse(raw) || {};
-      } catch {}
+        let cached = {};
+        try {
+          const raw = localStorage.getItem(BUYER_CACHE_KEY);
+          if (raw) cached = JSON.parse(raw) || {};
+        } catch {}
 
-      const nameParts = String(customer?.name || "").trim().split(/\s+/);
-      const custFirst = nameParts[0] || "";
-      const custLast = nameParts.slice(1).join(" ") || "";
+        const nameParts = String(customer?.name || "").trim().split(/\s+/);
+        const custFirst = nameParts[0] || "";
+        const custLast = nameParts.slice(1).join(" ") || "";
 
-      setFirstName((prev) => prev || custFirst || cached.firstName || "");
-      setLastName((prev) => prev || custLast || cached.lastName || "");
-      setEmail((prev) => prev || customer?.email || cached.email || "");
-      setPhone((prev) => prev || customer?.phone || cached.phone || "");
-      setShippingAddress((prev) => prev || customer?.shippingAddress || cached.shippingAddress || "");
-    });
+        const addrInit = customer?.shippingAddress || cached.shippingAddress || "";
+        const resolvedFromAddr = resolveCountryZone(cached.shippingCountry || "", addrInit);
+
+        setFirstName((prev) => prev || custFirst || cached.firstName || "");
+        setLastName((prev) => prev || custLast || cached.lastName || "");
+        setEmail((prev) => prev || customer?.email || cached.email || "");
+        setPhone((prev) => prev || customer?.phone || cached.phone || "");
+        setShippingAddress((prev) => prev || addrInit);
+        setShippingCountry((prev) =>
+          cached.shippingCountry || (resolvedFromAddr.found ? resolvedFromAddr.code : prev || "US")
+        );
+      });
+    }
 
     fetchPublicSettingsFast()
       .then((data) => {
@@ -86,12 +132,14 @@ export default function BuyNowCheckoutModal({
         const stripeOk = Boolean(data.payments.stripe?.enabled || fallbackStripeEnabled);
         const paypalOk = Boolean(data.payments.paypal?.enabled);
         setGateways({ stripe: stripeOk, paypal: paypalOk });
-        if (customer?.defaultPaymentGateway === "paypal" && paypalOk) {
-          setGateway("paypal");
-        } else if (!stripeOk && paypalOk) {
-          setGateway("paypal");
-        } else {
-          setGateway("stripe");
+        if (isFreshOpen) {
+          if (customer?.defaultPaymentGateway === "paypal" && paypalOk) {
+            setGateway("paypal");
+          } else if (!stripeOk && paypalOk) {
+            setGateway("paypal");
+          } else {
+            setGateway("stripe");
+          }
         }
       })
       .catch(() => {});
@@ -103,11 +151,18 @@ export default function BuyNowCheckoutModal({
 
   const totalQty = items.reduce((sum, it) => sum + Math.max(1, parseInt(it.qty, 10) || 1), 0);
 
-  const totalAmountUsd = items.reduce((sum, it) => {
+  const itemsSubtotalUsd = items.reduce((sum, it) => {
     const p = parseFloat(String(it.price || "").replace(/[^0-9.,-]/g, "").replace(",", "."));
     const q = Math.max(1, parseInt(it.qty, 10) || 1);
     return sum + (Number.isFinite(p) ? p * q : 0);
   }, 0);
+
+  const shippingQuote = useMemo(
+    () => calculateAramexShipping({ items, country: shippingCountry, shippingAddress }),
+    [items, shippingCountry, shippingAddress]
+  );
+
+  const grandTotalUsd = Math.round((itemsSubtotalUsd + shippingQuote.shippingUsd) * 100) / 100;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -131,6 +186,10 @@ export default function BuyNowCheckoutModal({
       setError("Please enter a valid phone number.");
       return;
     }
+    if (!shippingCountry) {
+      setError("Please select your destination country.");
+      return;
+    }
     if (!addr || addr.length < 6) {
       setError("Please enter your full shipping address.");
       return;
@@ -147,7 +206,14 @@ export default function BuyNowCheckoutModal({
     try {
       localStorage.setItem(
         BUYER_CACHE_KEY,
-        JSON.stringify({ firstName: fn, lastName: ln, email: em, phone: ph, shippingAddress: addr })
+        JSON.stringify({
+          firstName: fn,
+          lastName: ln,
+          email: em,
+          phone: ph,
+          shippingCountry,
+          shippingAddress: addr,
+        })
       );
     } catch {}
 
@@ -159,6 +225,7 @@ export default function BuyNowCheckoutModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           currency,
+          shippingCountry,
           acceptedPolicies: true,
           customer: {
             customerId: customer?.id || "",
@@ -166,6 +233,7 @@ export default function BuyNowCheckoutModal({
             lastName: ln,
             email: em,
             phone: ph,
+            country: shippingCountry,
             shippingAddress: addr,
             note: note.trim(),
           },
@@ -208,25 +276,45 @@ export default function BuyNowCheckoutModal({
     border: isDark ? "1px solid rgba(255,255,255,0.14)" : "1px solid #d4d4d8",
     background: isDark ? "#1d1d24" : "#fafafa",
     color: isDark ? "#f5f5f4" : "#111",
-    fontSize: "13px",
+    fontSize: "16px",
     outline: "none",
+    pointerEvents: "auto",
+    userSelect: "text",
+    WebkitUserSelect: "text",
   };
 
-  return (
+  if (!isClient || typeof document === "undefined") {
+    return null;
+  }
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
           key="buynow-backdrop"
           data-hbs-modal-blocking="true"
+          data-hbs-buynow-modal="true"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.14 }}
-          onClick={onClose}
+          onPointerDown={(e) => {
+            backdropPointerDownRef.current = e.target === e.currentTarget;
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget && backdropPointerDownRef.current && !submitting) {
+              onClose?.();
+            }
+            backdropPointerDownRef.current = false;
+          }}
           style={{
             position: "fixed",
             inset: 0,
-            zIndex: 2600,
+            zIndex: 3500,
+            pointerEvents: "auto",
+            touchAction: "auto",
+            userSelect: "auto",
+            WebkitUserSelect: "auto",
             background: isDark ? "rgba(0, 0, 0, 0.8)" : "rgba(10, 10, 12, 0.72)",
             backdropFilter: "blur(10px)",
             WebkitBackdropFilter: "blur(10px)",
@@ -251,6 +339,12 @@ export default function BuyNowCheckoutModal({
               width: "min(480px, 96vw)",
               maxHeight: "92vh",
               overflowY: "auto",
+              WebkitOverflowScrolling: "touch",
+              overscrollBehavior: "contain",
+              touchAction: "pan-y",
+              pointerEvents: "auto",
+              userSelect: "auto",
+              WebkitUserSelect: "auto",
               background: isDark ? "#141418" : "#fff",
               color: isDark ? "#f5f5f4" : "#111",
               borderRadius: "20px",
@@ -317,22 +411,56 @@ export default function BuyNowCheckoutModal({
               {items.length > 4 && (
                 <div style={{ fontSize: "11px", color: isDark ? "#a1a1aa" : "#777" }}>+{items.length - 4} more</div>
               )}
-              {totalAmountUsd > 0 && (
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    borderTop: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid #e7dfd4",
-                    marginTop: "6px",
-                    paddingTop: "6px",
-                    fontSize: "13px",
-                    fontWeight: "700",
-                    color: isDark ? "#d6b89c" : "#3b2314",
-                  }}
-                >
-                  <span>{t("checkout.totalDue")}</span>
-                  <span>{formatUsd(totalAmountUsd)}</span>
-                </div>
+              {itemsSubtotalUsd > 0 && (
+                <>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      borderTop: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid #e7dfd4",
+                      marginTop: "6px",
+                      paddingTop: "6px",
+                      fontSize: "12px",
+                      color: isDark ? "#a1a1aa" : "#555",
+                    }}
+                  >
+                    <span>Items Subtotal ({totalQty})</span>
+                    <span>{formatUsd(itemsSubtotalUsd)}</span>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "8px",
+                      fontSize: "12px",
+                      color: isDark ? "#e4e4e7" : "#333",
+                    }}
+                  >
+                    <span>
+                      Aramex Express · Zone {shippingQuote.zone} ({shippingQuote.weightKg} kg
+                      {shippingQuote.billedWeightKg !== shippingQuote.weightKg
+                        ? ` → ${shippingQuote.billedWeightKg} kg`
+                        : ""})
+                    </span>
+                    <span style={{ fontWeight: "600", flexShrink: 0 }}>{formatUsd(shippingQuote.shippingUsd)}</span>
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      borderTop: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid #e7dfd4",
+                      marginTop: "4px",
+                      paddingTop: "6px",
+                      fontSize: "13.5px",
+                      fontWeight: "700",
+                      color: isDark ? "#d6b89c" : "#3b2314",
+                    }}
+                  >
+                    <span>{t("checkout.totalDue")}</span>
+                    <span>{formatUsd(grandTotalUsd)}</span>
+                  </div>
+                </>
               )}
             </div>
 
@@ -388,13 +516,31 @@ export default function BuyNowCheckoutModal({
               </div>
 
               <div>
+                <label style={labelStyle}>
+                  Destination Country (Aramex Zone {shippingQuote.zone} · {shippingQuote.transitDays}) *
+                </label>
+                <select
+                  required
+                  value={shippingCountry}
+                  onChange={(e) => setShippingCountry(e.target.value)}
+                  style={inputStyle}
+                >
+                  {countryOptions.map((c) => (
+                    <option key={`${c.code}-${c.name}`} value={c.code}>
+                      {c.name} (Zone {c.zone})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
                 <label style={labelStyle}>{t("checkout.addressLabel")}</label>
                 <textarea
                   required
                   rows={2}
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
-                  placeholder="Street, apartment, city, postal code, country"
+                  placeholder="Street, apartment, city, state/postal code"
                   style={{ ...inputStyle, resize: "vertical", minHeight: "58px" }}
                 />
               </div>
@@ -477,7 +623,7 @@ export default function BuyNowCheckoutModal({
                     padding: "8px 10px",
                   }}
                 >
-                  {t("cart.paypalAedNote", { usdAmount: `$${totalAmountUsd.toFixed(2)}` })}
+                  {t("cart.paypalAedNote", { usdAmount: `$${grandTotalUsd.toFixed(2)}` })}
                 </div>
               )}
 
@@ -573,7 +719,8 @@ export default function BuyNowCheckoutModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 

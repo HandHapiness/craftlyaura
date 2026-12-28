@@ -112,6 +112,12 @@ export default async function handler(req, res) {
       }
 
       const paidAmount = (session.amount_total || 0) / 100;
+      const metaShippingCost = Number(session.metadata?.shippingCost || 0) || 0;
+      const metaItemsSubtotal = Number(session.metadata?.itemsSubtotal || 0) || 0;
+      const resolvedSubtotal =
+        metaItemsSubtotal > 0
+          ? metaItemsSubtotal
+          : Math.max(0, Math.round(((paidAmount || summary.wholesaleTotal || 0) - metaShippingCost) * 100) / 100);
       const stripeShipping = session.shipping_details?.address
         ? [
           session.shipping_details.name,
@@ -135,7 +141,15 @@ export default async function handler(req, res) {
         businessName: customer.businessName || "",
         items: orderItems,
         totalQty: orderItems.reduce((acc, it) => acc + (Number(it.qty) || 1), 0),
-        subtotal: paidAmount || summary.wholesaleTotal || 0,
+        subtotal: resolvedSubtotal,
+        shippingCost: metaShippingCost,
+        shippingCountry: String(session.metadata?.shippingCountry || session.shipping_details?.address?.country || "").trim(),
+        shippingCountryCode: String(session.metadata?.shippingCountryCode || session.shipping_details?.address?.country || "").trim(),
+        shippingZone: Number(session.metadata?.shippingZone || 0) || null,
+        shippingZoneName: String(session.metadata?.shippingZoneName || "").trim(),
+        shippingWeightKg: Number(session.metadata?.shippingWeightKg || 0) || null,
+        shippingBilledWeightKg: Number(session.metadata?.shippingBilledWeightKg || 0) || null,
+        total: paidAmount || Math.round((resolvedSubtotal + metaShippingCost) * 100) / 100,
         minOrderRequired: summary.minOrder,
         paymentMethod: "stripe",
         paymentStatus: "paid",
@@ -150,7 +164,7 @@ export default async function handler(req, res) {
         notes: String(session.metadata?.notes || "").trim(),
         status: "pending",
         trackingNumber: "",
-        carrier: "",
+        carrier: "Aramex Express",
         createdAt: now,
         updatedAt: now,
       };

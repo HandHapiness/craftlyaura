@@ -164,13 +164,21 @@ function renderOrderItemsHtml(items = []) {
 }
 
 export async function notifyOrderReceived(order) {
+  const grandTotal = Number(order.total ?? order.subtotal ?? 0);
+  const shippingCost = Number(order.shippingCost || 0);
+  const shippingMeta = shippingCost > 0
+    ? `${order.currency || "USD"} ${shippingCost.toFixed(2)}${order.shippingZone ? ` (Aramex Zone ${order.shippingZone}${order.shippingWeightKg ? `, ${order.shippingWeightKg} kg` : ""})` : ""}`
+    : "";
+
   const lines = [
     `Order: ${order.orderNumber}`,
     `Customer: ${order.customerName || "Guest"} (${order.customerEmail || "N/A"})`,
     order.customerPhone ? `Phone: ${order.customerPhone}` : "",
+    order.shippingCountry ? `Destination: ${order.shippingCountry}` : "",
     order.shippingAddress ? `Shipping: ${order.shippingAddress}` : "",
+    shippingMeta ? `Shipping Fee: ${shippingMeta}` : "",
     `Payment Method: ${String(order.paymentMethod || "stripe").toUpperCase()}`,
-    `Total: ${order.currency || "USD"} ${Number(order.subtotal || 0).toFixed(2)}`,
+    `Total: ${order.currency || "USD"} ${grandTotal.toFixed(2)}`,
     `Items: ${(order.items || []).map((i) => `${i.qty || 1}x ${i.title}${i.selectedSize ? ` (${i.selectedSize})` : ""}${i.selectedColor ? ` [${i.selectedColor}]` : ""}`).join(" | ")}`,
   ].filter(Boolean);
 
@@ -189,7 +197,8 @@ export async function notifyOrderReceived(order) {
        <p>Thank you for shopping with <strong>CraftlyAura</strong>. We have received your order and are waiting to confirm your payment.</p>
        <p style="background:#faf6f1;padding:12px 14px;border-radius:10px;border:1px solid #e6dacd;">
          <strong>Order Number:</strong> ${escapeHtml(order.orderNumber)}<br/>
-         <strong>Total:</strong> ${escapeHtml(order.currency || "USD")} ${Number(order.subtotal || 0).toFixed(2)}<br/>
+         ${shippingMeta ? `<strong>Aramex Shipping:</strong> ${escapeHtml(shippingMeta)}<br/>` : ""}
+         <strong>Total:</strong> ${escapeHtml(order.currency || "USD")} ${grandTotal.toFixed(2)}<br/>
          <strong>Payment Status:</strong> Waiting for payment confirmation
        </p>
        ${renderOrderItemsHtml(order.items)}
@@ -200,7 +209,7 @@ export async function notifyOrderReceived(order) {
         to: order.customerEmail,
         subject: `Order Received — ${order.orderNumber} | CraftlyAura`,
         html,
-        text: `Hi ${order.customerName || "there"}, we received your order ${order.orderNumber} and are waiting to confirm payment. Total: ${order.currency || "USD"} ${Number(order.subtotal || 0).toFixed(2)}.`,
+        text: `Hi ${order.customerName || "there"}, we received your order ${order.orderNumber} and are waiting to confirm payment. Total: ${order.currency || "USD"} ${grandTotal.toFixed(2)}.`,
       })
     );
   }
@@ -209,18 +218,26 @@ export async function notifyOrderReceived(order) {
 }
 
 export async function notifyPaymentConfirmed(order) {
+  const grandTotal = Number(order.total ?? order.subtotal ?? 0);
+  const shippingCost = Number(order.shippingCost || 0);
+  const shippingMeta = shippingCost > 0
+    ? `${order.currency || "USD"} ${shippingCost.toFixed(2)}${order.shippingZone ? ` (Aramex Zone ${order.shippingZone}${order.shippingWeightKg ? `, ${order.shippingWeightKg} kg` : ""})` : ""}`
+    : "";
+
   const lines = [
     `Order: ${order.orderNumber}`,
     `Customer: ${order.customerName || "Guest"} (${order.customerEmail || "N/A"})`,
-    `Amount Paid: ${order.currency || "USD"} ${Number(order.subtotal || 0).toFixed(2)}`,
+    shippingMeta ? `Shipping Fee: ${shippingMeta}` : "",
+    `Amount Paid: ${order.currency || "USD"} ${grandTotal.toFixed(2)}`,
     `Gateway: ${String(order.paymentMethod || "stripe").toUpperCase()}`,
+    order.shippingCountry ? `Destination: ${order.shippingCountry}` : "",
     order.shippingAddress ? `Shipping: ${order.shippingAddress}` : "",
   ].filter(Boolean);
 
   const tasks = [
     notifyAdmins({
       title: `Payment Confirmed — ${order.orderNumber}`,
-      emailSubject: `Payment Received: ${order.orderNumber} (${order.currency || "USD"} ${Number(order.subtotal || 0).toFixed(2)})`,
+      emailSubject: `Payment Received: ${order.orderNumber} (${order.currency || "USD"} ${grandTotal.toFixed(2)})`,
       lines,
     }),
   ];
@@ -231,7 +248,8 @@ export async function notifyPaymentConfirmed(order) {
       `<p>Hi ${escapeHtml(order.customerName || "there")},</p>
        <p>Great news! Your payment for order <strong>${escapeHtml(order.orderNumber)}</strong> has been confirmed.</p>
        <p style="background:#eefbf3;padding:12px 14px;border-radius:10px;border:1px solid #bbf7d0;color:#14532d;">
-         <strong>Amount Paid:</strong> ${escapeHtml(order.currency || "USD")} ${Number(order.subtotal || 0).toFixed(2)}<br/>
+         ${shippingMeta ? `<strong>Aramex Shipping:</strong> ${escapeHtml(shippingMeta)}<br/>` : ""}
+         <strong>Amount Paid:</strong> ${escapeHtml(order.currency || "USD")} ${grandTotal.toFixed(2)}<br/>
          <strong>Payment Method:</strong> ${escapeHtml(String(order.paymentMethod || "stripe").toUpperCase())}
        </p>
        ${renderOrderItemsHtml(order.items)}
@@ -242,7 +260,7 @@ export async function notifyPaymentConfirmed(order) {
         to: order.customerEmail,
         subject: `Payment Confirmed — ${order.orderNumber} | CraftlyAura`,
         html,
-        text: `Your payment for order ${order.orderNumber} has been confirmed. Amount: ${order.currency || "USD"} ${Number(order.subtotal || 0).toFixed(2)}.`,
+        text: `Your payment for order ${order.orderNumber} has been confirmed. Amount: ${order.currency || "USD"} ${grandTotal.toFixed(2)}.`,
       })
     );
   }

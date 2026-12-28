@@ -5,6 +5,7 @@ import { getOrders, saveOrders } from "@/lib/customerAuth";
 import { notifyOrderReceived } from "@/lib/notifications";
 import { getContentLive } from "@/pages/api/admin/content";
 import { sanitizePreferences, sanitizeCurrency, convertUsdAmount, parsePriceNumber } from "@/lib/currency";
+import { calculateAramexShipping } from "@/lib/aramexShipping";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -76,10 +77,25 @@ export default async function handler(req, res) {
       });
     }
 
-    total = Math.round(total * 100) / 100;
-    if (normalizedItems.length === 0 || total <= 0) {
+    const subtotal = Math.round(total * 100) / 100;
+    if (normalizedItems.length === 0 || subtotal <= 0) {
       return res.status(400).json({ error: "No valid priced items found." });
     }
+
+    const shippingCountryInput = String(
+      body.shippingCountry || customerInfo?.country || customerInfo?.shippingCountry || ""
+    ).trim();
+    const shippingQuote = calculateAramexShipping({
+      items: normalizedItems,
+      country: shippingCountryInput,
+      shippingAddress,
+    });
+    const shippingConverted = convertUsdAmount(
+      shippingQuote.shippingUsd,
+      paypalCurrency,
+      preferences.currencyRates
+    );
+    const grandTotal = Math.round((subtotal + shippingConverted) * 100) / 100;
 
     const protocol = req.headers["x-forwarded-proto"] || "http";
     const host = req.headers.host;
@@ -88,10 +104,10 @@ export default async function handler(req, res) {
     const now = new Date().toISOString();
 
     const ppOrder = await createPayPalOrder({
-      amount: total,
+      amount: grandTotal,
       currency: paypalCurrency,
       referenceId: orderNumber,
-      description: `${normalizedItems[0].title}${normalizedItems.length > 1 ? ` +${normalizedItems.length - 1} more` : ""}`,
+      description: `${normalizedItems[0].title}${normalizedItems.length > 1 ? ` +${normalizedItems.length - 1} more` : ""} + Aramex ${shippingQuote.zoneCode}`,
       returnUrl: `${origin}/success?gateway=paypal&order_number=${encodeURIComponent(orderNumber)}`,
       cancelUrl: `${origin}/cancel`,
     });
@@ -104,18 +120,26 @@ export default async function handler(req, res) {
       customerEmail: email,
       customerPhone: phone,
       shippingAddress,
+      shippingCountry: shippingQuote.countryName,
+      shippingCountryCode: shippingQuote.countryCode,
+      shippingZone: shippingQuote.zone,
+      shippingZoneName: shippingQuote.zoneName,
+      shippingWeightKg: shippingQuote.weightKg,
+      shippingBilledWeightKg: shippingQuote.billedWeightKg,
+      shippingMad: shippingQuote.madAmount,
+      shippingCost: shippingConverted,
       notes: String(customerInfo.note || "").trim().slice(0, 400),
       items: normalizedItems,
       totalQty: normalizedItems.reduce((acc, it) => acc + it.qty, 0),
-      subtotal: total,
-      total,
+      subtotal,
+      total: grandTotal,
       currency: paypalCurrency,
       paymentMethod: "paypal",
       paymentStatus: "pending",
       paypalOrderId: ppOrder.id,
       status: "Pending",
       trackingNumber: "",
-      carrier: "",
+      carrier: "Aramex Express",
       createdAt: now,
       updatedAt: now,
     };

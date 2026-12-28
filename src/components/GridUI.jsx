@@ -549,6 +549,7 @@ export function UnifiedControlBar({
   if (slotInfo.hidden) return null;
 
   return (
+    <>
     <div
       className={`control-bar-container ${isTopSlot ? "control-bar-top" : "control-bar-bottom"} ${!isLeftSlot && !isRightSlot ? "is-centered" : ""} ${hasActiveSelection ? "has-product-actions" : ""}`}
       style={{
@@ -1448,13 +1449,6 @@ export function UnifiedControlBar({
         )}
       </AnimatePresence>
 
-      <BuyNowCheckoutModal
-        open={buyNowOpen}
-        items={buyNowItems}
-        onClose={() => setBuyNowOpen(false)}
-        fallbackStripeEnabled={Boolean(cmsConfig?.stripe?.enabled)}
-      />
-
       {/* 
         THE ISLAND CONTAINER
         - layout: Animates width/height changes
@@ -2267,6 +2261,14 @@ export function UnifiedControlBar({
         }
       `}</style>
     </div>
+
+    <BuyNowCheckoutModal
+      open={buyNowOpen}
+      items={buyNowItems}
+      onClose={() => setBuyNowOpen(false)}
+      fallbackStripeEnabled={Boolean(cmsConfig?.stripe?.enabled)}
+    />
+    </>
   );
 }
 

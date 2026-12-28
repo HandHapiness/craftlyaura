@@ -1,12 +1,19 @@
 // src/components/WholesaleCartDrawer.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCustomer } from "@/context/CustomerContext";
 import { useStorefront } from "@/context/StorefrontContext";
 import { formatCountdown, getWholesalePrice, parsePriceNumber } from "@/lib/wholesale";
 import { normalizeColorHex } from "@/lib/productVariations";
+import {
+  calculateAramexShipping,
+  getSelectableAramexCountries,
+  resolveCountryZone,
+} from "@/lib/aramexShipping";
 import BuyNowCheckoutModal from "@/components/BuyNowCheckoutModal";
+
+const WHOLESALE_COUNTRY_KEY = "ca_wholesale_country_v1";
 
 function formatGuestExpiry(expiresAt, nowMs) {
   if (!expiresAt || !nowMs) return "2h";
@@ -44,12 +51,33 @@ export default function WholesaleCartDrawer() {
   const [placing, setPlacing] = useState(false);
   const [orderErr, setOrderErr] = useState("");
   const [orderNote, setOrderNote] = useState("");
+  const [shippingCountry, setShippingCountry] = useState("US");
   const [showOrderNote, setShowOrderNote] = useState(false);
   const [noteDrafts, setNoteDrafts] = useState({});
   const [openItemNotes, setOpenItemNotes] = useState({});
   const [acceptedPolicies, setAcceptedPolicies] = useState(false);
   const [retailCheckoutOpen, setRetailCheckoutOpen] = useState(false);
   const [nowMs, setNowMs] = useState(0);
+
+  const countryOptions = useMemo(() => getSelectableAramexCountries(), []);
+
+  useEffect(() => {
+    if (!cartDrawerOpen) return;
+    const rafId = window.requestAnimationFrame(() => {
+      try {
+        const stored = localStorage.getItem(WHOLESALE_COUNTRY_KEY);
+        if (stored) {
+          setShippingCountry(stored);
+          return;
+        }
+      } catch {}
+      const resolved = resolveCountryZone("", customer?.shippingAddress || "");
+      if (resolved.found) {
+        setShippingCountry(resolved.code);
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [cartDrawerOpen, customer?.shippingAddress]);
 
   useEffect(() => {
     if (!cartDrawerOpen || !isGuestCart) return;
@@ -66,8 +94,31 @@ export default function WholesaleCartDrawer() {
   }, [cartDrawerOpen, isGuestCart]);
 
   const countdown = formatCountdown(offerStatus.remainingMs);
-  const cart = Array.isArray(contextCart) ? contextCart : (customer?.cart || []);
+  const cart = useMemo(
+    () => (Array.isArray(contextCart) ? contextCart : (customer?.cart || [])),
+    [contextCart, customer?.cart]
+  );
   const guestTimeLeft = formatGuestExpiry(guestCartExpiresAt, nowMs);
+
+  const shippingQuote = useMemo(
+    () =>
+      calculateAramexShipping({
+        items: cart,
+        country: shippingCountry,
+        shippingAddress: customer?.shippingAddress || "",
+      }),
+    [cart, shippingCountry, customer?.shippingAddress]
+  );
+
+  const estimatedTotalWithShipping =
+    Math.round((cartSummary.wholesaleTotal + (cart.length > 0 ? shippingQuote.shippingUsd : 0)) * 100) / 100;
+
+  const handleCountryChange = (val) => {
+    setShippingCountry(val);
+    try {
+      localStorage.setItem(WHOLESALE_COUNTRY_KEY, val);
+    } catch {}
+  };
 
   const handleCheckout = async () => {
     setOrderErr("");
@@ -83,6 +134,7 @@ export default function WholesaleCartDrawer() {
     try {
       await placeOrder({
         shippingAddress: customer?.shippingAddress || "",
+        shippingCountry,
         notes: orderNote.trim(),
         acceptedPolicies: true,
         currency,
@@ -544,6 +596,52 @@ export default function WholesaleCartDrawer() {
                     <span>{t("prod.wholesaleOff")}</span>
                     <span>−{formatUsd(cartSummary.savings)}</span>
                   </div>
+
+                  {/* Aramex Shipping Destination & Live Weight Calculation */}
+                  <div style={{ display: "flex", flexDirection: "column", gap: "5px", marginTop: "2px" }}>
+                    <label style={{ fontSize: "11px", fontWeight: "600", color: mutedText }}>
+                      Shipping Destination (Aramex Zone {shippingQuote.zone} · {shippingQuote.transitDays})
+                    </label>
+                    <select
+                      value={shippingCountry}
+                      onChange={(e) => handleCountryChange(e.target.value)}
+                      style={{
+                        width: "100%",
+                        boxSizing: "border-box",
+                        padding: "7px 9px",
+                        borderRadius: "9px",
+                        border: isDark ? "1px solid rgba(255,255,255,0.16)" : "1px solid rgba(0,0,0,0.14)",
+                        background: inputBg,
+                        color: primaryText,
+                        fontSize: "12px",
+                        outline: "none",
+                      }}
+                    >
+                      {countryOptions.map((c) => (
+                        <option key={`${c.code}-${c.name}`} value={c.code}>
+                          {c.name} (Zone {c.zone})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: primaryText }}>
+                    <span>
+                      Aramex Express ({shippingQuote.weightKg} kg
+                      {shippingQuote.billedWeightKg !== shippingQuote.weightKg
+                        ? ` → ${shippingQuote.billedWeightKg} kg bracket`
+                        : ""}
+                      )
+                    </span>
+                    <span style={{ fontWeight: "700", color: brandText }}>{formatUsd(shippingQuote.shippingUsd)}</span>
+                  </div>
+                  <div style={{ fontSize: "10.5px", color: mutedText, lineHeight: 1.35 }}>
+                    Weight: {shippingQuote.standardQty > 0 ? `${shippingQuote.standardQty} × 0.5 kg` : ""}
+                    {shippingQuote.standardQty > 0 && shippingQuote.largeXlQty > 0 ? " + " : ""}
+                    {shippingQuote.largeXlQty > 0 ? `${shippingQuote.largeXlQty} × 1 kg (Large/XL)` : ""}
+                    {shippingQuote.usedPerKgRate ? ` · Bulk rate (${shippingQuote.perKgMad} MAD/kg over ${shippingQuote.maxTableKg} kg)` : ""}
+                  </div>
+
                   <div
                     style={{
                       fontSize: "11.5px",
@@ -577,9 +675,21 @@ export default function WholesaleCartDrawer() {
 
             {/* Compact Sticky Bottom Checkout Bar */}
             <div style={{ flexShrink: 0, padding: "11px 18px", paddingBottom: "max(12px, env(safe-area-inset-bottom))", borderTop: cardBorder, background: footerBg, display: "flex", flexDirection: "column", gap: "8px", boxShadow: isDark ? "0 -6px 20px rgba(0,0,0,0.35)" : "0 -6px 18px rgba(0,0,0,0.06)" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "15px", fontWeight: "700", color: primaryText }}>
-                <span>{t("cart.wholesaleSubtotal")}</span>
-                <span>{formatUsd(cartSummary.wholesaleTotal)}</span>
+              <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12.5px", color: mutedText }}>
+                  <span>{t("cart.wholesaleSubtotal")}</span>
+                  <span>{formatUsd(cartSummary.wholesaleTotal)}</span>
+                </div>
+                {cart.length > 0 && (
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", color: mutedText }}>
+                    <span>Aramex Express (Zone {shippingQuote.zone} · {shippingQuote.weightKg} kg)</span>
+                    <span>{formatUsd(shippingQuote.shippingUsd)}</span>
+                  </div>
+                )}
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "15px", fontWeight: "700", color: primaryText }}>
+                  <span>{t("checkout.totalDue")}</span>
+                  <span>{formatUsd(estimatedTotalWithShipping)}</span>
+                </div>
               </div>
               {!isGuestCart && cart.length > 0 && (
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", fontSize: "11.5px", color: primaryText, flexWrap: "wrap" }}>
@@ -629,7 +739,7 @@ export default function WholesaleCartDrawer() {
                       cursor: "pointer",
                     }}
                   >
-                    {t("cart.signInToCheckout")} ({formatUsd(cartSummary.wholesaleTotal)})
+                    {t("cart.signInToCheckout")} ({formatUsd(estimatedTotalWithShipping)})
                   </button>
                   <button
                     type="button"
@@ -688,7 +798,7 @@ export default function WholesaleCartDrawer() {
                     {placing
                       ? t("cart.processing")
                       : cartSummary.meetsMinimum
-                      ? `${t("cart.checkoutWholesale")} (${formatUsd(cartSummary.wholesaleTotal)})`
+                      ? `${t("cart.checkoutWholesale")} (${formatUsd(estimatedTotalWithShipping)})`
                       : t("cart.unlockMoreSavings", {
                           remaining: formatUsd(cartSummary.remainingToMin),
                           min: formatUsd(cartSummary.minOrder),

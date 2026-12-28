@@ -9,6 +9,7 @@ import { getOrders, saveOrders } from "@/lib/customerAuth";
 import { notifyOrderReceived } from "@/lib/notifications";
 import { getContentLive } from "@/pages/api/admin/content";
 import { sanitizePreferences, sanitizeCurrency, convertUsdAmount, parsePriceNumber } from "@/lib/currency";
+import { calculateAramexShipping } from "@/lib/aramexShipping";
 
 const CONTENT_FILE = path.resolve(process.cwd(), "backend/content.json");
 let cmsStripeCache = { mtimeMs: 0, stripe: { enabled: false, currency: "usd" } };
@@ -170,8 +171,40 @@ export default async function handler(req, res) {
       });
     }
 
+    const shippingCountryInput = String(
+      body.shippingCountry || customerInfo?.country || customerInfo?.shippingCountry || ""
+    ).trim();
+
     if (lineItems.length === 0) {
       return res.status(400).json({ error: "Title and valid price are required." });
+    }
+
+    const shippingQuote = calculateAramexShipping({
+      items: normalizedItems,
+      country: shippingCountryInput,
+      shippingAddress,
+    });
+    const shippingConverted = convertUsdAmount(
+      shippingQuote.shippingUsd,
+      requestedCurrency,
+      preferences.currencyRates
+    );
+    const shippingCents = Math.round(shippingConverted * 100);
+    const subtotalAmount = Math.round(totalAmount * 100) / 100;
+    const grandTotalAmount = Math.round((subtotalAmount + shippingConverted) * 100) / 100;
+
+    if (shippingCents > 0) {
+      lineItems.push({
+        price_data: {
+          currency,
+          product_data: {
+            name: `Aramex Express Shipping (${shippingQuote.zoneCode})`,
+            description: `${shippingQuote.countryName} · ${shippingQuote.weightKg} kg (billed ${shippingQuote.billedWeightKg} kg)`,
+          },
+          unit_amount: shippingCents,
+        },
+        quantity: 1,
+      });
     }
 
     const orderNumber = `CA-${Date.now().toString().slice(-6)}`;
@@ -185,7 +218,13 @@ export default async function handler(req, res) {
         customerName: fullName.slice(0, 120),
         customerPhone: phone.slice(0, 50),
         shippingAddress: shippingAddress.slice(0, 480),
-        itemCount: String(lineItems.reduce((acc, li) => acc + (li.quantity || 1), 0)),
+        shippingCountry: String(shippingQuote.countryName || "").slice(0, 120),
+        shippingCountryCode: String(shippingQuote.countryCode || "").slice(0, 12),
+        shippingZone: String(shippingQuote.zone),
+        shippingWeightKg: String(shippingQuote.weightKg),
+        shippingBilledWeightKg: String(shippingQuote.billedWeightKg),
+        shippingCost: String(shippingConverted),
+        itemCount: String(normalizedItems.reduce((acc, it) => acc + it.qty, 0)),
         itemsSummary: summaryParts.join(" | ").slice(0, 480),
         selectedSize: String(first.selectedSize || "").trim().slice(0, 60),
         selectedColor: String(first.selectedColor || "").trim().slice(0, 60),
@@ -206,18 +245,26 @@ export default async function handler(req, res) {
       customerEmail: email,
       customerPhone: phone,
       shippingAddress,
+      shippingCountry: shippingQuote.countryName,
+      shippingCountryCode: shippingQuote.countryCode,
+      shippingZone: shippingQuote.zone,
+      shippingZoneName: shippingQuote.zoneName,
+      shippingWeightKg: shippingQuote.weightKg,
+      shippingBilledWeightKg: shippingQuote.billedWeightKg,
+      shippingMad: shippingQuote.madAmount,
+      shippingCost: shippingConverted,
       notes: customerNote,
       items: normalizedItems,
       totalQty: normalizedItems.reduce((acc, it) => acc + it.qty, 0),
-      subtotal: Math.round(totalAmount * 100) / 100,
-      total: Math.round(totalAmount * 100) / 100,
+      subtotal: subtotalAmount,
+      total: grandTotalAmount,
       currency: currency.toUpperCase(),
       paymentMethod: "stripe",
       paymentStatus: "pending",
       stripeSessionId: session.id,
       status: "Pending",
       trackingNumber: "",
-      carrier: "",
+      carrier: "Aramex Express",
       createdAt: now,
       updatedAt: now,
     };

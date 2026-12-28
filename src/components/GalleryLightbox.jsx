@@ -265,12 +265,13 @@ export default function GalleryLightbox({ product, initialIndex = 0, onClose }) 
     setActiveIdx((prev) => (prev - 1 + images.length) % images.length);
   };
 
-  // Keyboard navigation (ignore when typing in note input)
+  // Keyboard navigation (ignore when typing in note input or checkout modal is open)
   useEffect(() => {
     if (!product) return;
     const onKeyDown = (e) => {
+      if (buyNowOpen || document.querySelector('[data-hbs-buynow-modal="true"]')) return;
       const tag = e.target?.tagName?.toLowerCase();
-      if (tag === "input" || tag === "textarea") {
+      if (tag === "input" || tag === "textarea" || tag === "select") {
         if (e.key === "Escape") onClose?.();
         return;
       }
@@ -281,7 +282,7 @@ export default function GalleryLightbox({ product, initialIndex = 0, onClose }) 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [product, images.length]);
+  }, [product, images.length, buyNowOpen]);
 
   // Pricing calculations
   const activeSizeObj = useMemo(() => {
@@ -550,6 +551,7 @@ export default function GalleryLightbox({ product, initialIndex = 0, onClose }) 
     stagedItems.length > 0;
 
   return (
+    <>
     <AnimatePresence>
       {product && (
         <motion.div
@@ -1209,13 +1211,6 @@ export default function GalleryLightbox({ product, initialIndex = 0, onClose }) 
               </div>
             </div>
           </motion.div>
-
-          <BuyNowCheckoutModal
-            open={buyNowOpen}
-            items={buyNowItems}
-            onClose={() => setBuyNowOpen(false)}
-            fallbackStripeEnabled={stripeEnabled}
-          />
 
           <style>{`
             .gl-backdrop {
@@ -2136,5 +2131,13 @@ export default function GalleryLightbox({ product, initialIndex = 0, onClose }) 
         </motion.div>
       )}
     </AnimatePresence>
+
+    <BuyNowCheckoutModal
+      open={buyNowOpen}
+      items={buyNowItems}
+      onClose={() => setBuyNowOpen(false)}
+      fallbackStripeEnabled={stripeEnabled}
+    />
+    </>
   );
 }

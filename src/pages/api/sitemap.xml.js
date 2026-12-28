@@ -27,6 +27,8 @@ export default async function handler(req, res) {
     { path: "/shipping-policy", priority: "0.6", changefreq: "monthly" },
     { path: "/return-policy", priority: "0.6", changefreq: "monthly" },
     { path: "/privacy-policy", priority: "0.5", changefreq: "monthly" },
+    { path: "/terms-of-service", priority: "0.6", changefreq: "monthly" },
+    { path: "/contact", priority: "0.7", changefreq: "monthly" },
   ];
 
   const activeProducts = (Array.isArray(productsWrap?.products) ? productsWrap.products : [])

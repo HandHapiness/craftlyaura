@@ -1340,6 +1340,13 @@ export default function AccountPage() {
                         <strong style={{ color: isDark ? "#d6b89c" : "#3b2314" }}>
                           {formatUsd(o.total ?? o.subtotal ?? 0)}
                         </strong>
+                        {Number(o.shippingCost || 0) > 0 && (
+                          <span>
+                            {" "}· Aramex {o.shippingZone ? `Zone ${o.shippingZone}` : "Express"}
+                            {o.shippingWeightKg ? ` (${o.shippingWeightKg} kg)` : ""}:{" "}
+                            {formatUsd(o.shippingCost)}
+                          </span>
+                        )}
                       </div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>

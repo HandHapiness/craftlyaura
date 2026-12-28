@@ -241,6 +241,12 @@ export default function MobileMenus({ onContactClick }) {
                   <Link href="/privacy-policy" onClick={closeAll} className="mobile-menu-pill">
                     {t("nav.privacy")}
                   </Link>
+                  <Link href="/terms-of-service" onClick={closeAll} className="mobile-menu-pill">
+                    Terms of Service
+                  </Link>
+                  <Link href="/contact" onClick={closeAll} className="mobile-menu-pill">
+                    {t("nav.contact")}
+                  </Link>
                   <Link href="/become-a-partner" onClick={closeAll} className="mobile-menu-pill mobile-menu-partner">
                     {t("nav.becomePartner")}
                   </Link>

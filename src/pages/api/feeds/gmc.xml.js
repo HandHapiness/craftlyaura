@@ -249,7 +249,7 @@ export default async function handler(req, res) {
     const baseUrl = String(seo.canonicalBaseUrl || "https://www.craftlyaura.com").replace(/\/+$/, "");
     const currency = String(gmc.currency || "USD").toUpperCase();
 
-    const gmcCountry = String(gmc.targetCountry || "US").toUpperCase().slice(0, 2);
+    const gmcCountry = String(gmc.targetCountry || gmc.country || "US").toUpperCase().slice(0, 2);
     const shippingService = String(gmc.shippingService || "DHL / FedEx International Express").trim();
     const flatShippingPrice = Number.isFinite(Number(gmc.shippingPrice)) && Number(gmc.shippingPrice) >= 0
       ? Number(gmc.shippingPrice)
@@ -277,9 +277,17 @@ export default async function handler(req, res) {
           : `${baseUrl}${String(p.image_url).startsWith("/") ? "" : "/"}${p.image_url}`;
         // Always point directly to our own canonical product landing page (never third-party links)
         const link = `${baseUrl}/?product=${encodeURIComponent(id)}`;
+        const cleanTitle = String(p.title)
+          .replace(/\s*\|\s*/g, " - ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 150);
         const desc = String(
-          p.description || `${p.title} — Handcrafted in Marrakech, Morocco by master artisans.`
-        ).slice(0, 4900);
+          p.description || `${cleanTitle} - Handcrafted in Marrakech, Morocco by master artisans.`
+        )
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 4900);
         const additionalImgs = Array.isArray(p.gallery)
           ? p.gallery
               .filter((u) => u && u !== p.image_url)
@@ -301,7 +309,7 @@ export default async function handler(req, res) {
 
         return `    <item>
       <g:id>${escapeXml(id)}</g:id>
-      <g:title>${escapeXml(String(p.title).slice(0, 150))}</g:title>
+      <g:title>${escapeXml(cleanTitle)}</g:title>
       <g:description>${escapeXml(desc)}</g:description>
       <g:link>${escapeXml(link)}</g:link>
       <g:image_link>${escapeXml(image)}</g:image_link>

@@ -34,6 +34,8 @@ const POLICY_LINKS = [
   { href: "/shipping-policy", key: "nav.shipping", fallback: "Shipping Policy" },
   { href: "/return-policy", key: "nav.returns", fallback: "Return Policy" },
   { href: "/privacy-policy", key: "nav.privacy", fallback: "Privacy Policy" },
+  { href: "/terms-of-service", key: "nav.terms", fallback: "Terms of Service" },
+  { href: "/contact", key: "nav.contact", fallback: "Contact Us" },
   { href: "/become-a-partner", key: "nav.becomePartner", fallback: "Become a Partner" },
 ];
 
@@ -226,7 +228,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                         paddingBottom: "2px",
                       }}
                     >
-                      {t(link.key) || link.fallback}
+                      {t(link.key) === link.key ? link.fallback : (t(link.key) || link.fallback)}
                     </Link>
                   );
                 })}
@@ -379,6 +381,9 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                   </a>
                 </>
               ) : null}
+              <div style={{ marginTop: "6px", fontSize: "11.5px", color: isDark ? "#8f8f99" : "#777" }}>
+                Accepted payments: Visa, Mastercard, American Express (Stripe) · PayPal · Prices in USD by default
+              </div>
             </div>
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
               {activeSocials.length > 0 ? (
@@ -413,7 +418,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                   href={link.href}
                   style={{ color: isDark ? "#a1a1aa" : "#555", textDecoration: "none" }}
                 >
-                  {t(link.key) || link.fallback}
+                  {t(link.key) === link.key ? link.fallback : (t(link.key) || link.fallback)}
                 </Link>
               ))}
             </div>
