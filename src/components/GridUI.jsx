@@ -13,7 +13,7 @@ import { parseSlot } from "@/lib/layoutConfig";
 import BuyNowCheckoutModal, { prefetchCheckoutSettings } from "@/components/BuyNowCheckoutModal";
 import CartBasketIcon from "@/components/CartBasketIcon";
 import { triggerFlyToCart } from "@/components/FlyToCartOverlay";
-import { SMART_COLLECTION_NAMES, SECTION_IDX } from "@/lib/smartCollections";
+import { SMART_COLLECTION_NAMES } from "@/lib/smartCollections";
 // 1. THE PHYSICS
 // High stiffness, moderate damping = "Snappy but smooth" (Apple feel)
 const islandTransition = {
@@ -34,6 +34,9 @@ export function UnifiedControlBar({
   onFilterChange,
   slot = "bottom-center",
   initialCmsConfig = null,
+  collectionList = null,
+  footwearIndex = 0,
+  recommendedIndex = 6,
   recommendedKeywords = [],
   hasRecommendedMatches = false,
   onAddRecommendedQuery = null,
@@ -110,11 +113,14 @@ export function UnifiedControlBar({
   }, [initialCmsConfig]);
 
   const collections = React.useMemo(() => {
+    if (Array.isArray(collectionList) && collectionList.length > 0) {
+      return collectionList.map((c) => c?.name).filter(Boolean);
+    }
     const cmsNames = Array.isArray(cmsConfig?.collections)
       ? cmsConfig.collections.map((c) => c?.name).filter(Boolean)
       : [];
     return SMART_COLLECTION_NAMES.map((fallback, i) => (i < 4 && cmsNames[i] ? cmsNames[i] : fallback));
-  }, [cmsConfig]);
+  }, [collectionList, cmsConfig]);
 
   const nikeFilters = [
     { id: "all", label: t("col.all") },
@@ -1917,8 +1923,8 @@ export function UnifiedControlBar({
                 })}
               </div>
 
-              {/* Nike Filters - only show when Nike collection is active (desktop only) */}
-              {currentCollection === 0 && (
+              {/* Footwear Filters - only show when Footwear collection is active (desktop only) */}
+              {footwearIndex >= 0 && currentCollection === footwearIndex && (
                 <div className="desktop-filters">
                   {/* Vertical Divider */}
                   <motion.div
@@ -1965,7 +1971,7 @@ export function UnifiedControlBar({
 
       {/* Recommended keyword match bar - appears above main bar when Recommended tab is active */}
       <AnimatePresence>
-        {currentCollection === SECTION_IDX.RECOMMENDED && !isZoomedIn && !hasActiveSelection && (
+        {recommendedIndex >= 0 && currentCollection === recommendedIndex && !isZoomedIn && !hasActiveSelection && (
           <motion.div
             key="recommended-keyword-bar"
             initial={{ opacity: 0, y: isTopSlot ? -10 : 12, scale: 0.97 }}
@@ -2092,9 +2098,9 @@ export function UnifiedControlBar({
         )}
       </AnimatePresence>
 
-      {/* Mobile Nike Filters - appears above main bar */}
+      {/* Mobile Footwear Filters - appears above main bar */}
       <AnimatePresence>
-        {currentCollection === 0 && !isZoomedIn && !hasActiveSelection && (
+        {footwearIndex >= 0 && currentCollection === footwearIndex && !isZoomedIn && !hasActiveSelection && (
           <motion.div
             className="mobile-filters"
             initial={{ opacity: 0, y: 20 }}

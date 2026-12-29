@@ -1,6 +1,7 @@
 // src/pages/api/sitemap.xml.js
 import { getRuntimeIntegrations } from "@/lib/integrationsStore";
 import { getProductsLive } from "@/lib/productsStore";
+import { getArticlesLive } from "@/lib/articlesStore";
 
 function escapeXml(str) {
   return String(str ?? "")
@@ -12,15 +13,25 @@ function escapeXml(str) {
 }
 
 export default async function handler(req, res) {
-  const [rt, productsWrap] = await Promise.all([
+  const [rt, productsWrap, articlesWrap] = await Promise.all([
     getRuntimeIntegrations(),
     getProductsLive().catch(() => ({ products: [] })),
+    getArticlesLive({ includeNonPublished: false }).catch(() => ({ articles: [] })),
   ]);
   const baseUrl = String(rt.seo?.canonicalBaseUrl || "https://www.craftlyaura.com").replace(/\/+$/, "");
   const today = new Date().toISOString().split("T")[0];
 
+  const publishedArticles = Array.isArray(articlesWrap?.articles) ? articlesWrap.articles : [];
+
   const routes = [
     { path: "/", priority: "1.0", changefreq: "daily" },
+    { path: "/about-us", priority: "0.85", changefreq: "monthly" },
+    { path: "/blog", priority: "0.9", changefreq: "weekly" },
+    ...publishedArticles.map((art) => ({
+      path: `/blog/${encodeURIComponent(art.slug)}`,
+      priority: art.featured ? "0.85" : "0.75",
+      changefreq: "monthly",
+    })),
     { path: "/reviews", priority: "0.8", changefreq: "weekly" },
     { path: "/faq", priority: "0.8", changefreq: "weekly" },
     { path: "/become-a-partner", priority: "0.8", changefreq: "weekly" },

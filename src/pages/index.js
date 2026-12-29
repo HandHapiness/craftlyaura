@@ -182,14 +182,14 @@ export default function HomePage({
   const freeThreshold = Number.isFinite(Number(gmc.freeShippingThreshold)) && Number(gmc.freeShippingThreshold) > 0
     ? Number(gmc.freeShippingThreshold)
     : 0;
-  const bizCountryRaw = String(biz.country || "United Kingdom").trim();
-  const bizCountryCode = /^united kingdom$|^uk$|^great britain$/i.test(bizCountryRaw) ? "GB" : bizCountryRaw;
-  const applicableReturnCountries = Array.from(new Set([targetCountry, "GB"]));
+  const bizCountryRaw = String(biz.country || "United States").trim();
+  const bizCountryCode = /^united states$|^usa$|^us$/i.test(bizCountryRaw) ? "US" : bizCountryRaw;
+  const applicableReturnCountries = Array.from(new Set([targetCountry, "US", "MA"]));
 
   const returnPolicySchema = {
     "@type": "MerchantReturnPolicy",
     applicableCountry: applicableReturnCountries,
-    returnPolicyCountry: "GB",
+    returnPolicyCountry: "US",
     returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
     merchantReturnDays: 14,
     returnMethod: "https://schema.org/ReturnByMail",
@@ -206,7 +206,7 @@ export default function HomePage({
           ...(biz.postalCode ? { postalCode: biz.postalCode } : {}),
           addressCountry: bizCountryCode,
         }
-      : { "@type": "PostalAddress", addressCountry: "GB" };
+      : { "@type": "PostalAddress", addressCountry: "US" };
 
   const onlineStoreSchema = {
     "@context": "https://schema.org",

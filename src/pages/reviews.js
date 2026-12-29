@@ -599,7 +599,7 @@ export default function ReviewsPage({ initialSummary, initialReviews }) {
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    placeholder="e.g. London, UK"
+                    placeholder="e.g. Austin, TX, USA"
                     style={inputStyle}
                   />
                 </div>

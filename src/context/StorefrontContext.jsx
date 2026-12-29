@@ -54,13 +54,13 @@ export function StorefrontProvider({ children, initialContent = null }) {
   }, [initialContent]);
 
   const [businessInfo, setBusinessInfo] = useState({
-    legalName: "CraftlyAura",
+    legalName: "CraftlyAura LLC",
     email: "contact@craftlyaura.com",
     phone: "",
     postalAddress: "",
     city: "",
     postalCode: "",
-    country: "United Kingdom",
+    country: "United States",
     returnAddress: "",
   });
 
@@ -348,13 +348,13 @@ export function useStorefront() {
       convertWholesaleUsd(val, "USD", DEFAULT_PREFERENCES.currencyRates, opts),
     cmsHeader: sanitizeBranding(null),
     businessInfo: {
-      legalName: "CraftlyAura",
+      legalName: "CraftlyAura LLC",
       email: "contact@craftlyaura.com",
       phone: "",
       postalAddress: "",
       city: "",
       postalCode: "",
-      country: "United Kingdom",
+      country: "United States",
       returnAddress: "",
     },
     gmcShipping: {

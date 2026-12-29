@@ -26,11 +26,11 @@ export default function BecomeAPartnerPage() {
 
   const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
-  const ukAddressDisplay = [
+  const usAddressDisplay = [
     businessInfo?.postalAddress,
     businessInfo?.city,
     businessInfo?.postalCode,
-    businessInfo?.country || "United Kingdom",
+    businessInfo?.country || "United States",
   ]
     .map((s) => String(s || "").trim())
     .filter(Boolean)
@@ -159,7 +159,7 @@ export default function BecomeAPartnerPage() {
           <strong>We reply within 48 hours maximum.</strong>
           <br />
           <span style={{ fontSize: "13px", color: isDark ? "#a1a1aa" : "#555" }}>
-            Business Address: <strong>{ukAddressDisplay || "United Kingdom"}</strong> · Email:{" "}
+            US LLC Address: <strong>{usAddressDisplay || "United States"}</strong> · Workshop &amp; Support: Marrakech, Morocco · Email:{" "}
             <a href={`mailto:${supportEmail}`} style={{ color: isDark ? "#d6b89c" : "#3b2314" }}>
               {supportEmail}
             </a>

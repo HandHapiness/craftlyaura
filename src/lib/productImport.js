@@ -5,6 +5,7 @@ import {
   getSizeAbbr,
   normalizeColorHex,
 } from "./productVariations";
+import { normalizeProductCategory } from "./catalogCategories";
 
 const COLUMN_ALIASES = {
   title: [
@@ -191,47 +192,6 @@ function currencySymbolForHeader(header) {
   if (h.includes("eur")) return "€";
   if (h.includes("gbr") || h.includes("gbp")) return "£";
   return "$";
-}
-
-function mapCategoryToBrand(rawCategory, title = "") {
-  const val = `${rawCategory || ""} ${title || ""}`.toLowerCase();
-  if (
-    val.includes("moroccan footwear") ||
-    val.includes("sandal") ||
-    val.includes("slipper") ||
-    val.includes("babouche") ||
-    val.includes("shoe") ||
-    val.includes("mule") ||
-    val.includes("boot") ||
-    val.includes("footwear")
-  ) {
-    return "Moroccan Footwear";
-  }
-  if (
-    val.includes("moroccan home") ||
-    val.includes("basket") ||
-    val.includes("decor") ||
-    val.includes("pouf") ||
-    val.includes("storage") ||
-    val.includes("planter") ||
-    val.includes("home") ||
-    val.includes("wall")
-  ) {
-    return "Moroccan Home";
-  }
-  if (
-    val.includes("moroccan bags") ||
-    val.includes("bag") ||
-    val.includes("tote") ||
-    val.includes("backpack") ||
-    val.includes("clutch") ||
-    val.includes("purse") ||
-    val.includes("handbag") ||
-    val.includes("crossbody")
-  ) {
-    return "Moroccan Bags";
-  }
-  return rawCategory ? String(rawCategory).trim() : "Moroccan Footwear";
 }
 
 function buildColumnMap(headers) {
@@ -443,7 +403,7 @@ export function parseProductsBuffer(buffer, filename = "upload.csv") {
         price: formattedPrice,
         image_url: primaryImage,
         product_url: productUrl,
-        brand: mapCategoryToBrand(rawBrand, title),
+        brand: normalizeProductCategory(rawBrand, title, descRes.value),
         primary_color: String(colorRes.value ?? "").trim() || "other",
         primary_color_hex: String(hexRes.value ?? "").trim() || "#888888",
         description: stripHtml(descRes.value),

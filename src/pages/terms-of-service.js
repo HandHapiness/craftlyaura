@@ -7,11 +7,11 @@ export default function TermsOfServicePage() {
   const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
   const legalName = businessInfo?.legalName || brandNameCompact;
-  const ukAddressDisplay = [
+  const usAddressDisplay = [
     businessInfo?.postalAddress,
     businessInfo?.city,
     businessInfo?.postalCode,
-    businessInfo?.country || "United Kingdom",
+    businessInfo?.country || "United States",
   ]
     .map((s) => String(s || "").trim())
     .filter(Boolean)
@@ -30,10 +30,12 @@ export default function TermsOfServicePage() {
     >
       <PolicySection heading="1. Overview &amp; Merchant Identity">
         <p>
-          This website is operated by <strong>{legalName}</strong> (trading as <strong>{brandNameCompact}</strong>),
-          established in 2018 and registered at <strong>{ukAddressDisplay || "United Kingdom"}</strong>, working
-          directly with artisan workshops in <strong>Marrakech, Morocco</strong>. By visiting our site or placing an
-          order, you agree to these Terms of Service and our linked policies.
+          This website is operated by <strong>{legalName}</strong> (registered in the United States as a{" "}
+          <strong>US LLC</strong> at <strong>{usAddressDisplay || "United States"}</strong>, trading as{" "}
+          <strong>{brandNameCompact}</strong>). Our sourcing, handcrafted production workshops, quality control,
+          and dedicated customer support team are based directly in <strong>Marrakech, Morocco</strong>—where our
+          traditional artisans (<em>maâlems</em>) craft each piece. By visiting our site or placing an order, you
+          agree to these Terms of Service and our linked policies.
         </p>
       </PolicySection>
 
@@ -99,8 +101,8 @@ export default function TermsOfServicePage() {
 
       <PolicySection heading="6. Privacy &amp; Customer Data">
         <p>
-          We handle personal data strictly in accordance with UK GDPR and international privacy standards and never
-          sell customer information. Read our{" "}
+          We handle personal data strictly in accordance with United States privacy frameworks, GDPR principles for
+          international buyers, and data protection standards and never sell customer information. Read our{" "}
           <Link href="/privacy-policy" style={{ color: "#3b2314", fontWeight: "600" }}>
             Privacy Policy
           </Link>{" "}
@@ -124,7 +126,8 @@ export default function TermsOfServicePage() {
         <p>
           To the fullest extent permitted by law, {legalName}&rsquo;s liability for any claim arising out of an order
           is limited to the total amount paid by the customer for that order. Nothing in these terms affects your
-          statutory consumer rights. These Terms are governed by the laws of England and Wales.
+          statutory consumer rights. These Terms are governed by the applicable laws of the United States under which{" "}
+          {legalName} is registered.
         </p>
       </PolicySection>
 
@@ -136,7 +139,7 @@ export default function TermsOfServicePage() {
           </Link>{" "}
           or reach us directly:
           <br />
-          <strong>{legalName}</strong> · {ukAddressDisplay || "United Kingdom"}
+          <strong>{legalName}</strong> (US LLC) · {usAddressDisplay || "United States"} · Artisan Workshop &amp; Support: Marrakech, Morocco
           <br />
           Email:{" "}
           <a href={`mailto:${supportEmail}`} style={{ color: "#3b2314" }}>

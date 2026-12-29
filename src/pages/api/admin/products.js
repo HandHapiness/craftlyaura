@@ -3,6 +3,7 @@ import { authenticateRequest } from "@/lib/adminAuth";
 import { getProductsLive, saveProductsLive } from "@/lib/productsStore";
 import { normalizeColorHex, getSizeAbbr, extractVariationsFromProduct } from "@/lib/productVariations";
 import { autoPostNewProduct } from "@/lib/socialPoster";
+import { normalizeProductCategory } from "@/lib/catalogCategories";
 
 function normalizePrice(value) {
   const str = String(value ?? "").trim();
@@ -132,7 +133,11 @@ export default async function handler(req, res) {
           price: normalizePrice(product.price),
           image_url: String(product.image_url).trim(),
           product_url: product.product_url ? String(product.product_url).trim() : "",
-          brand: product.brand || "Moroccan Footwear",
+          brand: normalizeProductCategory(
+            product.brand || product.category || "",
+            product.title || "",
+            product.description || ""
+          ),
           primary_color: product.primary_color || "other",
           primary_color_hex: product.primary_color_hex || "#888888",
           description: product.description ? String(product.description).trim() : "",
@@ -182,7 +187,11 @@ export default async function handler(req, res) {
           price: normalizePrice(product.price),
           image_url: String(product.image_url).trim(),
           product_url: product.product_url !== undefined ? String(product.product_url).trim() : (products[index].product_url || ""),
-          brand: product.brand || products[index].brand,
+          brand: normalizeProductCategory(
+            product.brand || product.category || products[index].brand || "",
+            product.title || "",
+            product.description !== undefined ? product.description : products[index].description || ""
+          ),
           primary_color: product.primary_color || products[index].primary_color,
           primary_color_hex: product.primary_color_hex || products[index].primary_color_hex,
           description: product.description !== undefined ? String(product.description).trim() : (products[index].description || ""),

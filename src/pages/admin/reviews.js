@@ -456,7 +456,7 @@ export default function AdminReviewsPage() {
               </div>
               <div>
                 <label style={{ display: "block", fontSize: "11.5px", color: "#aaa", marginBottom: "4px" }}>Location</label>
-                <input value={form.location} onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))} placeholder="London, UK" style={inputStyle} />
+                <input value={form.location} onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))} placeholder="Austin, TX, USA" style={inputStyle} />
               </div>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>

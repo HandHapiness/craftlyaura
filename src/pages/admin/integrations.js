@@ -143,13 +143,13 @@ export default function AdminIntegrationsPage() {
   });
 
   const [businessInfo, setBusinessInfo] = useState({
-    legalName: "CraftlyAura",
+    legalName: "CraftlyAura LLC",
     email: "contact@craftlyaura.com",
     phone: "",
     postalAddress: "",
     city: "",
     postalCode: "",
-    country: "United Kingdom",
+    country: "United States",
     returnAddress: "",
   });
 
@@ -241,13 +241,13 @@ export default function AdminIntegrationsPage() {
       faqs: Array.isArray(s.seo?.faqs) ? s.seo.faqs : [],
     });
     setBusinessInfo({
-      legalName: s.businessInfo?.legalName || "CraftlyAura",
+      legalName: s.businessInfo?.legalName || "CraftlyAura LLC",
       email: s.businessInfo?.email || "contact@craftlyaura.com",
       phone: s.businessInfo?.phone || "",
       postalAddress: s.businessInfo?.postalAddress || "",
       city: s.businessInfo?.city || "",
       postalCode: s.businessInfo?.postalCode || "",
-      country: s.businessInfo?.country || "United Kingdom",
+      country: s.businessInfo?.country || "United States",
       returnAddress: s.businessInfo?.returnAddress || "",
     });
     setSocialLinks({
@@ -1217,7 +1217,7 @@ export default function AdminIntegrationsPage() {
                 {/* Business Contact & Return Address (GMC Trust Compliance) */}
                 <div style={cardStyle}>
                   <h2 style={{ fontSize: "17px", fontWeight: "700", margin: "0 0 6px" }}>
-                    Business Contact, UK Postal Address &amp; Return Info (GMC Required)
+                    Business Contact, US LLC Postal Address &amp; Return Info (GMC Required)
                   </h2>
                   <p style={{ fontSize: "12px", color: "#9ca3af", margin: "0 0 14px" }}>
                     Automatically displayed in your Shipping Policy, Return Policy, Privacy Policy, Contact Modal, Footer, and Google Store Schema.
@@ -1249,7 +1249,7 @@ export default function AdminIntegrationsPage() {
                         type="text"
                         value={businessInfo.phone}
                         onChange={(e) => setBusinessInfo((p) => ({ ...p, phone: e.target.value }))}
-                        placeholder="+44 20 1234 5678"
+                        placeholder="+1 307 555 0199"
                         style={inputStyle}
                       />
                     </div>
@@ -1259,17 +1259,17 @@ export default function AdminIntegrationsPage() {
                         type="text"
                         value={businessInfo.country}
                         onChange={(e) => setBusinessInfo((p) => ({ ...p, country: e.target.value }))}
-                        placeholder="United Kingdom"
+                        placeholder="United States"
                         style={inputStyle}
                       />
                     </div>
                     <div style={{ gridColumn: "1 / -1" }}>
-                      <label style={labelStyle}>UK Postal Address (Street, City, Postcode, United Kingdom)</label>
+                      <label style={labelStyle}>US LLC Postal Address (Street, City, State, ZIP, United States)</label>
                       <input
                         type="text"
                         value={businessInfo.postalAddress}
                         onChange={(e) => setBusinessInfo((p) => ({ ...p, postalAddress: e.target.value }))}
-                        placeholder="e.g. 123 High Street, London, E1 6AN, United Kingdom"
+                        placeholder="e.g. 30 N Gould St, Sheridan, WY 82801, United States"
                         style={inputStyle}
                       />
                     </div>
@@ -1279,7 +1279,7 @@ export default function AdminIntegrationsPage() {
                         type="text"
                         value={businessInfo.city}
                         onChange={(e) => setBusinessInfo((p) => ({ ...p, city: e.target.value }))}
-                        placeholder="London"
+                        placeholder="Sheridan"
                         style={inputStyle}
                       />
                     </div>
@@ -1289,17 +1289,17 @@ export default function AdminIntegrationsPage() {
                         type="text"
                         value={businessInfo.postalCode}
                         onChange={(e) => setBusinessInfo((p) => ({ ...p, postalCode: e.target.value }))}
-                        placeholder="E1 6AN"
+                        placeholder="82801"
                         style={inputStyle}
                       />
                     </div>
                     <div style={{ gridColumn: "1 / -1" }}>
-                      <label style={labelStyle}>Return Warehouse Address (optional — uses UK Postal Address if blank)</label>
+                      <label style={labelStyle}>Return Warehouse Address (optional — uses US LLC Postal Address if blank)</label>
                       <input
                         type="text"
                         value={businessInfo.returnAddress}
                         onChange={(e) => setBusinessInfo((p) => ({ ...p, returnAddress: e.target.value }))}
-                        placeholder="Leave blank to use the same UK Postal Address for returns"
+                        placeholder="Leave blank to use the same US LLC Postal Address for returns"
                         style={inputStyle}
                       />
                     </div>

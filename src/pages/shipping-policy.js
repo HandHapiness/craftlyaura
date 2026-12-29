@@ -14,11 +14,11 @@ export default function ShippingPolicyPage() {
   const { brandNameCompact, businessInfo, formatUsd, isDark } = useStorefront();
   const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
-  const ukAddressDisplay = [
+  const usAddressDisplay = [
     businessInfo?.postalAddress,
     businessInfo?.city,
     businessInfo?.postalCode,
-    businessInfo?.country || "United Kingdom",
+    businessInfo?.country || "United States",
   ]
     .map((s) => String(s || "").trim())
     .filter(Boolean)
@@ -71,11 +71,10 @@ export default function ShippingPolicyPage() {
     >
       <PolicySection heading="1. Origin &amp; Ethical Fulfillment">
         <p>
-          <strong>{brandNameCompact}</strong> (established in 2018 and operated from{" "}
-          <strong>{ukAddressDisplay || "the United Kingdom"}</strong>) partners directly
-          with skilled artisans in <strong>Marrakech, Morocco</strong>. Every summer straw bag, leather babouche,
-          sandal, and woven basket is handcrafted in small batches using eco-friendly and organic materials to
-          minimize waste.
+          <strong>{brandNameCompact}</strong> (established in 2018, registered as a <strong>US LLC</strong> at{" "}
+          <strong>{usAddressDisplay || "the United States"}</strong>) partners directly
+          with skilled artisans in our <strong>Marrakech, Morocco</strong> workshop—where every order is handcrafted,
+          inspected, and supported directly by our Marrakech customer care team.
         </p>
         <p>
           All orders <strong>dispatch directly from Morocco via Aramex International Express</strong> to the United
@@ -453,8 +452,8 @@ export default function ShippingPolicyPage() {
           we can resolve the issue quickly.
         </p>
         <p style={{ marginTop: "10px" }}>
-          <strong>{brandNameCompact}</strong> · Business Address:{" "}
-          <strong>{ukAddressDisplay || "United Kingdom"}</strong>
+          <strong>{brandNameCompact}</strong> (US LLC) · Business Address:{" "}
+          <strong>{usAddressDisplay || "United States"}</strong> · Workshop &amp; Dispatch: Marrakech, Morocco
         </p>
       </PolicySection>
     </PolicyLayout>

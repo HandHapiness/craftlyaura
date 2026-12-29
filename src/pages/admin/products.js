@@ -11,6 +11,12 @@ import {
   normalizeColorHex,
   formatSizesLine,
 } from "@/lib/productVariations";
+import {
+  MIN_STOREFRONT_CATEGORY_COUNT,
+  mergeAdminCategories,
+  getCategoryCounts,
+  matchesProductCategory,
+} from "@/lib/catalogCategories";
 
 export default function AdminProducts() {
   const router = useRouter();
@@ -18,6 +24,7 @@ export default function AdminProducts() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all"); // 'all' | 'active' | 'draft'
+  const [categoryFilter, setCategoryFilter] = useState("all");
   const [sortBy, setSortBy] = useState("newest_listed");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
@@ -51,11 +58,7 @@ export default function AdminProducts() {
   const [personalizationPrompt, setPersonalizationPrompt] = useState("");
   const [gmcEnabled, setGmcEnabled] = useState(false);
   const [socialPosting, setSocialPosting] = useState("");
-  const [categories, setCategories] = useState([
-    { name: "Footwear", brand: "Moroccan Footwear" },
-    { name: "Bags & Backpacks", brand: "Moroccan Bags" },
-    { name: "Baskets & Decor", brand: "Moroccan Home" },
-  ]);
+  const [categories, setCategories] = useState(() => mergeAdminCategories([]));
 
   // Bulk CSV/XLSX upload states
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
@@ -106,8 +109,7 @@ export default function AdminProducts() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && Array.isArray(data.collections)) {
-          const valid = data.collections.filter((c) => c.brand && c.brand !== "all");
-          if (valid.length > 0) setCategories(valid);
+          setCategories(mergeAdminCategories(data.collections));
         }
       })
       .catch(() => {});
@@ -262,19 +264,19 @@ export default function AdminProducts() {
       "option 1 value",
     ];
     const sampleRow = [
-      "Handmade Leather Sandal - Tan",
-      "CA-001",
-      "$79",
-      "100% handmade Moroccan leather sandal. Available sizes: Small, Medium, Large.",
+      "Hand-Pierced Moroccan Brass Lantern - Triyat",
+      "CA-BRASS-001",
+      "$149",
+      "Hand-pierced brass pendant lantern crafted in Marrakech. Supported categories: Moroccan Footwear, Moroccan Bags, Moroccan Home, Rugs (Zarabi), Poufs (Boufat), Brass Lanterns (Triyat), Brass Decor (N7as), Moroccan Kitchen.",
       "https://example.com/images/main.jpg",
       "https://example.com/images/g1.jpg|https://example.com/images/g2.jpg",
-      "Moroccan Footwear",
-      "https://example.com/product/ca-001",
-      "brown",
-      "#8b5a2b",
-      "Large",
-      "Color",
-      "Brown, Black, Tan",
+      "Brass Lanterns",
+      "https://example.com/product/ca-brass-001",
+      "gold",
+      "#c89b3c",
+      "Standard",
+      "Finish",
+      "Antique Brass, Aged Copper",
     ];
     const csvCell = (val) => `"${String(val).replace(/"/g, '""')}"`;
     const csv = [headers.join(","), sampleRow.map(csvCell).join(",")].join("\n");
@@ -618,8 +620,17 @@ export default function AdminProducts() {
     return { activeCount: active, draftCount: draft, gmcOnCount: gmcOn, gmcOffCount: gmcOff };
   }, [products]);
 
+  const categoryStats = useMemo(
+    () => getCategoryCounts(products, categories),
+    [products, categories]
+  );
+
   const filteredProducts = useMemo(() => {
     const q = search.toLowerCase();
+    const selectedCategoryDef =
+      categoryFilter === "all"
+        ? null
+        : categoryStats.find((c) => c.brand === categoryFilter || c.id === categoryFilter) || null;
     return products
       .map((product, originalIndex) => ({ product, originalIndex }))
       .filter(({ product: p }) => {
@@ -627,6 +638,7 @@ export default function AdminProducts() {
         if (statusFilter === "draft" && p.status !== "draft") return false;
         if (statusFilter === "gmc_on" && p.gmcEnabled !== true) return false;
         if (statusFilter === "gmc_off" && p.gmcEnabled === true) return false;
+        if (selectedCategoryDef && !matchesProductCategory(p, selectedCategoryDef)) return false;
         if (!q) return true;
         return (
           (p.title || "").toLowerCase().includes(q) ||
@@ -665,7 +677,7 @@ export default function AdminProducts() {
 
         return a.originalIndex - b.originalIndex;
       });
-  }, [products, statusFilter, search, sortBy]);
+  }, [products, statusFilter, categoryFilter, categoryStats, search, sortBy]);
 
   const totalPages = pageSize === 0 ? 1 : Math.max(1, Math.ceil(filteredProducts.length / pageSize));
   const safePage = Math.min(page, totalPages);
@@ -775,6 +787,84 @@ export default function AdminProducts() {
               </button>
             );
           })}
+        </div>
+
+        {/* Category Readiness Bar (Storefront shows categories with >= 5 active items) */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "12px 14px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "12px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+            <span style={{ fontSize: "12px", fontWeight: "600", color: "#d4d4d8" }}>
+              Categories &amp; Storefront Visibility (min. {MIN_STOREFRONT_CATEGORY_COUNT} active items required to appear on storefront)
+            </span>
+            {categoryFilter !== "all" && (
+              <button
+                type="button"
+                onClick={() => { setCategoryFilter("all"); setPage(1); }}
+                style={{ background: "transparent", border: "none", color: "#c084fc", fontSize: "12px", cursor: "pointer", padding: 0 }}
+              >
+                Clear category filter
+              </button>
+            )}
+          </div>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <button
+              type="button"
+              onClick={() => { setCategoryFilter("all"); setPage(1); }}
+              style={{
+                background: categoryFilter === "all" ? "rgba(168,85,247,0.22)" : "rgba(255,255,255,0.03)",
+                border: categoryFilter === "all" ? "1px solid rgba(168,85,247,0.55)" : "1px solid rgba(255,255,255,0.08)",
+                color: categoryFilter === "all" ? "#f3e8ff" : "#bbb",
+                padding: "6px 11px",
+                borderRadius: "8px",
+                fontSize: "12px",
+                fontWeight: categoryFilter === "all" ? "600" : "500",
+                cursor: "pointer",
+              }}
+            >
+              All Categories ({activeCount})
+            </button>
+            {categoryStats.map((cat) => {
+              const isSelected = categoryFilter === cat.brand;
+              const isLive = cat.visibleOnStorefront;
+              return (
+                <button
+                  key={cat.brand}
+                  type="button"
+                  onClick={() => { setCategoryFilter(isSelected ? "all" : cat.brand); setPage(1); }}
+                  style={{
+                    background: isSelected ? "rgba(168,85,247,0.22)" : "rgba(255,255,255,0.03)",
+                    border: isSelected
+                      ? "1px solid rgba(168,85,247,0.55)"
+                      : isLive
+                      ? "1px solid rgba(34,197,94,0.28)"
+                      : "1px solid rgba(255,255,255,0.08)",
+                    color: isSelected ? "#f3e8ff" : "#ccc",
+                    padding: "6px 11px",
+                    borderRadius: "8px",
+                    fontSize: "12px",
+                    fontWeight: isSelected ? "600" : "500",
+                    cursor: "pointer",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "7px",
+                  }}
+                >
+                  <span>{cat.name}</span>
+                  <span style={{
+                    fontSize: "10.5px",
+                    padding: "1px 6px",
+                    borderRadius: "6px",
+                    background: isLive ? "rgba(34,197,94,0.16)" : "rgba(245,158,11,0.14)",
+                    color: isLive ? "#4ade80" : "#fbbf24",
+                    fontWeight: "600",
+                  }}>
+                    {isLive
+                      ? `${cat.count} · Live`
+                      : `${cat.count}/${MIN_STOREFRONT_CATEGORY_COUNT} · Hidden`}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Search & Sort */}
@@ -1601,8 +1691,10 @@ export default function AdminProducts() {
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <label style={{ fontSize: "12px", color: "#aaa" }}>Category Collection *</label>
                   <select value={brand} onChange={(e) => setBrand(e.target.value)} style={inputStyle}>
-                    {categories.map((cat) => (
-                      <option key={cat.brand} value={cat.brand}>{cat.name}</option>
+                    {mergeAdminCategories(categories).map((cat) => (
+                      <option key={cat.brand} value={cat.brand}>
+                        {cat.name} ({cat.brand})
+                      </option>
                     ))}
                   </select>
                 </div>

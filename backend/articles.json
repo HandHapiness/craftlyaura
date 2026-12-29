@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "art-argan-oil",
+    "slug": "argan-oil-liquid-gold-of-morocco",
+    "title": "Argan Oil: The Ancient History & Hand-Pressed Craft of Morocco's Liquid Gold",
+    "subtitle": "From the UNESCO biosphere groves of Souss-Massa to women-led stone-quern cooperatives",
+    "section": "Pantry Origins",
+    "badge": "First Chapter · 01",
+    "featured": true,
+    "order": 1,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-pantry.jpg",
+    "status": "published",
+    "author": "CraftlyAura Marrakech Workshop",
+    "publishedAt": "2026-03-01T09:00:00.000Z",
+    "updatedAt": "2026-03-01T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "argan",
+      "oil",
+      "tagine",
+      "serving",
+      "ceramic",
+      "bowl"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Endemic exclusively to southwestern Morocco between Essaouira and Taroudant, the thorny Argania spinosa tree has nourished Amazigh families, festive tables, and skin rituals for over 3,000 years.",
+    "historyTitle": "History & UNESCO Heritage",
+    "historyBody": "Phoenician mariners already prized argan oil as an elixir traded along the Atlantic coast, while medieval physician Ibn al-Baytar documented its culinary and restorative powers in 13th-century manuscripts. Today, roughly 800,000 hectares across the Souss-Massa valley form an internationally protected biosphere reserve stewarded almost entirely by rural Amazigh women's cooperatives.",
+    "craftTitle": "How Artisanal Argan Oil Is Made",
+    "craftSteps": [
+      "Summer Harvest: Fallen amber argan fruits dry naturally under the Souss sun on woven reed mats before families peel off the pulp by hand.",
+      "Stone-Cracking (Tafraout Method): Using two desert river stones, cooperative artisans crack each diamond-hard nut one by one to free one to three slender white kernels—a skill taking up to 20 hours for a single liter.",
+      "Cullinary Roasting vs Cold-Press: For edible oil, kernels are gently lightly toasted over clay braziers to unlock a deep hazelnut aroma; cosmetic oil remains strictly unroasted and cold-pressed.",
+      "Millstone Grinding (Azerg): Traditionally turned by hand on granite querns, or pressed through stainless steel cold expellers under cooperative hygiene standards, the golden paste yields pure ruby-amber argan oil left to settle naturally for two weeks."
+    ],
+    "sections": [
+      {
+        "heading": "Culinary vs Cosmetic Pressing",
+        "body": "Always distinguish culinary argan oil—darker gold, deeply nutty, drizzled warm over couscous, roasted squash, or whisked into Amlou—from raw cold-pressed cosmetic oil, which stays pale champagne and absorbs effortlessly on skin and hair."
+      },
+      {
+        "heading": "At the Moroccan Table",
+        "body": "Serve culinary argan oil in glazed Tamegroute ceramic dipping bowls alongside stone-milled barley bread (tafernout), sea salt, and wild thyme honey for an authentic Berber breakfast ritual."
+      }
+    ]
+  },
+  {
+    "id": "art-amlou",
+    "slug": "amlou-amazigh-almond-argan-honey-spread",
+    "title": "Amlou: The Amazigh Spread of Roasted Almonds, Argan Oil & Wild Honey",
+    "subtitle": "How three sacred ingredients from the Anti-Atlas became Morocco's crown breakfast delicacy",
+    "section": "Pantry Origins",
+    "badge": "First Chapter · 02",
+    "featured": true,
+    "order": 2,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-pantry.jpg",
+    "status": "published",
+    "author": "CraftlyAura Marrakech Workshop",
+    "publishedAt": "2026-03-02T09:00:00.000Z",
+    "updatedAt": "2026-03-02T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "amlou",
+      "argan",
+      "honey",
+      "bowl",
+      "ceramic",
+      "mortar"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Silky, nourishing, and celebrated across Souss households as the traditional welcome for guests, authentic Amlou contains zero refined sugar—just stone-ground Tafraout almonds, culinary argan oil, and raw mountain honey.",
+    "historyTitle": "Origins in the Anti-Atlas Valleys",
+    "historyBody": "Named from the Tashelhit root evoking blending and smoothness, Amlou grew out of the rugged terraces surrounding Tafraout and Taroudant—regions blessed simultaneously with dry-farmed almond orchards, wildflowers for mountain bees, and argan forests. Traditionally served at weddings, Eid mornings, and to welcome travelers arriving from mountain passes.",
+    "craftTitle": "How Authentic Amlou Is Prepared",
+    "craftSteps": [
+      "Slow Dry-Roasting: Unblanched Anti-Atlas almonds—complete with their mineral-rich skins—are toasted slowly in heavy clay pans until fragrant and golden right through the core.",
+      "Granite Quern Milling: Warm roasted almonds are ground in a rotating stone mill (azerg) until natural almond oils release into a warm velvety butter.",
+      "Emulsifying Culinary Argan Oil: Nutty roasted argan oil is streamed in gradually while milling continues, creating a fluid, spoon-coating ribbon texture.",
+      "Folding Wildflower Honey: Pure mountain thyme or orange-blossom honey (3sel l7or) and a pinch of sea salt are folded in off the heat so delicate floral enzymes remain intact."
+    ],
+    "sections": [
+      {
+        "heading": "Tasting Notes & Pairings",
+        "body": "Expect notes of praline, sesame, toasted hazelnut, and warm wildflower nectar. Spoon warm over flaky msemen, baghrir honeycomb pancakes, or crusty sourdough alongside fresh mint tea."
+      },
+      {
+        "heading": "Selecting Authentic Amlou",
+        "body": "Real stone-ground Amlou settles gently over weeks so a thin ribbon of golden argan oil rises to the top—stir slowly from the bottom with a dry wooden or olive-wood spoon before serving."
+      }
+    ]
+  },
+  {
+    "id": "art-saffron",
+    "slug": "taliouine-saffron-red-gold-atlas",
+    "title": "Taliouine Saffron (Zaafran): The Dawn Harvest of Morocco's Red Gold",
+    "subtitle": "High-altitude Crocus sativus meadows between Jebel Siroua and the Anti-Atlas",
+    "section": "Pantry Origins",
+    "badge": "First Chapter · 03",
+    "featured": true,
+    "order": 3,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-pantry.jpg",
+    "status": "published",
+    "author": "CraftlyAura Marrakech Workshop",
+    "publishedAt": "2026-03-03T09:00:00.000Z",
+    "updatedAt": "2026-03-03T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "saffron",
+      "zaafran",
+      "tagine",
+      "teapot",
+      "berrad",
+      "mortar"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Picked before sunrise across terraced volcanic fields 1,500 meters above sea level in Taliouine, pure Moroccan saffron stigmas infuse tajines, mint tea, and royal pastries with luminous gold aroma.",
+    "historyTitle": "Centuries Along the Trans-Saharan Caravan Route",
+    "historyBody": "Perched on the ancient silver and spice route linking the Draa oases to Marrakech, Taliouine has cultivated Crocus sativus for generations using gravity-fed snowmelt seguias channeled from volcanic Jebel Siroua. Awarded Protected Geographical Indication status, Taliouine's dry mountain air concentrates safranal and crocin well beyond industrial lowland harvests.",
+    "craftTitle": "How Pure Taliouine Saffron Is Harvested & Dried",
+    "craftSteps": [
+      "Pre-Dawn Flower Picking: Families walk the purple fields at 5 a.m. in October and November before harsh sunlight fades the volatile oils inside newly opened blooms.",
+      "Pruning the Three Crimson Stigmas: The same morning, weavers gently separate each flower's three vivid scarlet stigmas by hand on woven palm trays, discarding yellow stamens.",
+      "Shade Curing & Brass Tin Aging: Stigmas dry softly on fine cloth screens away from direct flame, then rest in dark airtight tins for several weeks to deepen their hay-and-honey fragrance.",
+      "Infusion Ritual in the Kitchen: Before cooking, crumble a generous pinch of threads between warm fingers or in a brass mortar and steep 15 minutes in warm spring water or stock."
+    ],
+    "sections": [
+      {
+        "heading": "Spotting True Taliouine Threads",
+        "body": "Genuine Crocus sativus threads flare slightly at one trumpet-shaped tip with a deep crimson matte finish; immersed in warm water they turn the liquid luminous marigold yellow while the threads themselves hold their red hue."
+      },
+      {
+        "heading": "Essential in Royal Moroccan Cooking",
+        "body": "From Marrakech Tanjya to Djaj Mhamar and ceremonial Lham b Bar9ou9, bloomed saffron bridges warm ginger, smen, and preserved lemon without overpowering the broth."
+      }
+    ]
+  },
+  {
+    "id": "art-pure-honey",
+    "slug": "moroccan-pure-honey-3sel-l7or",
+    "title": "Pure Moroccan Honey (3sel l7or): Atlas Thyme, Daghmous & Wildflower Apiaries",
+    "subtitle": "The sacred healing and pastry tradition of Morocco's unfiltered mountain honeys",
+    "section": "Pantry Origins",
+    "badge": "First Chapter · 04",
+    "featured": true,
+    "order": 4,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-pantry.jpg",
+    "status": "published",
+    "author": "CraftlyAura Marrakech Workshop",
+    "publishedAt": "2026-03-04T09:00:00.000Z",
+    "updatedAt": "2026-03-04T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "honey",
+      "3sel",
+      "bowl",
+      "serving",
+      "tajine",
+      "ceramic"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "In Moroccan culture, 3sel l7or—pure, raw, unheated monofloral honey—stands at the crossroads of hospitality, apothecary tradition, and iconic pastries like Mhanncha, Chebakia, and Amlou.",
+    "historyTitle": "Nomadic Hives Across Five Climates",
+    "historyBody": "Long before refined cane sugar entered North African port cities, seasonal beekeepers moved reed-and-clay hives (tizert) across Morocco's varied elevations—following spring orange blossoms in Gharb, summer thyme meadows across the High Atlas, carob forests in the Rif, and cactus-like Euphorbia resinifer (daghmous) across Tadla and Anti-Atlas foothills.",
+    "craftTitle": "How Traditional 3sel l7or Is Harvested",
+    "craftSteps": [
+      "Seasonal Transhumance: Master apiarists relocate hives to isolated wildflower plateaus untouched by pesticides just as buds break.",
+      "Clay-Lined & Wooden Comb Capping: Bees cap hexagonal wax cells naturally once moisture drops below 18 percent, preserving raw enzymatic pollen.",
+      "Gentle Uncapping & Gravity Straining: Combs are uncapped with heated brass knives and extracted at ambient temperature—never pasteurized—then strained slowly through linen.",
+      "Varietal Pairing: Peppery dark-amber Daghmous is prized by drops with warm water at dawn; aromatic Zaitra (Atlas Thyme) glazes festive meats and pastries."
+    ],
+    "sections": [
+      {
+        "heading": "Iconic Varieties of Morocco",
+        "body": "Explore Atlas Thyme (Zaatar) for floral savoriness, Euphorbia (Daghmous) for its unmistakable throat-warming spice, Eucalyptus from coastal plains, Carob (Kharoub), and delicate Orange Blossom (Zhar) for morning baghrir."
+      },
+      {
+        "heading": "Storage & Authenticity",
+        "body": "Raw unheated honey naturally crystallizes slowly into fine creamy grains during winter; simply stand the glass jar in lukewarm water—never boiling—to restore clear amber fluidity."
+      }
+    ]
+  },
+  {
+    "id": "art-olive-oil",
+    "slug": "moroccan-olive-oil-maasra-heritage",
+    "title": "Moroccan Olive Oil: Stone-Mill Groves From Meknes, Fes & Ouazzane",
+    "subtitle": "Centuries-old Picholine groves, stone maasras, and the soul of the Moroccan kitchen",
+    "section": "Pantry Origins",
+    "badge": "First Chapter · 05",
+    "featured": true,
+    "order": 5,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-pantry.jpg",
+    "status": "published",
+    "author": "CraftlyAura Marrakech Workshop",
+    "publishedAt": "2026-03-05T09:00:00.000Z",
+    "updatedAt": "2026-03-05T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "olive",
+      "oil",
+      "tagine",
+      "serving",
+      "bowl",
+      "bread"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Pressed from heritage Moroccan Picholine olives thriving on limestone hills around Volubilis, Meknes, and Marrakech's Menara gardens, golden Moroccan olive oil anchors every tajine and breakfast table.",
+    "historyTitle": "From Volubilis Stone Presses to Rural Maasras",
+    "historyBody": "Stone olive crushers and settling basins excavated at the Roman city of Volubilis near Meknes reveal nearly two millennia of continuous olive cultivation on the same mineral-rich foothills. Throughout the Middle Ages, terraced orchards fed neighborhood mills (maasras) and soapmakers in Fes and Marrakech.",
+    "craftTitle": "How Early-Harvest Cold-Pressed Oil Is Crafted",
+    "craftSteps": [
+      "Autumn Hand-Picking (Oct–Nov): Families lay woven blankets beneath ancient trunks and comb green-turning-violet Picholine fruit gently by hand without bruising.",
+      "Leaf Washing & Stone Crushing: Olives pass through granite roller stones within hours of harvest to prevent oxidation and preserve grassy polyphenols.",
+      "Cold Mechanical Extraction: Modern two-phase decanters or woven esparto mats press the crushed paste below 27°C, separating vibrant emerald oil cleanly from vegetable water.",
+      "Unfiltered Settling (Zit Ljdida): The peppery first press is enjoyed fresh with warm khobz bread and cumin while sediment settles peacefully in stainless vats."
+    ],
+    "sections": [
+      {
+        "heading": "Why Picholine Anchors the Tajine",
+        "body": "Balancing green almond bitterness with ripe tomato sweetness, Moroccan olive oil gently carries saffron, garlic, and ginger in slow clay-pot simmering without burning."
+      },
+      {
+        "heading": "Serving & Storage Ritual",
+        "body": "Store away from stove heat in dark ceramic cruets or tinted glass, and pour generously over grilled zaalouk salads, broad beans, and freshly steamed couscous."
+      }
+    ]
+  },
+  {
+    "id": "art-couscous",
+    "slug": "authentic-moroccan-couscous",
+    "title": "Couscous: The Royal Friday Dish & Hand-Rolled Semolina Craft",
+    "subtitle": "Seven vegetables, saffron onion broth, and the art of thrice-steamed golden grains",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 01",
+    "featured": false,
+    "order": 6,
+    "readTime": "9 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-06T09:00:00.000Z",
+    "updatedAt": "2026-03-06T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "couscous",
+      "couscoussier",
+      "tagine",
+      "serving",
+      "bowl",
+      "plate"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Recognized by UNESCO as Intangible Cultural Heritage, Friday Couscous brings extended families around a single earthen gsaa platter topped with tender meat, caramelized chickpeas, and seven seasonal vegetables.",
+    "historyTitle": "North African Berbers to Imperial Friday Tables",
+    "historyBody": "Excavated double-chambered terracotta steamers across medieval North Africa confirm that Amazigh cooks perfected couscous rolling centuries before written cookbooks. Serving Friday Couscous after midday prayer remains an unbroken symbol of baraka (blessing) and community generosity, whether crowned with seven auspicious vegetables (sebâa khodari) or sweet caramelized onion-raisin tfaya.",
+    "craftTitle": "The Three-Steam Technique",
+    "craftSteps": [
+      "Rub medium durum semolina with Moroccan olive oil and cool water until featherlight.",
+      "Steam in the perforated top pot (keskess) over simmering saffron meat broth, tipping out three separate times to fluff and hydrate every single grain without clumping.",
+      "Finish the final steam with a melting knob of aged smen (fermented spiced butter) for unmistakable aroma."
+    ],
+    "recipe": {
+      "prepTime": "45 mins",
+      "cookTime": "1 hr 45 mins",
+      "servings": "6–8 servings",
+      "ingredients": [
+        "1 kg medium or hand-rolled durum couscous",
+        "1 kg lamb shoulder or beef chuck, bone-in",
+        "2 large onions, sliced + 1 tbsp smen (or unsalted butter)",
+        "150 g soaked chickpeas, 1/4 cup Moroccan olive oil",
+        "Spices: 1 tsp ginger, 1 tsp turmeric, 1/2 tsp black pepper, generous pinch Taliouine saffron, bouquet of fresh cilantro & parsley",
+        "Seven Vegetables: carrots, white turnips, red pumpkin, zucchini, sweet cabbage wedges, broad beans, ripe tomatoes"
+      ],
+      "steps": [
+        "Brown lamb gently in the lower couscoussier pot with olive oil, sliced onions, ginger, turmeric, saffron water, black pepper, and grated tomato.",
+        "Add soaked chickpeas, herb bundle, and 2.2 liters hot water; bring to a simmer and add carrots and turnips first.",
+        "Rub couscous with 2 tbsp olive oil and 1 cup salted water, steam over the active broth 20 minutes until steam rises thickly through the grains.",
+        "Turn grains onto a wide wooden or ceramic gsaa platter, sprinkle with 1 cup cool water, and aerate cleanly between oiled palms.",
+        "Add cabbage, zucchini, and pumpkin to the simmering pot; return couscous for its second and third 15-minute steams, tossing smen through before mounding.",
+        "Carve a central well in the hot couscous, nestle tender meat and vegetables artfully on top, and ladle aromatic saffron broth tableside."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Serving on an Artisan Gsaa",
+        "body": "Always plate couscous on a wide hand-thrown glazed ceramic gsaa or wooden platter so family and guests dine together clockwise in the Moroccan tradition."
+      }
+    ]
+  },
+  {
+    "id": "art-rfisa",
+    "slug": "moroccan-rfisa-trid-lentils",
+    "title": "Rfisa: Layered Trid Pastry Steeping in Fenugreek, Lentils & Farm Chicken",
+    "subtitle": "Morocco's deeply comforting celebration dish of shredded msemen and warm ras el hanout broth",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 02",
+    "featured": false,
+    "order": 7,
+    "readTime": "8 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-07T09:00:00.000Z",
+    "updatedAt": "2026-03-07T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "rfisa",
+      "trid",
+      "tagine",
+      "serving",
+      "spices",
+      "olive"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Fragrant with fenugreek seeds (helba), ras el hanout, garlic, and slow-braised free-range chicken poured over paper-thin torn trid pancakes, Rfisa celebrates new mothers, births, and rainy winter evenings.",
+    "historyTitle": "Hospitality for New Beginnings",
+    "historyBody": "Across rural plains and medina courtyards alike, neighbors arrive three days after a newborn's birth bearing towering platters of spiced Rfisa. Its combination of iron-rich brown lentils, warming fenugreek, smen, and slow-simmered broth was formulated by generations of grandmothers to restore vitality and bring warmth to the whole household.",
+    "craftTitle": "Paper-Thin Trid Pancakes",
+    "craftSteps": [
+      "Knead fine semolina (fino) and white flour until silky, then stretch golf-ball rounds paper-thin on an oiled marble surface.",
+      "Cook briskly on an inverted curved griddle (farrah) in overlapping stacks, peeling layers apart while still steamy and tearing into delicate strips."
+    ],
+    "recipe": {
+      "prepTime": "1 hr",
+      "cookTime": "1 hr 15 mins",
+      "servings": "6 servings",
+      "ingredients": [
+        "1 whole farm-style chicken, quartered",
+        "400 g thin torn trid or flaky msemen ribbons",
+        "180 g brown lentils + 2 tbsp fenugreek seeds (helba), soaked 2 hrs",
+        "4 large onions, thinly sliced",
+        "1 whole head garlic, halved crosswise",
+        "1.5 tbsp ras el hanout, 1 tsp ginger, 1 tsp turmeric, saffron pinch, 1 tbsp smen, 1/3 cup olive oil, cilantro bundle"
+      ],
+      "steps": [
+        "Marinate chicken overnight or 2 hours with ras el hanout, ginger, turmeric, saffron water, black pepper, and a touch of smen.",
+        "Sauté onions slowly in olive oil in a deep pot until golden, nestle in chicken, garlic head, herb bundle, and soaked lentils & fenugreek (or boil fenugreek separately if milder flavor is preferred).",
+        "Cover with hot water and simmer 55–65 minutes until chicken falls tender and broth tastes rich and savory.",
+        "Steam the torn trid sheets briefly over the bubbling broth so they absorb warmth without turning mushy.",
+        "Arrange steamed trid into a dome on a serving dish, arrange chicken, lentils, caramelized onions, and whole roasted garlic atop, and soak gradually with hot golden broth."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Pro Tip for Helba Balance",
+        "body": "Simmer fenugreek seeds in a small separate saucepan with a ladle of broth so guests who love its earthy sweetness can ladle extra over their portion."
+      }
+    ]
+  },
+  {
+    "id": "art-pastila",
+    "slug": "moroccan-pastila-chicken-almond",
+    "title": "Pastila: Sweet-Savory Layers of Crisp Warqa, Spiced Poultry & Roasted Almonds",
+    "subtitle": "The imperial Andalusian-Fassi crown pie balancing cinnamon, saffron eggs & orange blossom",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 03",
+    "featured": false,
+    "order": 8,
+    "readTime": "9 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-08T09:00:00.000Z",
+    "updatedAt": "2026-03-08T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "pastila",
+      "serving",
+      "spices",
+      "saffron",
+      "honey",
+      "plate"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Every celebratory banquet in Fes or Marrakech opens with the shatter of paper-thin golden warqa pastry, revealing three harmonized layers: tender saffron chicken, silky herbed eggs, and crunchy spiced almonds.",
+    "historyTitle": "Andalusian Heritage Perfected in Fes",
+    "historyBody": "Refugee families arriving from medieval Córdoba and Granada carried delicate layered meat-pie techniques into Fes, where royal dada chefs substituted Moroccan warqa leaves, blanched fried almonds, and Taliouine saffron. Every bite weaves savory garlic-coriander broth against perfumed cinnamon and orange blossom sugar.",
+    "craftTitle": "Three Balanced Strata Inside Warqa",
+    "craftSteps": [
+      "Simmered poultry shredded clean off the bone.",
+      "Silky onion-saffron egg reduction folded into reduced braising liquid.",
+      "Crisp golden fried almonds ground coarse with cinnamon and orange blossom water."
+    ],
+    "recipe": {
+      "prepTime": "1 hr 15 mins",
+      "cookTime": "1 hr 30 mins",
+      "servings": "8–10 servings",
+      "ingredients": [
+        "12 large sheets Moroccan warqa (or phyllo pastry) + 120 g melted clarified butter",
+        "1.4 kg free-range chicken pieces",
+        "4 large onions, finely diced + 6 eggs, lightly beaten",
+        "250 g blanched almonds, fried golden & coarsely crushed",
+        "Spices: 1 tsp cinnamon, 1 tsp ginger, 1/2 tsp turmeric, saffron pinch, 3 tbsp honey or powdered sugar, 2 tbsp orange blossom water, fresh parsley & cilantro",
+        "Garnish: powdered sugar & ground cinnamon ribbons"
+      ],
+      "steps": [
+        "Braise chicken with onions, olive oil, ginger, turmeric, saffron, parsley, cilantro, and cinnamon stick until meat pulls cleanly off the bone. Shred meat and set aside.",
+        "Reduce the onion-herb cooking sauce until almost dry, then whisk beaten eggs gently over low heat to form soft curds (dghmira); drain any excess liquid.",
+        "Toss crushed fried almonds with powdered sugar, cinnamon, and orange blossom water.",
+        "Butter a round copper or oven pan; overlap warqa sheets radiating outward, spoon almond layer, egg-onion layer, and shredded chicken brushed with sauce reductions.",
+        "Fold overhanging warqa pleats neatly over the top, sealing with melted butter and egg yolk, and bake at 190°C for 35–40 minutes until shattering mahogany-gold.",
+        "Invert onto a serving plate, dust in snow-white powdered sugar, and lattice warm cinnamon stripes across the dome."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Coastal Twin: Seafood Pastila",
+        "body": "Alongside traditional poultry Pastila, Casablanca and Tangier tables celebrate Pastila b lHout using white fish, calamari, prawns, vermicelli, charmoula, and preserved lemon."
+      }
+    ]
+  },
+  {
+    "id": "art-jawhara",
+    "slug": "moroccan-jawhara-milk-pastilla",
+    "title": "Jawhara: Imperial Fassi Dessert of Crispy Fried Warqa & Orange-Blossom Cream",
+    "subtitle": "Literally meaning 'The Jewel'—delicate layers of honeyed milk custard & toasted almonds",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 04",
+    "featured": false,
+    "order": 9,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-pastries.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-09T09:00:00.000Z",
+    "updatedAt": "2026-03-09T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "jawhara",
+      "pastilla",
+      "saffron",
+      "honey",
+      "serving"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Golden crispy rounds of fried warqa leaves stacked between warm milk pastry cream perfumed with orange blossom (ma zhar), slivered almonds, and cinnamon—Morocco's answer to mille-feuille.",
+    "historyTitle": "The Crown Jewel of Old Fes",
+    "historyBody": "Known in Fes as Pastila b Lhlib and in Marrakech as Jawhara ('jewel'), this aristocratic finale closes formal wedding feasts with lightness instead of heavy dough. The sound of a dessert spoon cracking caramelized warqa crisp against cool fragrant cream lingers in every guest's memory.",
+    "craftTitle": "Why Assemble Jawhara Minutes Before Serving",
+    "craftSteps": [
+      "Fry crisp flat circles of authentic warqa cleanly in shallow neutral oil until pale amber and drain upright on paper.",
+      "Assemble with warm orange-blossom milk cream only moments before bringing to the table so every crisp leaf retains its signature snap."
+    ],
+    "recipe": {
+      "prepTime": "25 mins",
+      "cookTime": "25 mins",
+      "servings": "6 servings",
+      "ingredients": [
+        "10–12 round sheets fresh warqa pastry",
+        "750 ml whole milk + 3 tbsp cornstarch",
+        "4 tbsp sugar or light blossom honey",
+        "3 tbsp Moroccan orange blossom water (ma zhar)",
+        "150 g blanched almonds, fried crisp & coarsely crushed",
+        "1 tsp cinnamon + toasted almond flakes for garnish"
+      ],
+      "steps": [
+        "Whisk cold milk, cornstarch, and sugar smoothly in a heavy saucepan; cook over medium heat stirring constantly until thick and glossy. Remove from heat and stir in orange blossom water.",
+        "Fry three warqa discs per person cleanly for 30–40 seconds until puffed, crisp, and pale gold; drain well.",
+        "Place one fried warqa base on a platter, spoon warm floral milk cream across the center, and scatter spiced almonds generously.",
+        "Repeat two more alternating crisp layers, finish with cream ribbons, toasted almonds, and cinnamon lines, and serve immediately."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Aroma of Real Ma Zhar",
+        "body": "Distilled each spring in copper alembics around Marrakech and Fes from bitter orange blossoms, one spoonful of genuine ma zhar elevates simple milk cream into high art."
+      }
+    ]
+  },
+  {
+    "id": "art-tanjya",
+    "slug": "marrakech-tanjya-slow-cooked",
+    "title": "Tanjya Marrakchia: The Artisan Urn Slow-Cooked in Hammam Wood Embers",
+    "subtitle": "Why leatherworkers and coppersmiths created Marrakech's boldest meat dish inside a clay amphora",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 05",
+    "featured": false,
+    "order": 10,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-10T09:00:00.000Z",
+    "updatedAt": "2026-03-10T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "tanjya",
+      "tagine",
+      "clay",
+      "saffron",
+      "olive",
+      "spices"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Traditionally dubbed 'the bachelor and craftsman dish', Tanjya packs beef shank, preserved lemon, whole garlic, cumin, smen, and saffron into an unglazed clay jar buried five hours inside hot hammam ashes.",
+    "historyTitle": "Born Inside the Marrakech Souk Guilds",
+    "historyBody": "On Thursday afternoons inside Marrakech's old souks, groups of young artisans chipped in together for meat and spices, slipped everything raw into a tall narrow-necked pottery jar (tanjya), capped it with parchment tied in twine, and delivered it to the neighborhood hammam furnace keeper (ferrnatchi). When work wrapped up at dusk, the meat practically melted off the bone without stirring a single ladle.",
+    "craftTitle": "The Zero-Water Ember Philosophy",
+    "craftSteps": [
+      "Use collagen-rich shank cuts (melj) that turn silky after 4+ hours.",
+      "Rely solely on olive oil, smen, preserved lemon brine, and a splash of saffron-steeped water—zero onions or tomatoes belong in classic Tanjya."
+    ],
+    "recipe": {
+      "prepTime": "20 mins",
+      "cookTime": "4 hrs 30 mins (slow oven or ember)",
+      "servings": "6 servings",
+      "ingredients": [
+        "1.5 kg bone-in beef or lamb shank chunks",
+        "1 whole preserved lemon, chopped + 2 tbsp brine",
+        "1 whole head garlic, unpeeled cloves separated",
+        "1 tbsp ground cumin + 1/2 tsp saffron steeped in 1/2 cup warm water",
+        "1.5 tbsp aged smen + 1/3 cup Moroccan olive oil",
+        "Parchment paper & butcher twine (for clay urn sealing)"
+      ],
+      "steps": [
+        "Combine meat, garlic cloves, preserved lemon, cumin, saffron infusion, smen, and olive oil right inside a clay tanjya amphora or heavy Dutch oven—never add salt unless preserved lemon is mild.",
+        "Seal the mouth tightly with dampened parchment tied securely with twine and prick one tiny steam pinhole at top.",
+        "Nestle in glowing wood embers—or bake low at 135°C—for 4 to 5 hours, gently swirling the jar halfway without uncovering.",
+        "Pour the rich amber juices and falling-apart meat onto a warm platter to tear with crusty sesame bread."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Craftsmanship Meets Flavor",
+        "body": "Even today, Marrakech's oldest potteries fire porous tanjya vessels specifically thick enough to withstand five hours of glowing ferrnatchi embers."
+      }
+    ]
+  },
+  {
+    "id": "art-djaj-mhamar-lfrit",
+    "slug": "djaj-mhamar-b-lfrit",
+    "title": "Djaj Mhamar b lFrit: Moroccan Roast Saffron Chicken With Crisp Hand-Cut Fries",
+    "subtitle": "The joyous ceremonial centerpiece marrying slow-braised dghmira sauce and golden crisp pommes frites",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 06",
+    "featured": false,
+    "order": 11,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-11T09:00:00.000Z",
+    "updatedAt": "2026-03-11T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "chicken",
+      "tagine",
+      "serving",
+      "saffron",
+      "olive",
+      "spices"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "First poached gently in garlic-ginger-saffron onion sauce until juicy through the breast, then brushed with spiced butter and roasted crisp—crowned over thick velvety onion dghmira and crisp potato fries.",
+    "historyTitle": "Morocco's Undisputed Banquet Classic",
+    "historyBody": "No Moroccan family welcome, engagement dinner, or Sunday reunion is complete without Djaj Mhamar. Unlike dry European roast poultry, Moroccan cooks first poach the whole bird inside spiced broth so every fiber drinks in preserved lemon pulp and saffron before roasting the skin crisp and finishing the sauce into thick caramelized dghmira topped with crunchy fries.",
+    "craftTitle": "Secrets of Velvety Dghmira Sauce",
+    "craftSteps": [
+      "Blend the finely grated onions smoothly right into the marinade so the sauce reduces into a lush marmalade without chunky bits.",
+      "Brush poached chicken legs and breast with a 1:1 smear of butter and mild harissa/smoked paprika before roasting crisp."
+    ],
+    "recipe": {
+      "prepTime": "35 mins",
+      "cookTime": "1 hr 15 mins",
+      "servings": "4–5 servings",
+      "ingredients": [
+        "1 whole chicken (1.5 kg), cleaned thoroughly with lemon & coarse salt",
+        "4 large onions, finely grated or pulsed",
+        "4 cloves garlic + 1/2 preserved lemon pulp, minced",
+        "1 tbsp ginger, 1 tsp turmeric, 1/2 tsp black pepper, saffron threads, 1 tsp smen, 1/3 cup olive oil, chopped cilantro & parsley",
+        "4 large starchy potatoes, hand-cut into batons & twice-fried crisp"
+      ],
+      "steps": [
+        "Whisk grated garlic, preserved lemon pulp, ginger, turmeric, saffron water, black pepper, smen, chopped herbs, and 2 tbsp olive oil into a fragrant chermoula paste. Rub thoroughly inside and under the chicken skin; rest 2 hours.",
+        "Sauté onions in olive oil in a wide pot, add chicken breast-side down with 1 cup water and remaining marinade, cover and simmer gently 45 minutes turning once.",
+        "Lift chicken out carefully onto a baking tray, brush with softened butter + pinch of turmeric, and roast 18 minutes at 210°C until blistered mahogany crisp.",
+        "Boil down the remaining onion broth in the pot until glossy oil separates cleanly around thick amber dghmira.",
+        "Spoon dghmira onto a platter, nestle the golden roasted chicken center-stage, and cascade freshly salted hot fries across the side."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Why Double-Poach Then Roast?",
+        "body": "This dual technique guarantees tender meat right down to the bone while delivering blistered, golden skin ready to tear cleanly with bread."
+      }
+    ]
+  },
+  {
+    "id": "art-djaj-zitoun",
+    "slug": "djaj-b-zitoun-preserved-lemons",
+    "title": "Djaj b Zitoun: Chicken Braised With Preserved Lemons & Red Purple Olives",
+    "subtitle": "Bright briny citrus, saffron, and garlic simmered gently inside a glazed clay tajine",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 07",
+    "featured": false,
+    "order": 12,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-12T09:00:00.000Z",
+    "updatedAt": "2026-03-12T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "djaj",
+      "zitoun",
+      "tagine",
+      "olive",
+      "lemon",
+      "clay"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "If any dish captures everyday Moroccan comfort in a single clay tajine, it is Djaj b Zitoun—golden saffron chicken infused with floral preserved lemon peel and meaty cracked violet olives.",
+    "historyTitle": "Preserving Summer Sun in Pantry Jars",
+    "historyBody": "Moroccan households pack ripe thin-skinned doqq lemons into glass jars with sea salt every winter so their bright citrus oils mellow over months. Paired with meaty Meslalla green or cracked purple olives cured across olive mills in Fes and Beni Mellal, they turn simple poultry into liquid sunshine.",
+    "craftTitle": "How to Prep Salty Olives Before Braising",
+    "craftSteps": [
+      "Rinse cracked olives and parboil once for 4 minutes in plain water so excessive salt never overwhelms the delicate saffron reduction.",
+      "Cook only the preserved lemon rind over the final 15 minutes so it stays intact and aromatic."
+    ],
+    "recipe": {
+      "prepTime": "20 mins",
+      "cookTime": "55 mins",
+      "servings": "4 servings",
+      "ingredients": [
+        "1 kg bone-in chicken thighs & drumsticks",
+        "2 medium onions, finely chopped + 3 garlic cloves",
+        "1.5 preserved lemons (pulp minced, peel sliced in ribbons)",
+        "150 g cracked purple or green Moroccan olives, rinsed & blanched",
+        "1 tsp ginger, 3/4 tsp turmeric, pinch saffron, cilantro & parsley, 1/4 cup olive oil"
+      ],
+      "steps": [
+        "Warm olive oil in a clay tajine over low-medium heat, coat chicken with ginger, turmeric, garlic, saffron, herbs, and preserved lemon pulp, and gently sear both sides.",
+        "Scatter chopped onions around the chicken, add 1/3 cup warm water, clamp the conical lid shut, and simmer slowly 40 minutes.",
+        "Drop blanched olives and preserved lemon peel ribbons over top, cover 12 more minutes until broth thickens nicely.",
+        "Serve directly in the sizzling clay tajine with warm country bread."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Seasoned Clay Care",
+        "body": "Always use a metal heat diffuser beneath glazed clay tajines on high gas or electric burners so gentle radiant warmth thickens your olive broth naturally."
+      }
+    ]
+  },
+  {
+    "id": "art-lham-bar9ou9",
+    "slug": "lham-b-bar9ou9-beef-prunes",
+    "title": "Lham b Bar9ou9: Slow-Braised Lamb or Beef With Honeyed Prunes & Roasted Almonds",
+    "subtitle": "The regal celebration tajine marrying savory saffron meat with silky cinnamon caramel fruit",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 08",
+    "featured": false,
+    "order": 13,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-13T09:00:00.000Z",
+    "updatedAt": "2026-03-13T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "tagine",
+      "serving",
+      "honey",
+      "saffron",
+      "spices"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Velvety braised beef or lamb melting in ginger-saffron gravy, crowned with tender prunes glazed in pure honey and cinnamon, crisp fried almonds, and toasted golden sesame seeds.",
+    "historyTitle": "Morocco's Sweet-Savory Feast Heritage",
+    "historyBody": "Serving slow-braised meats accented by sun-dried orchard fruits dates back to royal Moorish courts where stone fruits like plums, apricots, and figs were dried atop adobe rooftops during fierce summer heat and revived for autumn weddings.",
+    "craftTitle": "Plumping Prunes Without Losing Shape",
+    "craftSteps": [
+      "Poach prunes gently in a separate pan with cinnamon stick, blossom honey, and two ladles of savory meat broth—never dump raw prunes directly into the stew where they tint the saffron gravy gray."
+    ],
+    "recipe": {
+      "prepTime": "25 mins",
+      "cookTime": "1 hr 40 mins",
+      "servings": "5–6 servings",
+      "ingredients": [
+        "1.2 kg lamb shoulder or beef chuck cubes",
+        "250 g pitted prunes",
+        "120 g blanched almonds, fried crispy",
+        "2 tbsp toasted white sesame seeds",
+        "3 onions, finely chopped + 2 cloves garlic",
+        "1 tsp ginger, 1/2 tsp turmeric, 1 tsp cinnamon (plus 1 stick), saffron threads, 2 tbsp pure honey, 1 tbsp smen, 1/4 cup olive oil"
+      ],
+      "steps": [
+        "Massage meat with ginger, turmeric, ground pepper, garlic, saffron, and olive oil; brown gently in a heavy pot before adding onions and 1.5 cups water.",
+        "Cover tightly and braise gently 80–90 minutes until meat parts with light fork pressure and the gravy clings silkily.",
+        "Meanwhile simmer prunes in a small saucepan with 1 cup water, a ladle of meat sauce, cinnamon stick, and honey for 18 minutes until syrupy and lacquered.",
+        "Plate tender meat in warm gravy, heap lacquered prunes atop, sprinkle toasted sesame across the fruit, and crown with hot crispy almonds."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Optional Royal Flourish",
+        "body": "At grand feasts, cooks add halved hard-boiled quail eggs or dried apricots poached in orange blossom right beside the honeyed prunes."
+      }
+    ]
+  },
+  {
+    "id": "art-tajin-jalbana-9ou9",
+    "slug": "tajin-jalbana-w-l9ou9",
+    "title": "Tajin b Jalbana w l9ou9: Spring Peas & Fresh Artichoke Hearts in Preserved Lemon",
+    "subtitle": "Celebrating Morocco's verdant spring markets in a tender herb-perfumed tajine",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 09",
+    "featured": false,
+    "order": 14,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-14T09:00:00.000Z",
+    "updatedAt": "2026-03-14T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "tajine",
+      "tagine",
+      "artichoke",
+      "olive",
+      "serving"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "When March winds sweep green peas and violet globe artichokes into coastal and Atlas markets, Moroccan kitchens trim every thorny heart cleanly, cradle sweet peas inside them, and bathe them in bright lemony broth.",
+    "historyTitle": "Following the Spring Harvest Calendar",
+    "historyBody": "Traditional Moroccan cuisine lives strictly by seasonal agriculture. As fresh garden peas (jalbana) and spring globe artichokes (l9ou9) burst onto souk carts between February and April, families prepare this delicate green-and-gold tajine weekly to honor spring's arrival.",
+    "craftTitle": "Trimming Fresh Artichokes Without Darkening",
+    "craftSteps": [
+      "Slice off upper fibrous tips cleanly, pare away outer dark leaves down to tender pale hearts, scoop fuzzy chokes carefully with a grapefruit spoon, and rub straightaway with a cut fresh lemon half."
+    ],
+    "recipe": {
+      "prepTime": "35 mins",
+      "cookTime": "1 hr 15 mins",
+      "servings": "4–5 servings",
+      "ingredients": [
+        "800 g lamb or veal neck cuts",
+        "6 whole fresh globe artichokes, trimmed into clean cups & rubbed with lemon",
+        "400 g shelled sweet green peas (jalbana)",
+        "2 onions, finely chopped + 2 cloves garlic + 1/2 preserved lemon peel",
+        "1 tsp ginger, 3/4 tsp turmeric, pinch saffron, cilantro & parsley, 1/4 cup olive oil"
+      ],
+      "steps": [
+        "Gently brown meat inside a clay tajine with onions, garlic, ginger, turmeric, saffron, chopped herbs, and olive oil.",
+        "Pour 1/2 cup water around the meat, cover cleanly with the conical lid, and braise 50 minutes until tender.",
+        "Arrange hollowed lemon-rubbed artichoke hearts face-up around the meat, spoon green peas gracefully into each cup and across the tajine, lay preserved lemon ribbons on top.",
+        "Cover 20–25 minutes more until artichoke hearts pierce cleanly and peas stay bright emerald."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Pure Seasonal Harmony",
+        "body": "This delicate broth needs no tomatoes—pure saffron, pale olive oil, lemon juice, and sweet garden peas shine naturally."
+      }
+    ]
+  },
+  {
+    "id": "art-tajin-sfarjel",
+    "slug": "tajin-dyal-sfarjel-quince",
+    "title": "Tajin dyal Sfarjel: Caramelized Quince Braised With Spiced Lamb & Cinnamon",
+    "subtitle": "Autumn's forgotten golden fruit transformed into rose-scented honeyed perfection",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 10",
+    "featured": false,
+    "order": 15,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-15T09:00:00.000Z",
+    "updatedAt": "2026-03-15T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "tajine",
+      "tagine",
+      "honey",
+      "olive",
+      "spices"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Hard, fuzzy, and sour when picked from October boughs, quince (sfarjel) performs near-culinary alchemy when poached in cinnamon honey until ruby-rose soft beside savory lamb.",
+    "historyTitle": "Velvet Harvest Across Atlas Foothills",
+    "historyBody": "Loved by cooks in Demnate, Fes, and Meknes, hardy quince orchards yield fruit prized not raw but exclusively cooked—poached until rosy pink so mild natural astringency balances rich winter lamb cuts.",
+    "craftTitle": "Scoring & Blushing Quince Wedges",
+    "craftSteps": [
+      "Quarter quinces cleanly, scoop seeds, score shallow diamond crosses along the rounded backs so spices soak evenly, and boil lightly before sweetening with sugar or honey."
+    ],
+    "recipe": {
+      "prepTime": "30 mins",
+      "cookTime": "1 hr 35 mins",
+      "servings": "4–5 servings",
+      "ingredients": [
+        "1 kg lamb shoulder chunks",
+        "4 large ripe golden quinces (sfarjel)",
+        "2 onions, grated + 1 clove garlic",
+        "1 tsp ginger, 1/2 tsp turmeric, saffron pinch, 1 stick + 1 tsp ground cinnamon, 3 tbsp honey or brown sugar, 1 tbsp butter, olive oil, sesame seeds"
+      ],
+      "steps": [
+        "Braise lamb gently inside a heavy pot or tajine with onions, garlic, ginger, turmeric, saffron, and olive oil until fall-apart tender.",
+        "Quarter and core quinces into acidulated lemon water; poach gently in fresh salted water 12 minutes until semi-tender.",
+        "Transfer poached quince into a skillet with butter, honey, cinnamon, and 1/2 cup of meat braising broth; spoon glaze gently until rose-amber caramel clings to the ridges.",
+        "Crown savory meat and sauce with warm caramelized quinces and scatter roasted sesame seeds across the surface."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Floral Autumn Contrast",
+        "body": "Unlike sweeter prunes, quince retains a faint tart pear-apple zing that slices effortlessly through marbled lamb shoulder."
+      }
+    ]
+  },
+  {
+    "id": "art-tajin-mloukhya",
+    "slug": "tajin-dyal-mloukhya-okra",
+    "title": "Tajin dyal Mloukhya: Tender Baby Okra Simmered in Saffron, Tomato & Garlic",
+    "subtitle": "Summer's silky emerald pods slow-cooked intact in clay without ever turning viscous",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 11",
+    "featured": false,
+    "order": 16,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-16T09:00:00.000Z",
+    "updatedAt": "2026-03-16T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "tajine",
+      "tagine",
+      "olive",
+      "clay",
+      "spices"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "In Morocco, Mloukhya refers to tender young okra pods picked small in summer—trimmed neatly in cones around their stem so they stay whole, juicy, and bathed in deep tomato-paprika beef sauce.",
+    "historyTitle": "Midsummer Simplicity Across Courtyard Kitchens",
+    "historyBody": "Every July and August, farmers bring woven baskets of crisp miniature okra into medina stalls. Moroccan mothers pass down a single strict knife technique—shaving the conical cap lightly without slicing through the seed cavity—ensuring silkiness rather than gumminess.",
+    "craftTitle": "Conical Stem Trimming Rule",
+    "craftSteps": [
+      "Rinse okra dry thoroughly, peel gently in a neat cone around the stem cap without exposing inner seeds, and drizzle with a few drops of fresh lemon juice before cooking."
+    ],
+    "recipe": {
+      "prepTime": "25 mins",
+      "cookTime": "1 hr 20 mins",
+      "servings": "4 servings",
+      "ingredients": [
+        "800 g beef or lamb stew cuts",
+        "450 g young baby okra pods (mloukhya), neatly cone-trimmed",
+        "2 ripe tomatoes, grated + 2 onions, minced + 3 garlic cloves",
+        "1 tsp sweet paprika, 1 tsp ginger, 1/2 tsp turmeric, 1/2 tsp cumin, cilantro & parsley, 1/4 cup olive oil, lemon juice"
+      ],
+      "steps": [
+        "Sauté meat inside your clay tajine with olive oil, minced onions, garlic, grated tomatoes, paprika, ginger, turmeric, and chopped herbs.",
+        "Add 1/2 cup warm water, cover, and braise 55 minutes until meat nearly yields.",
+        "Lay intact okra pods radially over the bubbling sauce, tuck a thick slice of lemon in the center, and simmer untouched for 20 minutes—never stir vigorously.",
+        "Finish with a pinch of cumin and fresh chopped cilantro before serving hot."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Why Never Stir With a Metal Spoon?",
+        "body": "Shaking the tajine handle gently keeps tender cooked pods completely intact so bread-dipping showcases clean tomato-saffron gravy."
+      }
+    ]
+  },
+  {
+    "id": "art-sefa",
+    "slug": "moroccan-sefa-medfouna",
+    "title": "Sefa: Steamed Cloud-Light Vermicelli Crowned With Cinnamon, Almonds & Sugar",
+    "subtitle": "Whether served sweet for dessert or 'Medfouna' hiding tender saffron chicken inside",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 12",
+    "featured": false,
+    "order": 17,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-cuisine.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-17T09:00:00.000Z",
+    "updatedAt": "2026-03-17T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "sefa",
+      "couscoussier",
+      "serving",
+      "honey",
+      "spices"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Delicate hair-thin strands of vermicelli coated lightly in oil and steamed three to four times over boiling water until weightless—then dusted dramatically with powdered sugar, cinnamon, and crispy almonds.",
+    "historyTitle": "The Snow-Capped Dome of Joyous Celebrations",
+    "historyBody": "Sefa arrives at weddings, circumcision feasts, and Sabbath or holiday tables looking almost like a sculpted snow peak crossed with geometric cinnamon lines. Served either pure and sweet with golden raisins or as 'Sefa Medfouna' ('buried') concealing spiced saffron chicken inside the vermicelli dome, it showcases patience over steam.",
+    "craftTitle": "Separating Delicate Vermicelli Strands",
+    "craftSteps": [
+      "Coat dry vermicelli evenly with vegetable or olive oil before any drop of water touches it—this protective coat prevents sticking across multiple high-heat steam rounds.",
+      "Briefly plunge drained steamed pasta directly into warm boiling salted water between steams (traditional fast method) or hydrate gradually by hand over three steams."
+    ],
+    "recipe": {
+      "prepTime": "20 mins",
+      "cookTime": "45 mins",
+      "servings": "6 servings",
+      "ingredients": [
+        "700 g ultra-fine vermicelli pasta (chaariya)",
+        "3 tbsp mild vegetable oil + 50 g softened salted butter",
+        "100 g golden raisins, soaked warm + 150 g fried blanched almonds, crushed",
+        "4 tbsp powdered sugar + 1.5 tsp ground cinnamon + 1 tbsp orange blossom water",
+        "1/3 cup warm sweetened condensed milk or warm cream (optional glaze)"
+      ],
+      "steps": [
+        "Toss dry vermicelli thoroughly with 3 tbsp oil inside a large wide bowl.",
+        "Steam in a couscoussier basket 18 minutes over briskly simmering water. Pour into bowl, splash evenly with 1 cup salted cold water, separate tenderly with chopsticks or fingertips, and return to steam 15 more minutes.",
+        "Repeat hydrating once more with soaked raisins layered inside for the third steam.",
+        "Toss steaming hot vermicelli cleanly with butter, 2 tbsp powdered sugar, orange blossom water, and half the almonds until shiny and bouncy.",
+        "Sculpt into a smooth pyramid mound on a ceramic serving plate; pipe neat diagonal ribbons of ground cinnamon and powdered sugar across the exterior, scattering remaining crisp almonds at peak and rim."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Savory-Sweet Twist: Sefa Medfouna",
+        "body": "To make Medfouna, tuck a generous bed of braised saffron-onion chicken (without liquid) cleanly into the middle of your vermicelli mound while plating."
+      }
+    ]
+  },
+  {
+    "id": "art-mhanncha",
+    "slug": "moroccan-mhanncha-serpent-pastry",
+    "title": "Mhanncha: Coiled Royal Serpent Pastry Stuffed With Almond, Mastic & Honey",
+    "subtitle": "Crisp buttered warqa spiraled into an intricate golden coil for royal Moroccan tea",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 13",
+    "featured": false,
+    "order": 18,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-pastries.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-18T09:00:00.000Z",
+    "updatedAt": "2026-03-18T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "mhanncha",
+      "honey",
+      "almond",
+      "pastries",
+      "teapot",
+      "serving"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Named after the Arabic word for coiled serpent, Mhanncha rolls perfumed almond paste inside buttered warqa pastry ropes coiled clockwise into a grand crackling golden spiral drenched in warm blossom honey.",
+    "historyTitle": "Architectural Pastry of Moroccan Palaces",
+    "historyBody": "Whether crafted as a massive 14-inch centerpiece spiral at royal receptions or dainty mini pastry coils (mhannchat) beside fresh mint tea, Fes and Marrakech confectioners prize Mhanncha for the pure harmony between nutty almond chewiness and shattering glazed crunch.",
+    "craftTitle": "Preventing Pastry Splitting While Coiling",
+    "craftSteps": [
+      "Keep almond paste supple—not dry or stiff—by kneading in melted butter, gum arabic (meska hora), and orange blossom water until pliable like soft clay.",
+      "Brush butter cleanly along seams and overlap consecutive warqa strips like roof tiles so the spiral bends smoothly without tearing."
+    ],
+    "recipe": {
+      "prepTime": "45 mins",
+      "cookTime": "35 mins",
+      "servings": "8–10 slices",
+      "ingredients": [
+        "10–12 sheets fresh warqa pastry (or phyllo)",
+        "500 g blanched almonds, half lightly roasted & ground with 220 g fine sugar",
+        "4 tbsp Moroccan orange blossom water + 1/2 tsp cinnamon",
+        "Pinch crushed gum arabic (meska hora) + 120 g melted butter",
+        "150 g pure blossom honey (3sel l7or) + slivered toasted almonds"
+      ],
+      "steps": [
+        "Pulse ground blanched + roasted almonds with sugar, cinnamon, melted butter (40 g), mastic, and orange blossom water until forming a smooth pliable paste; roll into narrow long ropes.",
+        "Lay three overlapped warqa strips brushed generously with melted butter, lay almond ropes continuously end-to-end along one edge, and roll evenly into a continuous pastry snake.",
+        "Begin coiling clockwise neatly from the center outward onto a greased parchment pan, tucking the end firmly underneath and brushing top generously with butter + egg yolk.",
+        "Bake at 175°C for 30–35 minutes until even crisp caramel-gold all over.",
+        "Drench straight from the oven with warmed honey infused with a splash of orange blossom water, let absorb 15 minutes, garnish with slivered almonds, and slice into wedges."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Why Half-Raw, Half-Roasted Almonds?",
+        "body": "Blending 50% unroasted blanched almonds with 50% lightly oven-toasted almonds yields creaminess inside without making the paste oily."
+      }
+    ]
+  },
+  {
+    "id": "art-kaab-ghzal",
+    "slug": "moroccan-kaab-ghzal-gazelle-horns",
+    "title": "Kaab el Ghzal (Gazelle Horns): Morocco's Sculpted Crescent Almond Pastry",
+    "subtitle": "Delicate thin dough sculpted gracefully around aromatic Fes orange-blossom almond paste",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 14",
+    "featured": false,
+    "order": 19,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-pastries.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-19T09:00:00.000Z",
+    "updatedAt": "2026-03-19T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "kaab",
+      "ghzal",
+      "pastries",
+      "teapot",
+      "berrad",
+      "serving"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Pale, impossibly thin pastry hugging a moist aromatic almond crescent—Kaab el Ghzal remains the undisputed monarch of Moroccan pastry platters offered alongside steaming emerald mint tea.",
+    "historyTitle": "Elegance Shaped by Patience",
+    "historyBody": "In traditional households, a baker's skill is judged in a single glance at her Kaab el Ghzal: the translucent outer dough should barely whisper around rich almond filling, standing upright in graceful symmetrical crescents free from cracks, air bubbles, or burnt tips.",
+    "craftTitle": "The Overnight Drying Rule",
+    "craftSteps": [
+      "Prick neatly sculpted crescents cleanly twice with a sterile fine needle and rest uncovered at room temperature overnight before baking so delicate pleats set crisply in the oven without puffing unevenly."
+    ],
+    "recipe": {
+      "prepTime": "1 hr 15 mins (+ overnight rest)",
+      "cookTime": "16 mins",
+      "servings": "30 pastries",
+      "ingredients": [
+        "Filling: 500 g peeled almonds ground twice with 200 g sugar, 4 tbsp ma zhar, 30 g butter, pinch mastic, 1/2 tsp cinnamon",
+        "Dough: 250 g fine white flour, 60 g melted butter, 2 tbsp orange blossom water, pinch salt, cool water as needed"
+      ],
+      "steps": [
+        "Knead dough ingredients into a smooth elastic ball; cover tightly 30 minutes to relax gluten completely.",
+        "Knead almond filling firmly with butter and ma zhar, shaping finger-length crescent tapering logs.",
+        "Roll dough paper-thin (using pasta roller or fine dowel), wrap snugly over each almond cylinder pressing firmly around the curve to banish air pockets, trim clean curves with a fluted pastry wheel, and gently taper horn tips.",
+        "Rest upright on lined sheets 6–12 hours, prick lightly with a tiny needle, brush sparingly with egg white-blossom wash, and bake at 165°C for 14–16 minutes until pale ivory above and faint golden underfoot."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Keeping Inside Soft & Outside Crisp",
+        "body": "Unlike hard dry biscuits, Kaab el Ghzal should stay tender inside for over a week when stored inside a cool tin sealed against humidity."
+      }
+    ]
+  },
+  {
+    "id": "art-masaban",
+    "slug": "moroccan-masaban-marzipan",
+    "title": "Masaban: Royal Fassi Almond & Gum-Arabic Sculpted Sweet",
+    "subtitle": "Crisp jewel-like almond confections sculpted cleanly around rich honeyed marzipan",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 15",
+    "featured": false,
+    "order": 20,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-pastries.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-20T09:00:00.000Z",
+    "updatedAt": "2026-03-20T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "masaban",
+      "pastries",
+      "tea",
+      "serving",
+      "spices"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Distinguished across Fes and Meknes ceremonial platters for intricate flower embossing and luminous jewel-toned crusts enclosing pure almond-honey filling.",
+    "historyTitle": "Moorish Confectionery Craft",
+    "historyBody": "Stemming from the same Mediterranean word root as marzipan, Moroccan Masaban evolved along royal palace tables where skilled halwa makers hand-stamped dough envelopes with brass pincers (naqach) into blossoming roses, diamonds, and crowns for weddings and naming ceremonies.",
+    "craftTitle": "Precision Almond Milling & Pincher Relief",
+    "craftSteps": [
+      "Re-grind sugar and dried peeled almonds twice until powdery smooth so embossed floral patterns hold razor-sharp details."
+    ],
+    "recipe": {
+      "prepTime": "50 mins",
+      "cookTime": "12 mins",
+      "servings": "24 pieces",
+      "ingredients": [
+        "500 g peeled dry almonds, double-milled with 200 g fine sugar",
+        "1 tsp lemon zest, 3 tbsp orange blossom water, 30 g butter, 1/4 tsp crushed mastic",
+        "Outer wrap: 200 g flour, 50 g melted butter, 1 tbsp powdered sugar, orange blossom water",
+        "Warm pure honey glaze & silver/almond center garnish"
+      ],
+      "steps": [
+        "Knead fine almond meal with sugar, zest, butter, mastic, and ma zhar into a cohesive creamy marzipan; portion into tidy balls or cushions.",
+        "Knead thin pliable white dough, roll razor-thin, encase almond portions neatly, and carve delicate pleats around edges using brass pastry pincers (naqach).",
+        "Rest lightly, bake briefly at 160°C 10–12 minutes keeping colors pale ivory rather than browned.",
+        "Dip quickly in warm honey scented with orange blossom water and crown each center with a whole roasted almond."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Tea Table Elegance",
+        "body": "Served on gleaming engraved silver or hammered brass platters (siniya), Masaban invites guests to linger slow hours with fresh Nana mint tea."
+      }
+    ]
+  },
+  {
+    "id": "art-fa9as",
+    "slug": "moroccan-fa9as-almond-anise-biscotti",
+    "title": "Fa9as: Twice-Baked Moroccan Almond, Sesame & Anise Heritage Biscuits",
+    "subtitle": "Crisp golden slices studded with whole skin-on almonds and sweet mountain fennel",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 16",
+    "featured": false,
+    "order": 21,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-pastries.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-21T09:00:00.000Z",
+    "updatedAt": "2026-03-21T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "fa9as",
+      "fakkas",
+      "pastries",
+      "teapot",
+      "berrad"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Fragrant with toasted sesame, crushed green anise (nafaa), orange blossom water, and whole crisp almonds, Moroccan Fa9as are par-baked as loaves, wrapped damp overnight, sliced cleanly paper-thin, and toasted crisp.",
+    "historyTitle": "Morocco's Beloved Everyday & Eid Companion",
+    "historyBody": "Walk into any Moroccan home unannounced and within minutes a glass teapot and tall plate of sliced Fa9as emerge automatically. Unlike heavy butter cakes, dry twice-baked Fa9as travel cleanly across desert distances and stay snapping crisp inside pantry jars for weeks.",
+    "craftTitle": "Slicing Clean Without Crumbling Whole Almonds",
+    "craftSteps": [
+      "Soak whole raw almonds in orange blossom water 1 hour before folding into dough—hydrated almonds slice straight like butter when the par-baked loaf cools beneath a slightly damp cotton cloth overnight."
+    ],
+    "recipe": {
+      "prepTime": "35 mins (+ damp rest)",
+      "cookTime": "50 mins total",
+      "servings": "50 slices",
+      "ingredients": [
+        "550 g flour, 4 eggs, 150 g fine sugar",
+        "120 ml mild oil + 1/4 cup orange blossom water",
+        "120 g whole raw skin-on almonds (pre-soaked 1 hr in ma zhar)",
+        "60 g toasted sesame seeds + 1.5 tbsp green anise & fennel seeds",
+        "1.5 tsp baking powder + egg yolk & instant coffee glaze"
+      ],
+      "steps": [
+        "Whisk eggs, sugar, oil, and orange blossom water; fold in sesame, toasted anise, soaked almonds, flour, and baking powder into a smooth non-sticky dough.",
+        "Shape into three long loaves on parchment, score gently with fork tines brushed in egg yolk + coffee wash, and bake at 165°C for 28 minutes until half-set and pale gold.",
+        "Drape loaves lightly under a clean dampened towel 4–6 hours (or overnight) until completely cool.",
+        "Using a sharp serrated or smooth knife, slice diagonally into 8 mm ribbons; lay flat on baking sheets and toast slowly at 155°C 18–22 minutes until deeply golden and snapping crisp."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Tea-Time Dip Perfection",
+        "body": "Rich with floral anise and roasted nuts, crisp Fa9as pairs effortlessly with spiced Moroccan café nos-nos as well as mint tea."
+      }
+    ]
+  },
+  {
+    "id": "art-ghryba-zabda",
+    "slug": "moroccan-ghryba-b-zabda",
+    "title": "Ghryba b Zabda: Tender Moroccan Butter Shortbread Cracked Like Desert Earth",
+    "subtitle": "Why real clarified or cultured butter defines Morocco's melt-in-the-mouth tea cookie",
+    "section": "Moroccan Cuisine",
+    "badge": "Cuisine · 17",
+    "featured": false,
+    "order": 22,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-pastries.jpg",
+    "status": "published",
+    "author": "CraftlyAura Culinary Archive",
+    "publishedAt": "2026-03-22T09:00:00.000Z",
+    "updatedAt": "2026-03-22T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen"
+    ],
+    "relatedKeywords": [
+      "ghryba",
+      "ghriba",
+      "pastries",
+      "tea",
+      "serving"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Sandy yet velvety, lightly lemon-scented and baked atop grooved molds until fractured naturally into dramatic cracks (bhla)—traditional Ghryba b Zabda dissolves instantly on the palate.",
+    "historyTitle": "Signature Cracks With Meaning",
+    "historyBody": "Known across Morocco as Ghryba Bahla ('simple/artless'), its proud jagged dome cracks earn smiles from guests because only patient kneading of butter, toasted flour, and toasted almonds yields that sandy-yet-tender crumb.",
+    "craftTitle": "How to Get Iconic Bhla Cracks Every Time",
+    "craftSteps": [
+      "Toast 1/4 of the flour dry in a pan first until pale beige for deep shortbread flavor, knead patiently 8 minutes until warm butter oil unites smoothly with the dry flour, and bake with upper oven heat ON first for 6 minutes before switching bottom heat on."
+    ],
+    "recipe": {
+      "prepTime": "30 mins",
+      "cookTime": "18 mins",
+      "servings": "28 cookies",
+      "ingredients": [
+        "500 g fine pastry flour + 10 g baking powder + pinch salt",
+        "180 g softened cultured salted/unsalted butter + 80 ml neutral oil",
+        "160 g fine sugar",
+        "80 g toasted sesame seeds + 80 g roasted coarsely chopped almonds",
+        "1/2 tsp cinnamon + grated zest of 1 lemon"
+      ],
+      "steps": [
+        "Cream softened butter cleanly with sugar, lemon zest, and cinnamon; beat in neutral oil slowly.",
+        "Work in toasted sesame, chopped roasted almonds, flour, and baking powder gradually, kneading deeply by palm heel 8–10 minutes until dough packs neatly when squeezed.",
+        "Roll walnut-sized domes smoothly onto parchment sheets (or dimpled bahla trays), spacing well.",
+        "Bake directly beneath top-rack broiler/upper element at 180°C for 6–7 minutes until wide cracks open dramatically across every dome, then bake bottom-only at 165°C for 10–12 minutes until evenly sandy gold."
+      ]
+    },
+    "sections": [
+      {
+        "heading": "Let Cool Completely Before Moving",
+        "body": "Hot buttery Ghryba feels feather-fragile out of the oven; let it rest undisturbed on the sheet 20 minutes so the crumb firms neatly."
+      }
+    ]
+  },
+  {
+    "id": "art-brass-n7as",
+    "slug": "moroccan-brass-lanterns-copper-n7as",
+    "title": "Hand-Pierced Brass Lanterns (Triyat) & Heritage N7as Coppersmithing",
+    "subtitle": "Inside Marrakech's Place Seffarine & metalworking alleys where light is carved into geometry",
+    "section": "Moroccan Crafts",
+    "badge": "Craft · 01",
+    "featured": false,
+    "order": 23,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-brass.jpg",
+    "status": "published",
+    "author": "CraftlyAura Marrakech Workshop",
+    "publishedAt": "2026-03-23T09:00:00.000Z",
+    "updatedAt": "2026-03-23T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Brass Lanterns",
+      "Moroccan Brass Decor"
+    ],
+    "relatedKeywords": [
+      "brass",
+      "lantern",
+      "chandelier",
+      "triyat",
+      "n7as",
+      "copper"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Every Moroccan brass lantern (triya) and engraved mirror or tray begins as flat sheet brass traced freehand with sacred geometry, pierced thousands of times by chisel and mallet to project starry latticework.",
+    "historyTitle": "Seven Centuries of Rhythmic Hammers",
+    "historyBody": "Since the Marinid era, brass and coppersmiths (snay3ya dyal n7as) have filled Marrakech and Fes squares with musical clanging. Originally forging mosque chandeliers, bridal dowry trays, and hammam cauldrons, today's guild elders pass chisel-piercing mastery directly to apprentices inside our partner workshops.",
+    "craftTitle": "From Sheet Brass to Projected Light",
+    "craftSteps": [
+      "Trace eight-pointed Moroccan star motifs onto heavy solid brass sheet using compasses.",
+      "Tap hollow perforations and delicate filigree incisions millimeter by millimeter with hardened steel burins—never laser-cut shortcuts.",
+      "Solder hinged frames over resin/lead forms, buff gently, or antique naturally with sulfur patinas so warm Edison bulbs cast hypnotic lacy shadows across walls."
+    ],
+    "sections": [
+      {
+        "heading": "Why Solid Brass Beats Painted Iron",
+        "body": "Genuine hand-pierced Moroccan brass ages into deep honey bronze indoors without rusting, flexing gracefully under meticulous chasing."
+      }
+    ]
+  },
+  {
+    "id": "art-rugs-poufs",
+    "slug": "moroccan-berber-rugs-leather-poufs",
+    "title": "Atlas Wool Rugs (Zarabi) & Vegetable-Tanned Leather Poufs (Boufat)",
+    "subtitle": "High Atlas loom geometry meets natural vegetable tanning in Marrakech & Fes",
+    "section": "Moroccan Crafts",
+    "badge": "Craft · 02",
+    "featured": false,
+    "order": 24,
+    "readTime": "7 min read",
+    "coverImage": "/images/blog/moroccan-crafts.jpg",
+    "status": "published",
+    "author": "CraftlyAura Marrakech Workshop",
+    "publishedAt": "2026-03-24T09:00:00.000Z",
+    "updatedAt": "2026-03-24T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Rugs",
+      "Moroccan Poufs"
+    ],
+    "relatedKeywords": [
+      "rug",
+      "zarabi",
+      "pouf",
+      "boufat",
+      "wool",
+      "leather"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Looped knot by knot by Amazigh weavers across the Middle and High Atlas without a printed blueprint—paired naturally inside Marrakech living rooms with hand-stitched vegetable-tanned leather poufs.",
+    "historyTitle": "Living Tapestries of Mountain Memory",
+    "historyBody": "Every Beni Ourain diamond lattice, Azilal blossom, and Boujad magenta stripe carries oral stories woven spontaneously by women on upright wooden looms—encoding family harvests, protection motifs, and snowbound winter prayers directly into undyed highland wool.",
+    "craftTitle": "How Genuine Poufs & Zarabi Are Finished",
+    "craftSteps": [
+      "Carding & Spinning: Highland fleece washes cleanly in glacier mountain streams and spins thick on hand drop-spindles.",
+      "Loom Knotting & Sun Finishing: After months of weaving, rugs wash twice with saponins and dry crisp beneath Atlas sunshine.",
+      "Tannery & Saddlery Stitching: Full-grain goatskin hides cure in pomegranate rind, mimosa bark, and pigeon-mineral vats before leather artisans stitch signature radial medallions by waxed cord."
+    ],
+    "sections": [
+      {
+        "heading": "Natural Lanolin Resilience",
+        "body": "Live mountain wool resists everyday spills naturally and grows silkier underfoot year after year—especially beside supple Marrakech poufs stuffed comfortably in your living space."
+      }
+    ]
+  },
+  {
+    "id": "art-snay3ya-marrakech",
+    "slug": "marrakech-snay3ya-9dam-workshop",
+    "title": "CraftlyAura: Our US LLC & Marrakech Guild Workshop of Snay3ya 9dam",
+    "subtitle": "Why we operate a registered US LLC while keeping 100% of our makers, sourcing, and customer support in Marrakech",
+    "section": "Culture & Heritage",
+    "badge": "Heritage · 03",
+    "featured": false,
+    "order": 25,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-crafts.jpg",
+    "status": "published",
+    "author": "CraftlyAura Founding Team",
+    "publishedAt": "2026-03-25T09:00:00.000Z",
+    "updatedAt": "2026-03-25T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Footwear",
+      "Moroccan Bags"
+    ],
+    "relatedKeywords": [
+      "marrakech",
+      "leather",
+      "babouche",
+      "artisan",
+      "workshop"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "Every piece shipped worldwide by CraftlyAura passes straight through our Marrakech production workshop—built alongside old-guard Moroccan maâlems (snay3ya 9dam) while billing transparently through our registered US LLC.",
+    "historyTitle": "Rooted in Morocco, Structured Globally",
+    "historyBody": "Great craft withers when middlemen strip fair value away from workshops. We structured CraftlyAura as a United States Limited Liability Company (LLC) to give international retail shoppers and boutique wholesale buyers trusted US-standard checkout, compliance, and consumer protections—while anchoring every artisan bench, leather cutting table, quality inspection desk, and customer support specialist directly inside Marrakech, Morocco.",
+    "craftTitle": "How Direct Marrakech Fulfillment Works",
+    "craftSteps": [
+      "Direct Sourcing From Master Guilds (Hrayfya & Snay3ya 9dam): Zero brokers or souk markups—we commission small batches straight from longtime partner families in Sidi Ghanem, Derb Dabachi, and Tafraout.",
+      "Hand Inspection & Packing in Marrakech: Every pair of babouches, raffia tote, brass pendant, or wool rug is inspected for stitch tension and finish right at our studio.",
+      "Real Support From the Makers' Desk: When you write us about custom sizing, wholesale lots, or care tips, our support team inside the Marrakech studio walks straight across the floor to verify your item."
+    ],
+    "sections": [
+      {
+        "heading": "Direct Accountability From Source to Doorstep",
+        "body": "Through tracked DHL Express & Aramex international air service straight from Morocco, handmade heritage pieces arrive worldwide in days without warehouse staleness."
+      }
+    ]
+  },
+  {
+    "id": "art-mint-tea",
+    "slug": "moroccan-mint-tea-atay-ritual",
+    "title": "The Sacred Ritual of Moroccan Mint Tea (Atay) & Engraving Brass Berads",
+    "subtitle": "Gunpowder green tea, fresh Nana mint, hammered teapots, and the three pours of friendship",
+    "section": "Culture & Heritage",
+    "badge": "Heritage · 04",
+    "featured": false,
+    "order": 26,
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/moroccan-brass.jpg",
+    "status": "published",
+    "author": "CraftlyAura Cultural Archive",
+    "publishedAt": "2026-03-26T09:00:00.000Z",
+    "updatedAt": "2026-03-26T09:00:00.000Z",
+    "relatedCategories": [
+      "Moroccan Kitchen",
+      "Moroccan Brass Decor"
+    ],
+    "relatedKeywords": [
+      "teapot",
+      "berrad",
+      "tea",
+      "brass",
+      "serving",
+      "mint"
+    ],
+    "relatedProductIds": [],
+    "excerpt": "In Morocco, no conversation begins, no deal closes, and no guest steps across a threshold without the high foaming pour of fragrant green tea steeped with fresh crushed spearmint.",
+    "historyTitle": "More Than a Beverage—A Living Gesture of Peace",
+    "historyBody": "Brewed tableside from gleaming engraved teapots (berrad), Moroccan tea ceremony reflects patience: rinsing the Chinese gunpowder pearls clean of dust, steeping them lightly with cane sugar, adding bruised sprigs of spearmint (Nana) or winter wormwood (Shiba), and aerating the glass twice so a lacy white collar crowns every Beldi glass.",
+    "craftTitle": "Three Sacred Pours",
+    "craftSteps": [
+      "First Glass: Gentle as life.",
+      "Second Glass: Strong as love.",
+      "Third Glass: Sweet as parting—or lingering longer still."
+    ],
+    "sections": [
+      {
+        "heading": "Hosting With Authenticity",
+        "body": "Serve fresh brewed Atay on a finely chased brass siniya tray nestled beside warm almond pastries—pastila, mhanncha, kaab ghzal, and crispy fa9as."
+      }
+    ]
+  }
+]

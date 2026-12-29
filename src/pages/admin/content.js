@@ -29,6 +29,7 @@ import {
   DEFAULT_BRAND_NAME,
   DEFAULT_BRAND_NAME_COMPACT,
 } from "@/lib/branding";
+import { mergeAdminCategories } from "@/lib/catalogCategories";
 
 export default function AdminContent() {
   const [loading, setLoading] = useState(true);
@@ -85,7 +86,12 @@ export default function AdminContent() {
             ...(data.header || {}),
           },
           buttons: data.buttons || { buyNow: "", wholesale: "", description: "", gallery: "", contact: "" },
-          collections: Array.isArray(data.collections) ? data.collections : [],
+          collections: (() => {
+            const rawCols = Array.isArray(data.collections) ? data.collections : [];
+            const merged = mergeAdminCategories(rawCols).map(({ name, brand }) => ({ name, brand }));
+            const allEntry = rawCols.find((c) => c?.brand === "all");
+            return [...merged, allEntry || { name: "All Products", brand: "all" }];
+          })(),
           grid: { ...DEFAULT_GRID, ...(data.grid || {}) },
           layout: sanitizeLayout(data.layout),
           buttonColors: sanitizeButtonColors(data.buttonColors),
@@ -2237,7 +2243,7 @@ export default function AdminContent() {
           <div style={sectionStyle}>
             <h3 style={sectionTitleStyle}>Categories / Collections</h3>
             <p style={{ fontSize: "13px", color: "#aaa", margin: "-12px 0 18px" }}>
-              Add, rename, or remove categories shown in the storefront tabs and product editor. Click &ldquo;Save Website Changes&rdquo; to apply.
+              Pre-configured categories (Rugs / Zarabi, Poufs / Boufat, Brass Lanterns / Triyat, Brass Decor / N7as, Moroccan Kitchen) auto-route matching products from single adds or CSV/XLSX imports. Any category stays hidden on the public storefront until it has at least 5 active products. Click &ldquo;Save Website Changes&rdquo; to apply.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "16px" }}>
               {(content.collections || []).map((cat, idx) => (

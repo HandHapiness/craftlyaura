@@ -34,7 +34,7 @@ export default function FaqPage() {
       {
         category: "About & Quality",
         q: "Who is CraftlyAura and where are your products made?",
-        a: "Established in 2018 and based in the United Kingdom, CraftlyAura partners directly with skilled artisans in Marrakech, Morocco. Every leather sandal, babouche slipper, woven straw tote bag, palm leaf basket, and seagrass tray is handcrafted in small batches using eco-friendly, natural materials.",
+        a: "Established in 2018 and registered in the United States as CraftlyAura LLC, our founding craft workshop, sourcing studio, and live customer support team are based directly in Marrakech, Morocco. Every leather sandal, babouche slipper, woven straw tote, Berber rug, leather pouf, brass lantern, and kitchen piece is crafted and finished by master Moroccan artisans (maâlems) in small batches.",
       },
       {
         category: "About & Quality",

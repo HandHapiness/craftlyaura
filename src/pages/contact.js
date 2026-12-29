@@ -8,16 +8,16 @@ export default function ContactPage() {
   const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
   const legalName = businessInfo?.legalName || brandNameCompact;
-  const ukAddressDisplay = [
+  const usAddressDisplay = [
     businessInfo?.postalAddress,
     businessInfo?.city,
     businessInfo?.postalCode,
-    businessInfo?.country || "United Kingdom",
+    businessInfo?.country || "United States",
   ]
     .map((s) => String(s || "").trim())
     .filter(Boolean)
     .join(", ");
-  const returnAddressDisplay = String(businessInfo?.returnAddress || "").trim() || ukAddressDisplay || "United Kingdom";
+  const returnAddressDisplay = String(businessInfo?.returnAddress || "").trim() || usAddressDisplay || "United States";
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -144,9 +144,9 @@ export default function ContactPage() {
               {legalName}
             </div>
             <div style={{ fontSize: "13px", color: isDark ? "#d4d4d8" : "#444", marginTop: "3px" }}>
-              {ukAddressDisplay || "United Kingdom"}
+              {usAddressDisplay || "United States"}
             </div>
-            {returnAddressDisplay !== ukAddressDisplay ? (
+            {returnAddressDisplay !== usAddressDisplay ? (
               <div style={{ fontSize: "12px", color: isDark ? "#a1a1aa" : "#666", marginTop: "4px" }}>
                 Returns: {returnAddressDisplay}
               </div>

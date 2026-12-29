@@ -18,8 +18,6 @@ import { sortProductsNewestFirst } from "@/lib/productVariations";
 import { useCustomer } from "@/context/CustomerContext";
 import { useStorefront } from "@/context/StorefrontContext";
 import {
-    SECTION_IDX,
-    SMART_COLLECTION_NAMES,
     readBrowserInterestKeywords,
     addBrowserInterestKeywords,
     clearBrowserInterestKeywords,
@@ -28,6 +26,7 @@ import {
     getNewlyListed,
     getRecommendedProducts,
 } from "@/lib/smartCollections";
+import { buildStorefrontCollections } from "@/lib/catalogCategories";
 import { DEFAULT_CONFIG, CONFIG, sanitizeGridConfig, applyGridConfig } from "./gridConfig";
 import { rigState, calculateGridDimensions, EMPTY_COLORS, matchesFilter } from "./gridState";
 import { StudioLevaControls } from "./useGridConfig";
@@ -262,7 +261,7 @@ export default function ShoeGrid({
         return out;
     }, [browserKeywords, customer, orders]);
 
-    // Collections - Footwear, Bags & Backpacks, Baskets & Decor, All, Best sellers, Newly listed, Recommended
+    // Collections - only categories with >= 5 active items appear publicly + All Products + smart collections
     const bestSellersList = useMemo(
         () => getBestSellers(products, reviewCounts, 24),
         [products, reviewCounts]
@@ -276,15 +275,40 @@ export default function ShoeGrid({
         [products, combinedInterestKeywords, bestSellersList]
     );
 
-    const collectionsData = useMemo(() => {
-        const footwear = products.filter((s) => s.brand === "Moroccan Footwear");
-        const bags = products.filter((s) => s.brand === "Moroccan Bags");
-        const decor = products.filter((s) => s.brand === "Moroccan Home");
-        const all = [...products];
-        return [footwear, bags, decor, all, bestSellersList, newlyListedList, recommendedResult.items];
-    }, [products, bestSellersList, newlyListedList, recommendedResult.items]);
+    const [cmsConfig, setCmsConfig] = useState(() => initialContent || null);
+    const cmsConfigRef = useRef(initialContent || null);
+    useEffect(() => {
+        cmsConfigRef.current = cmsConfig;
+    }, [cmsConfig]);
 
-    // Default Home Page = All Products (index 3)
+    const {
+        collections: storefrontCollections,
+        collectionsData,
+        allIndex,
+        footwearIndex,
+        recommendedIndex,
+    } = useMemo(
+        () =>
+            buildStorefrontCollections({
+                products,
+                cmsCollections: cmsConfig?.collections,
+                bestSellers: bestSellersList,
+                newlyListed: newlyListedList,
+                recommended: recommendedResult.items,
+            }),
+        [products, cmsConfig?.collections, bestSellersList, newlyListedList, recommendedResult.items]
+    );
+
+    const initialAllIdx = useMemo(() => {
+        const res = buildStorefrontCollections({
+            products: optimizedInitialShoes,
+            cmsCollections: initialContent?.collections,
+        });
+        return res.allIndex;
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    // Default Home Page = All Products
     const [gridLayers, setGridLayers] = useState(() => [
         {
             id: "init",
@@ -293,8 +317,8 @@ export default function ShoeGrid({
             startTime: 0,
         },
     ]);
-    const [activeCollectionIdx, setActiveCollectionIdx] = useState(3);
-    const activeCollectionIdxRef = useRef(3);
+    const [activeCollectionIdx, setActiveCollectionIdx] = useState(initialAllIdx);
+    const activeCollectionIdxRef = useRef(initialAllIdx);
     useEffect(() => {
         activeCollectionIdxRef.current = activeCollectionIdx;
     }, [activeCollectionIdx]);
@@ -303,7 +327,7 @@ export default function ShoeGrid({
         (rawQuery) => {
             const nextKw = addBrowserInterestKeywords(rawQuery);
             setBrowserKeywords(nextKw);
-            if (activeCollectionIdxRef.current === SECTION_IDX.RECOMMENDED) {
+            if (recommendedIndex >= 0 && activeCollectionIdxRef.current === recommendedIndex) {
                 const acctKw = extractAccountKeywords(customer, orders);
                 const merged = Array.from(new Set([...nextKw, ...acctKw]));
                 const nextRec = getRecommendedProducts(products, merged, bestSellersList, 24);
@@ -316,13 +340,13 @@ export default function ShoeGrid({
                 rigState.target.set(0, 0, 0);
             }
         },
-        [customer, orders, products, bestSellersList]
+        [customer, orders, products, bestSellersList, recommendedIndex]
     );
 
     const handleClearRecommendedQuery = useCallback(() => {
         clearBrowserInterestKeywords();
         setBrowserKeywords([]);
-        if (activeCollectionIdxRef.current === SECTION_IDX.RECOMMENDED) {
+        if (recommendedIndex >= 0 && activeCollectionIdxRef.current === recommendedIndex) {
             const acctKw = extractAccountKeywords(customer, orders);
             const nextRec = getRecommendedProducts(products, acctKw, bestSellersList, 24);
             setGridLayers((prev) =>
@@ -333,7 +357,7 @@ export default function ShoeGrid({
             rigState.activeId = null;
             rigState.target.set(0, 0, 0);
         }
-    }, [customer, orders, products, bestSellersList]);
+    }, [customer, orders, products, bestSellersList, recommendedIndex]);
 
     const [layoutConfig, setLayoutConfig] = useState(() =>
         initialContent?.layout ? sanitizeLayout(initialContent.layout) : DEFAULT_LAYOUT
@@ -344,7 +368,6 @@ export default function ShoeGrid({
     const [headerLogoUrl, setHeaderLogoUrl] = useState(
         () => initialContent?.header?.logoUrl || "/logo.jpg"
     );
-    const [cmsConfig, setCmsConfig] = useState(() => initialContent || null);
 
     // Load saved CMS grid, layout slots, button colors, header logo & physics settings if not provided via SSR
     useEffect(() => {
@@ -406,18 +429,27 @@ export default function ShoeGrid({
                     if (p.image_url) preloadSafeTexture(p.image_url);
                 });
 
+                const liveBest = getBestSellers(optimizedLive, reviewCounts, 24);
+                const liveNew = getNewlyListed(optimizedLive, 24);
+                const liveRec = getRecommendedProducts(optimizedLive, combinedInterestKeywords, liveBest, 24).items;
+                const liveBuilt = buildStorefrontCollections({
+                    products: optimizedLive,
+                    cmsCollections: cmsConfigRef.current?.collections,
+                    bestSellers: liveBest,
+                    newlyListed: liveNew,
+                    recommended: liveRec,
+                });
+                const prevIdx = activeCollectionIdxRef.current;
+                const targetIdx = prevIdx === initialAllIdx ? liveBuilt.allIndex : Math.min(prevIdx, liveBuilt.collections.length - 1);
+                if (targetIdx !== prevIdx) {
+                    setActiveCollectionIdx(targetIdx);
+                }
+
                 setProducts(optimizedLive);
                 setGridLayers((prev) => {
                     const last = prev[prev.length - 1];
                     if (!last) return prev;
-                    const footwear = optimizedLive.filter((s) => s.brand === "Moroccan Footwear");
-                    const bags = optimizedLive.filter((s) => s.brand === "Moroccan Bags");
-                    const decor = optimizedLive.filter((s) => s.brand === "Moroccan Home");
-                    const liveBest = getBestSellers(optimizedLive, reviewCounts, 24);
-                    const liveNew = getNewlyListed(optimizedLive, 24);
-                    const liveRec = getRecommendedProducts(optimizedLive, combinedInterestKeywords, liveBest, 24).items;
-                    const byIdx = [footwear, bags, decor, optimizedLive, liveBest, liveNew, liveRec];
-                    const nextItems = byIdx[activeCollectionIdxRef.current] ?? optimizedLive;
+                    const nextItems = liveBuilt.collectionsData[targetIdx] ?? optimizedLive;
                     return prev.map((layer, idx) =>
                         idx === prev.length - 1 ? { ...layer, items: nextItems } : layer
                     );
@@ -491,8 +523,8 @@ export default function ShoeGrid({
         const baseX = col * spacing - dims.width / 2 + spacing / 2;
         const baseY = -(row * spacing) + dims.height / 2 - spacing / 2;
 
-        if (activeCollectionIdxRef.current !== 3) {
-            setActiveCollectionIdx(3);
+        if (activeCollectionIdxRef.current !== allIndex) {
+            setActiveCollectionIdx(allIndex);
             setGridLayers([
                 {
                     id: `deeplink-${Date.now()}`,
@@ -507,7 +539,7 @@ export default function ShoeGrid({
         rigState.current.set(-baseX, -baseY, 0);
         rigState.zoom = CONFIG.zoomIn;
         rigState.activeId = foundIdx;
-    }, [adminStudioMode, router.query?.product, initialProductKey, products, effectiveGridSettings]);
+    }, [adminStudioMode, router.query?.product, initialProductKey, products, effectiveGridSettings, allIndex]);
 
     const handleCollectionSwitch = (index) => {
         if (index === activeCollectionIdx) return;
@@ -789,11 +821,11 @@ export default function ShoeGrid({
 
     const activeLayer = gridLayers[gridLayers.length - 1];
     const filteredItemCount = useMemo(() => {
-        if (activeCollectionIdx !== 0) return activeLayer.items.length;
+        if (footwearIndex < 0 || activeCollectionIdx !== footwearIndex) return activeLayer.items.length;
         return activeLayer.items.filter((item) =>
             matchesFilter(item, nikeFilter, colorFilter)
         ).length;
-    }, [activeLayer.items, activeCollectionIdx, nikeFilter, colorFilter]);
+    }, [activeLayer.items, activeCollectionIdx, footwearIndex, nikeFilter, colorFilter]);
 
     const activeDims = useMemo(
         () => calculateGridDimensions(filteredItemCount, effectiveGridSettings),
@@ -1040,7 +1072,7 @@ export default function ShoeGrid({
                         imageBlendMode={gridSettings.bgImageBlendMode}
                     />
                     <CollectionWatermark
-                        title={tLabel(SMART_COLLECTION_NAMES[activeCollectionIdx] || "All Products")}
+                        title={tLabel(storefrontCollections[activeCollectionIdx]?.name || "All Products")}
                         subtitle={
                             filteredItemCount > 0
                                 ? `${brandName.toUpperCase()} · ${filteredItemCount}`
@@ -1066,8 +1098,8 @@ export default function ShoeGrid({
                                 gridVisible={layer.mode === "enter"}
                                 transitionStartTime={layer.startTime}
                                 interactive={layer.mode === "enter"}
-                                filter={activeCollectionIdx === 0 ? nikeFilter : "all"}
-                                colorFilter={activeCollectionIdx === 0 ? colorFilter : EMPTY_COLORS}
+                                filter={footwearIndex >= 0 && activeCollectionIdx === footwearIndex ? nikeFilter : "all"}
+                                colorFilter={footwearIndex >= 0 && activeCollectionIdx === footwearIndex ? colorFilter : EMPTY_COLORS}
                                 gridSettings={effectiveGridSettings}
                                 isDark={isDark}
                                 currency={currency}
@@ -1092,6 +1124,9 @@ export default function ShoeGrid({
                 onFilterChange={handleFilterChange}
                 slot={adminStudioMode ? "bottom-center" : layoutConfig.categoryBar}
                 initialCmsConfig={cmsConfig}
+                collectionList={storefrontCollections}
+                footwearIndex={footwearIndex}
+                recommendedIndex={recommendedIndex}
                 recommendedKeywords={recommendedResult.matchedKeywords}
                 hasRecommendedMatches={recommendedResult.hasMatches}
                 onAddRecommendedQuery={handleAddRecommendedQuery}
@@ -1131,6 +1166,7 @@ export default function ShoeGrid({
                     <FooterNav
                         onContactClick={() => setIsContactOpen(true)}
                         collectionsData={collectionsData}
+                        collectionList={storefrontCollections}
                         activeCollectionIdx={activeCollectionIdx}
                         onCollectionSwitch={handleCollectionSwitch}
                         slot={layoutConfig.storeNav}

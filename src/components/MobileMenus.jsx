@@ -226,8 +226,14 @@ export default function MobileMenus({ onContactClick }) {
               <div className="mobile-menu-section" style={{ borderBottom: "none", paddingBottom: 0 }}>
                 <div className="mobile-menu-section-title">{t("nav.allPolicies")}</div>
                 <div className="mobile-menu-btn-row">
+                  <Link href="/about-us" onClick={closeAll} className="mobile-menu-pill">
+                    {t("nav.about")}
+                  </Link>
                   <Link href="/reviews" onClick={closeAll} className="mobile-menu-pill mobile-menu-accent">
                     {t("nav.reviews")} (4.8 ★)
+                  </Link>
+                  <Link href="/blog" onClick={closeAll} className="mobile-menu-pill">
+                    {t("nav.journal")}
                   </Link>
                   <Link href="/faq" onClick={closeAll} className="mobile-menu-pill">
                     {t("nav.faq")}

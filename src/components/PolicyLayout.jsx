@@ -29,6 +29,8 @@ const BRAND_VALUES = [
 ];
 
 const POLICY_LINKS = [
+  { href: "/about-us", key: "nav.about", fallback: "About Us" },
+  { href: "/blog", key: "nav.journal", fallback: "Journal" },
   { href: "/reviews", key: "nav.reviews", fallback: "Reviews" },
   { href: "/faq", key: "nav.faq", fallback: "FAQ" },
   { href: "/shipping-policy", key: "nav.shipping", fallback: "Shipping Policy" },
@@ -69,15 +71,15 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
 
   const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
-  const ukAddressParts = [
+  const usAddressParts = [
     businessInfo?.postalAddress,
     businessInfo?.city,
     businessInfo?.postalCode,
-    businessInfo?.country || "United Kingdom",
+    businessInfo?.country || "United States",
   ]
     .map((s) => String(s || "").trim())
     .filter(Boolean);
-  const ukAddressDisplay = ukAddressParts.join(", ") || "United Kingdom";
+  const usAddressDisplay = usAddressParts.join(", ") || "United States";
   const cleanPath = String(router.pathname || "/").split("?")[0];
   const canonicalUrl = `https://www.craftlyaura.com${cleanPath === "/" ? "/" : cleanPath}`;
   const fullPageTitle = `${replaceBrand(title)} - ${brandNameCompact}`;
@@ -196,7 +198,7 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
                     textTransform: "uppercase",
                   }}
                 >
-                  Est. 2018 · UK &amp; Morocco
+                  Est. 2018 · US LLC · Marrakech Workshop &amp; Support
                 </span>
               </div>
             </Link>
@@ -295,8 +297,8 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
               }}
             >
               <InfoItem label="Established" value="2018" isDark={isDark} />
-              <InfoItem label="Based in" value={ukAddressDisplay} isDark={isDark} />
-              <InfoItem label="Ships from" value="Marrakech, Morocco" isDark={isDark} />
+              <InfoItem label="Entity" value={`US LLC · ${usAddressDisplay}`} isDark={isDark} />
+              <InfoItem label="Workshop & Support" value="Marrakech, Morocco" isDark={isDark} />
               <InfoItem label="Retail Minimum" value="No minimum (1 unit)" isDark={isDark} />
               <InfoItem label="Wholesale Minimum" value={`${formatUsd(100)} wholesale (${formatUsd(200)} retail)`} isDark={isDark} />
               <InfoItem label="Fulfillment Time" value="1–3 business days" isDark={isDark} />
@@ -363,7 +365,8 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
             }}
           >
             <div>
-              © 2026 <strong style={{ color: isDark ? "#f5f5f4" : "#111" }}>{brandNameCompact}</strong> · {ukAddressDisplay} ·{" "}
+              © 2026 <strong style={{ color: isDark ? "#f5f5f4" : "#111" }}>{brandNameCompact}</strong> (US LLC) ·{" "}
+              {usAddressDisplay} · Workshop &amp; Support: Marrakech, Morocco ·{" "}
               <a
                 href={`mailto:${supportEmail}`}
                 style={{ color: isDark ? "#d6b89c" : "#3b2314", textDecoration: "underline" }}

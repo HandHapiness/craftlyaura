@@ -9,6 +9,7 @@ import { SMART_COLLECTION_NAMES as COLLECTION_NAMES } from "@/lib/smartCollectio
 export default function FooterNav({
   onContactClick,
   collectionsData = [],
+  collectionList = [],
   activeCollectionIdx = 0,
   onCollectionSwitch,
   slot = "bottom-right",
@@ -204,13 +205,13 @@ export default function FooterNav({
               </AnimatePresence>
 
               <div style={{ padding: "8px 0", minWidth: "196px" }}>
-                {COLLECTION_NAMES.map((name, index) => {
+                {(collectionList.length > 0 ? collectionList.map((c) => c.name) : COLLECTION_NAMES).map((name, index) => {
                   const isActive = activeCollectionIdx === index;
                   const isHovered = hoveredCollection === index;
                   const itemCount = collectionsData[index]?.length || 0;
                   return (
                     <div
-                      key={name}
+                      key={`${name}-${index}`}
                       onClick={() => handleCollectionClick(index)}
                       onMouseEnter={() => setHoveredCollection(index)}
                       style={{

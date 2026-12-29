@@ -109,6 +109,70 @@ function classifyProductForGmc(p) {
     };
   }
 
+  // 6b. Brass Lanterns & Chandeliers
+  if (
+    brand.includes("brass lantern") ||
+    title.includes("lantern") ||
+    title.includes("chandelier") ||
+    title.includes("pendant") ||
+    title.includes("triyat")
+  ) {
+    return {
+      category: "Home & Garden > Lighting > Lamps",
+      productType: "Moroccan Brass Lanterns > Hand-Pierced Brass Lighting",
+      isApparel: false,
+      isFootwear: false,
+      defaultSize: "Standard",
+    };
+  }
+
+  // 6c. Brass Decor (mirrors, vases, candlesticks, trays)
+  if (brand.includes("brass decor") || title.includes("brass") || title.includes("copper")) {
+    return {
+      category: "Home & Garden > Decor",
+      productType: "Moroccan Brass Decor > Artisanal Brassware",
+      isApparel: false,
+      isFootwear: false,
+      defaultSize: "Standard",
+    };
+  }
+
+  // 6d. Rugs & Carpets (Zarabi, Beni Ourain, Azilal, Boujad)
+  if (brand.includes("rug") || title.includes("rug") || title.includes("carpet") || title.includes("kilim") || title.includes("beni ourain") || title.includes("zarabi")) {
+    return {
+      category: "Home & Garden > Decor > Rugs",
+      productType: "Moroccan Rugs > Handwoven Wool Rugs",
+      isApparel: false,
+      isFootwear: false,
+      defaultSize: "160 x 230 cm",
+    };
+  }
+
+  // 6e. Poufs & Ottomans (Boufat)
+  if (brand.includes("pouf") || title.includes("pouf") || title.includes("ottoman")) {
+    return {
+      category: "Furniture > Ottomans",
+      productType: "Moroccan Poufs > Genuine Leather Ottomans",
+      isApparel: false,
+      isFootwear: false,
+      defaultSize: "50 x 30 cm",
+    };
+  }
+
+  // 6f. Moroccan Kitchen & Cuisine Pantry / Cookware
+  if (brand.includes("kitchen") || title.includes("tagine") || title.includes("tajine") || title.includes("teapot") || title.includes("argan oil") || title.includes("amlou") || title.includes("saffron") || title.includes("honey") || title.includes("olive oil")) {
+    const isFood = title.includes("argan oil") || title.includes("amlou") || title.includes("saffron") || title.includes("honey") || title.includes("olive oil") || title.includes("spice");
+    return {
+      category: isFood
+        ? "Food, Beverages & Tobacco > Food Items"
+        : "Home & Garden > Kitchen & Dining > Cookware & Bakeware",
+      productType: isFood ? "Moroccan Kitchen > Artisan Pantry" : "Moroccan Kitchen > Traditional Tableware & Cookware",
+      isApparel: false,
+      isFootwear: false,
+      defaultSize: "Standard",
+    };
+  }
+
   // 7. Moroccan Home Baskets (storage / mini reed baskets without tote bag handles)
   if (
     brand.includes("home") &&
@@ -227,6 +291,10 @@ function inferMaterial(p) {
   if (text.includes("reed")) mats.push("Reed");
   if (text.includes("rayon")) mats.push("Rayon");
   if (text.includes("wool")) mats.push("Wool");
+  if (text.includes("brass")) mats.push("Brass");
+  if (text.includes("copper")) mats.push("Copper");
+  if (text.includes("clay") || text.includes("terracotta")) mats.push("Clay");
+  if (text.includes("ceramic")) mats.push("Ceramic");
   return mats.slice(0, 3).join("/");
 }
 

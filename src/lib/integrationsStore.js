@@ -71,7 +71,7 @@ export const DEFAULT_INTEGRATIONS = {
     canonicalBaseUrl: "https://www.craftlyaura.com",
     ogImage: "/logo.jpg",
     aiSummary:
-      "CraftlyAura (established 2018, UK-based with artisan workshops in Marrakech, Morocco) crafts authentic handmade Moroccan leather sandals, embroidered babouche slippers, woven straw and raffia tote bags, palm leaf baskets, and seagrass home decor. Products are made in small batches using natural, eco-friendly materials and presented with studio-lit photographs of the physical items. Both retail shoppers (no minimum order, buy 1+ unit) and wholesale partners (50% off retail pricing with a $100 wholesale minimum — $200 retail value — unbranded physical products, optional custom logo embossing, and clean CSV catalog feeds) are served directly. Orders dispatch from Marrakech within 1–3 business days (3–5 business days handling up to 20 units; 10–15 business days for wholesale orders over 20 units) via DHL and FedEx with worldwide tracked shipping.",
+      "CraftlyAura LLC (established 2018, registered as a US LLC with its founding artisan workshop and live support team in Marrakech, Morocco) partners directly with traditional maâlems and skilled artisans crafting handmade leather sandals, embroidered babouche slippers, Berber rugs, poufs, brass lanterns, woven raffia bags, and home & kitchenware. Both retail shoppers (no minimum order, buy 1+ unit) and wholesale partners (50% off retail pricing with a $100 wholesale minimum — $200 retail value — unbranded physical products, optional custom logo embossing, and clean CSV catalog feeds) are served directly. Orders dispatch from Marrakech within 1–3 business days via Aramex, DHL, and FedEx.",
     faqs: [
       {
         q: "Are your Moroccan leather sandals, babouches, and straw bags genuinely handmade?",
@@ -108,13 +108,13 @@ export const DEFAULT_INTEGRATIONS = {
     ],
   },
   businessInfo: {
-    legalName: "CraftlyAura",
+    legalName: "CraftlyAura LLC",
     email: "contact@craftlyaura.com",
     phone: "",
     postalAddress: "",
     city: "",
     postalCode: "",
-    country: "United Kingdom",
+    country: "United States",
     returnAddress: "",
   },
   socialLinks: {

@@ -6,11 +6,11 @@ export default function PrivacyPolicyPage() {
   const { brandNameCompact, businessInfo } = useStorefront();
   const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
-  const ukAddressDisplay = [
+  const usAddressDisplay = [
     businessInfo?.postalAddress,
     businessInfo?.city,
     businessInfo?.postalCode,
-    businessInfo?.country || "United Kingdom",
+    businessInfo?.country || "United States",
   ]
     .map((s) => String(s || "").trim())
     .filter(Boolean)
@@ -24,10 +24,11 @@ export default function PrivacyPolicyPage() {
     >
       <PolicySection heading="1. Who We Are">
         <p>
-          This Privacy Policy describes how <strong>{brandNameCompact}</strong> (established in 2018, operated from{" "}
-          <strong>{ukAddressDisplay || "the United Kingdom"}</strong>, with artisan production workshops in
-          Marrakech, Morocco) handles personal and business information when you browse our website, contact us, or
-          place a retail or wholesale order directly on our storefront.
+          This Privacy Policy describes how <strong>{brandNameCompact}</strong> (operated by our US-registered Limited
+          Liability Company at <strong>{usAddressDisplay || "the United States"}</strong>, with our founding
+          artisan production workshop and customer support team headquartered in Marrakech, Morocco) handles personal
+          and business information when you browse our website, contact us, or place a retail or wholesale order
+          directly on our storefront.
         </p>
         <p>
           Privacy contact:{" "}
@@ -42,7 +43,7 @@ export default function PrivacyPolicyPage() {
               </a>
             </>
           ) : null}
-          {ukAddressDisplay ? ` · ${ukAddressDisplay}` : ""}
+          {usAddressDisplay ? ` · ${usAddressDisplay}` : ""}
         </p>
       </PolicySection>
 
@@ -97,8 +98,8 @@ export default function PrivacyPolicyPage() {
             our team so we can reply promptly.
           </li>
           <li>
-            <strong>Legal Requirements:</strong> When required by applicable UK, EU, Moroccan, or international law,
-            or to protect our legal rights and prevent fraud.
+            <strong>Legal Requirements:</strong> When required by applicable United States, Moroccan, EU, UK, or
+            international law, or to protect our legal rights and prevent fraud.
           </li>
         </ul>
       </PolicySection>
@@ -112,10 +113,10 @@ export default function PrivacyPolicyPage() {
         </p>
       </PolicySection>
 
-      <PolicySection heading="6. Your Privacy Rights (UK GDPR &amp; International)">
+      <PolicySection heading="6. Your Privacy Rights (US, GDPR &amp; International)">
         <p>
-          Depending on your location (including under the UK GDPR, EU GDPR, and similar privacy laws), you may have
-          the right to:
+          Depending on your location (including under United States state privacy laws, EU/UK GDPR, and international
+          data protection regulations), you may have the right to:
         </p>
         <ul>
           <li>Request access to the personal data we hold about you.</li>
@@ -136,7 +137,7 @@ export default function PrivacyPolicyPage() {
               </a>
             </>
           ) : null}
-          {ukAddressDisplay ? ` or write to ${ukAddressDisplay}` : ""}.
+          {usAddressDisplay ? ` or write to ${usAddressDisplay}` : ""}.
         </p>
       </PolicySection>
 

@@ -37,7 +37,7 @@ export default function ContactModal({ isOpen, onClose, initialName = "", initia
     businessInfo?.postalAddress,
     businessInfo?.city,
     businessInfo?.postalCode,
-    businessInfo?.country || "United Kingdom",
+    businessInfo?.country || "United States",
   ]
     .map((s) => String(s || "").trim())
     .filter(Boolean)
@@ -368,8 +368,8 @@ export default function ContactModal({ isOpen, onClose, initialName = "", initia
                     </div>
                   )}
                   <div>
-                    <strong style={{ color: isDark ? "#f5f5f4" : "#111" }}>Business Address:</strong>{" "}
-                    {addressDisplay || "United Kingdom"}
+                    <strong style={{ color: isDark ? "#f5f5f4" : "#111" }}>US LLC Address:</strong>{" "}
+                    {addressDisplay || "United States"} · Workshop &amp; Support: Marrakech, Morocco
                   </div>
                 </div>
               </>

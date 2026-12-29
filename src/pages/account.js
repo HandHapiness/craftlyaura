@@ -2782,7 +2782,7 @@ export default function AccountPage() {
                 maxLength={60}
                 value={reviewLocation}
                 onChange={(e) => setReviewLocation(e.target.value)}
-                placeholder="e.g. London, UK"
+                placeholder="e.g. Austin, TX, USA"
                 style={{ ...inputStyle, width: "100%", padding: "9px 12px", fontSize: "13px" }}
               />
             </div>

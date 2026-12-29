@@ -5,16 +5,16 @@ export default function ReturnPolicyPage() {
   const { brandNameCompact, businessInfo } = useStorefront();
   const supportEmail = businessInfo?.email || "contact@craftlyaura.com";
   const supportPhone = String(businessInfo?.phone || "").trim();
-  const ukAddressDisplay = [
+  const usAddressDisplay = [
     businessInfo?.postalAddress,
     businessInfo?.city,
     businessInfo?.postalCode,
-    businessInfo?.country || "United Kingdom",
+    businessInfo?.country || "United States",
   ]
     .map((s) => String(s || "").trim())
     .filter(Boolean)
     .join(", ");
-  const returnAddressDisplay = String(businessInfo?.returnAddress || "").trim() || ukAddressDisplay || "United Kingdom";
+  const returnAddressDisplay = String(businessInfo?.returnAddress || "").trim() || usAddressDisplay || "United States";
 
   return (
     <PolicyLayout
@@ -46,8 +46,9 @@ export default function ReturnPolicyPage() {
             return authorization and instructions.
           </li>
           <li>
-            <strong>Return Postal Address:</strong> Approved returns are sent to our UK returns desk at{" "}
-            <strong>{returnAddressDisplay}</strong> (exact reference label provided upon authorization).
+            <strong>Return Postal Address:</strong> Approved returns are coordinated by our support team and
+            directed to our designated US LLC / workshop returns desk at <strong>{returnAddressDisplay}</strong> (exact
+            reference label provided upon authorization).
           </li>
           <li>
             <strong>Return Shipping Costs:</strong> Return postage for non-defective returns is the responsibility of
@@ -127,8 +128,8 @@ export default function ReturnPolicyPage() {
 
       <PolicySection heading="7. Questions &amp; Support">
         <p>
-          <strong>{brandNameCompact}</strong> · Postal Address:{" "}
-          <strong>{ukAddressDisplay || "United Kingdom"}</strong>
+          <strong>{brandNameCompact}</strong> (US LLC) · Postal Address:{" "}
+          <strong>{usAddressDisplay || "United States"}</strong> · Workshop: Marrakech, Morocco
           <br />
           Return Address: <strong>{returnAddressDisplay}</strong>
           <br />

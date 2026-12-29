@@ -16,6 +16,7 @@ import {
   DEFAULT_BRAND_NAME_COMPACT,
   sanitizeBranding,
 } from "@/lib/branding";
+import { mergeAdminCategories } from "@/lib/catalogCategories";
 
 const CONTENT_FILE = path.resolve(process.cwd(), "backend/content.json");
 const REPO_OWNER = process.env.GITHUB_REPO_OWNER || "HandHapiness";
@@ -42,9 +43,7 @@ const DEFAULT_CONTENT = {
     contact: "Contact Us",
   },
   collections: [
-    { name: "Footwear", brand: "Moroccan Footwear" },
-    { name: "Bags & Backpacks", brand: "Moroccan Bags" },
-    { name: "Baskets & Decor", brand: "Moroccan Home" },
+    ...mergeAdminCategories([]).map(({ name, brand }) => ({ name, brand })),
     { name: "All Products", brand: "all" },
   ],
   grid: { ...DEFAULT_CONFIG },
@@ -100,7 +99,12 @@ function mergeDefaults(parsed) {
     footer: { ...DEFAULT_CONTENT.footer, ...(parsed?.footer || {}) },
     stripe: { ...DEFAULT_CONTENT.stripe, ...(parsed?.stripe || {}) },
     wholesale: sanitizeWholesaleConfig(parsed?.wholesale),
-    collections: Array.isArray(parsed?.collections) ? parsed.collections : DEFAULT_CONTENT.collections,
+    collections: (() => {
+      const rawList = Array.isArray(parsed?.collections) ? parsed.collections : DEFAULT_CONTENT.collections;
+      const merged = mergeAdminCategories(rawList).map(({ name, brand }) => ({ name, brand }));
+      const allEntry = rawList.find((c) => c?.brand === "all");
+      return [...merged, allEntry ? { name: allEntry.name || "All Products", brand: "all" } : { name: "All Products", brand: "all" }];
+    })(),
     customHeadHtml:
       typeof parsed?.customHeadHtml === "string"
         ? parsed.customHeadHtml

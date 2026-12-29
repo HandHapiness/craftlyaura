@@ -146,6 +146,9 @@ export default function Header({ layout = DEFAULT_LAYOUT, logoUrl: propLogoUrl }
           aria-label="Policies and Storefront Preferences"
         >
           <div className="header-policy-group">
+            <Link href="/about-us" className="policy-pill-btn">
+              {t("nav.about")}
+            </Link>
             <Link href="/shipping-policy" className="policy-pill-btn">
               {t("nav.shipping")}
             </Link>
@@ -157,6 +160,9 @@ export default function Header({ layout = DEFAULT_LAYOUT, logoUrl: propLogoUrl }
             </Link>
             <Link href="/become-a-partner" className="policy-pill-btn policy-pill-partner">
               {t("nav.becomePartner")}
+            </Link>
+            <Link href="/blog" className="policy-pill-btn">
+              {t("nav.journal")}
             </Link>
             <Link href="/faq" className="policy-pill-btn">
               {t("nav.faq")}
