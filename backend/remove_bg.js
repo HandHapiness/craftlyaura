@@ -4,8 +4,8 @@ const path = require("path");
 async function run() {
   let removeBackground;
   try {
-    const module = require("@imgly/background-removal-node");
-    removeBackground = module.removeBackground;
+    const bgRemovalPkg = require("@imgly/background-removal-node");
+    removeBackground = bgRemovalPkg.removeBackground;
   } catch (err) {
     console.error("\n[!] Please install the required package first by running:");
     console.error("    npm install @imgly/background-removal-node\n");

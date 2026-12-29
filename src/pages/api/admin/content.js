@@ -1,6 +1,7 @@
 // src/pages/api/admin/content.js
 import fs from "fs";
 import path from "path";
+import { readTextWithFallback, statWithFallback, writeTextWithFallback } from "@/lib/localStoreFallback";
 import { authenticateRequest } from "@/lib/adminAuth";
 import { DEFAULT_CONFIG, sanitizeGridConfig } from "@/components/grid/gridConfig";
 import {
@@ -19,8 +20,9 @@ import {
 import { mergeAdminCategories } from "@/lib/catalogCategories";
 
 const CONTENT_FILE = path.resolve(process.cwd(), "backend/content.json");
+const FALLBACK_KEY = "content.json";
 const REPO_OWNER = process.env.GITHUB_REPO_OWNER || "HandHapiness";
-const REPO_NAME = process.env.GITHUB_REPO_NAME || "HBS";
+const REPO_NAME = process.env.GITHUB_REPO_NAME || "craftlyaura";
 const FILE_PATH = "backend/content.json";
 const BRANCH = "main";
 
@@ -117,15 +119,16 @@ const isGitHubStorageEnabled = () => Boolean(process.env.VERCEL && process.env.G
 let contentCache = null;
 
 function readLocalContentSync() {
-  if (!fs.existsSync(CONTENT_FILE)) {
+  const stat = statWithFallback(CONTENT_FILE, FALLBACK_KEY);
+  if (!stat) {
     return { content: DEFAULT_CONTENT, sha: null, mtimeMs: 0 };
   }
-  const stat = fs.statSync(CONTENT_FILE);
   if (contentCache && !isGitHubStorageEnabled() && contentCache.mtimeMs === stat.mtimeMs) {
     return contentCache;
   }
-  const parsed = JSON.parse(fs.readFileSync(CONTENT_FILE, "utf8"));
-  const result = { content: mergeDefaults(parsed), sha: null, mtimeMs: stat.mtimeMs };
+  const readRes = readTextWithFallback(CONTENT_FILE, FALLBACK_KEY);
+  const parsed = JSON.parse(readRes?.text || "{}");
+  const result = { content: mergeDefaults(parsed), sha: null, mtimeMs: readRes?.mtimeMs || stat.mtimeMs };
   contentCache = result;
   return result;
 }
@@ -173,9 +176,8 @@ async function saveContentLive(newContent, knownSha = null) {
   const jsonString = JSON.stringify(newContent, null, 2);
 
   if (!isGitHubStorageEnabled()) {
-    fs.writeFileSync(CONTENT_FILE, jsonString, "utf8");
-    const stat = fs.existsSync(CONTENT_FILE) ? fs.statSync(CONTENT_FILE) : { mtimeMs: Date.now() };
-    contentCache = { content: newContent, sha: null, mtimeMs: stat.mtimeMs };
+    const writeRes = writeTextWithFallback(CONTENT_FILE, FALLBACK_KEY, jsonString, "utf8");
+    contentCache = { content: newContent, sha: null, mtimeMs: writeRes.mtimeMs };
     return;
   }
 

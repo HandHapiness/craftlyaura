@@ -50,7 +50,10 @@ export default function AdminSupportPage() {
   }, []);
 
   useEffect(() => {
-    fetchSupport(true);
+    const t = setTimeout(() => {
+      fetchSupport(true);
+    }, 0);
+    return () => clearTimeout(t);
   }, [fetchSupport]);
 
   // Auto-refresh customer support chats every 5 seconds so new responses appear live

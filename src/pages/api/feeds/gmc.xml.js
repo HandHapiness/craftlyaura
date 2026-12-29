@@ -306,7 +306,7 @@ export default async function handler(req, res) {
 
   try {
     const [rt, { products }, contentWrap] = await Promise.all([
-      getRuntimeIntegrations(),
+      getRuntimeIntegrations({ force: true }),
       getProductsLive(),
       getContentLive().catch(() => ({ content: null })),
     ]);

@@ -1,12 +1,13 @@
 // src/lib/integrationsStore.js
 // Server-only encrypted storage for payment gateways, SMTP, Telegram, Social APIs, and SEO/GMC/AI settings.
 import crypto from "crypto";
-import fs from "fs";
 import path from "path";
+import { readTextWithFallback, statWithFallback, writeTextWithFallback } from "./localStoreFallback";
 
 const INTEGRATIONS_REL = "backend/integrations.json";
+const FALLBACK_KEY = "integrations.json";
 const REPO_OWNER = process.env.GITHUB_REPO_OWNER || "HandHapiness";
-const REPO_NAME = process.env.GITHUB_REPO_NAME || "HBS";
+const REPO_NAME = process.env.GITHUB_REPO_NAME || "craftlyaura";
 const BRANCH = "main";
 
 const shouldUseGitHubStorage = () => Boolean(process.env.VERCEL && process.env.GITHUB_TOKEN);
@@ -249,17 +250,18 @@ export async function getIntegrationsRaw({ force = false } = {}) {
   const localFile = path.resolve(process.cwd(), INTEGRATIONS_REL);
 
   if (!shouldUseGitHubStorage()) {
-    if (!fs.existsSync(localFile)) {
+    const stat = statWithFallback(localFile, FALLBACK_KEY);
+    if (!stat) {
       return { data: mergeIntegrations({}), sha: null };
     }
-    const stat = fs.statSync(localFile);
     if (!force && cache.data && cache.mtimeMs === stat.mtimeMs) {
       return { data: cache.data, sha: null };
     }
     try {
-      const parsed = JSON.parse(fs.readFileSync(localFile, "utf8"));
+      const readRes = readTextWithFallback(localFile, FALLBACK_KEY);
+      const parsed = JSON.parse(readRes?.text || "{}");
       const merged = mergeIntegrations(parsed);
-      cache = { mtimeMs: stat.mtimeMs, fetchedAt: Date.now(), data: merged, sha: null };
+      cache = { mtimeMs: readRes?.mtimeMs || stat.mtimeMs, fetchedAt: Date.now(), data: merged, sha: null };
       return { data: merged, sha: null };
     } catch {
       return { data: mergeIntegrations({}), sha: null };
@@ -300,8 +302,8 @@ export async function getIntegrationsRaw({ force = false } = {}) {
 }
 
 // Decrypted runtime credentials (with env var fallbacks) — NEVER return this to any HTTP client!
-export async function getRuntimeIntegrations() {
-  const { data } = await getIntegrationsRaw();
+export async function getRuntimeIntegrations({ force = false } = {}) {
+  const { data } = await getIntegrationsRaw({ force });
   return {
     stripe: {
       enabled: Boolean(data.stripe.enabled),
@@ -722,11 +724,11 @@ export async function saveIntegrations(updates = {}) {
 
   if (!shouldUseGitHubStorage()) {
     const filePath = path.resolve(process.cwd(), INTEGRATIONS_REL);
-    const dir = path.dirname(filePath);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(filePath, jsonString, { encoding: "utf8", mode: 0o600 });
-    const stat = fs.statSync(filePath);
-    cache = { mtimeMs: stat.mtimeMs, fetchedAt: Date.now(), data: next, sha: null };
+    const writeRes = writeTextWithFallback(filePath, FALLBACK_KEY, jsonString, {
+      encoding: "utf8",
+      mode: 0o600,
+    });
+    cache = { mtimeMs: writeRes.mtimeMs, fetchedAt: Date.now(), data: next, sha: null };
     return next;
   }
 

@@ -2,12 +2,14 @@
 // Server-only persistence for customer reviews (backend/reviews.json) + GitHub sync on Vercel.
 import fs from "fs";
 import path from "path";
+import { readTextWithFallback, writeTextWithFallback } from "./localStoreFallback";
 import { VISIBLE_REVIEWS_LIMIT, getReviewBucket } from "./reviewsHelpers";
 export { VISIBLE_REVIEWS_LIMIT, getReviewBucket };
 
 const REVIEWS_FILE = path.resolve(process.cwd(), "backend/reviews.json");
+const FALLBACK_KEY = "reviews.json";
 const REPO_OWNER = process.env.GITHUB_REPO_OWNER || "HandHapiness";
-const REPO_NAME = process.env.GITHUB_REPO_NAME || "HBS";
+const REPO_NAME = process.env.GITHUB_REPO_NAME || "craftlyaura";
 const FILE_PATH = "backend/reviews.json";
 const BRANCH = "main";
 
@@ -136,10 +138,10 @@ export function sanitizeReviewForPublic(r) {
 
 export async function getReviewsLive() {
   if (!shouldUseGitHubStorage()) {
-    if (!fs.existsSync(REVIEWS_FILE)) return { reviews: [], sha: null };
     try {
-      const raw = fs.readFileSync(REVIEWS_FILE, "utf8");
-      const parsed = JSON.parse(raw);
+      const readRes = readTextWithFallback(REVIEWS_FILE, FALLBACK_KEY);
+      if (!readRes) return { reviews: [], sha: null };
+      const parsed = JSON.parse(readRes.text);
       return { reviews: Array.isArray(parsed) ? parsed : [], sha: null };
     } catch {
       return { reviews: [], sha: null };
@@ -190,9 +192,7 @@ export async function saveReviewsLive(
   const jsonString = JSON.stringify(Array.isArray(reviews) ? reviews : [], null, 2);
 
   if (!shouldUseGitHubStorage()) {
-    const dir = path.dirname(REVIEWS_FILE);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(REVIEWS_FILE, jsonString, "utf8");
+    writeTextWithFallback(REVIEWS_FILE, FALLBACK_KEY, jsonString, "utf8");
     return;
   }
 

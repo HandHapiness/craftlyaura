@@ -1,5 +1,6 @@
 // src/pages/api/media/[...slug].js
 import fs from "fs";
+import os from "os";
 import path from "path";
 
 const MIME_TYPES = {
@@ -59,10 +60,20 @@ export default async function handler(req, res) {
     return res.status(200).send(buffer);
   }
 
+  // 1b. Serve from tmp fallback media directory if written on a read-only filesystem
+  const tmpMediaRoot = path.resolve(os.tmpdir(), "craftlyaura-media");
+  const tmpMediaPath = path.resolve(tmpMediaRoot, ...safeParts);
+  if (tmpMediaPath.startsWith(tmpMediaRoot + path.sep) && fs.existsSync(tmpMediaPath)) {
+    const buffer = fs.readFileSync(tmpMediaPath);
+    res.setHeader("Content-Type", contentType);
+    applySecurityHeaders(res, ext);
+    return res.status(200).send(buffer);
+  }
+
   // 2. Otherwise fetch directly from GitHub repo
   const token = process.env.GITHUB_TOKEN;
   const repoOwner = process.env.GITHUB_REPO_OWNER || "HandHapiness";
-  const repoName = process.env.GITHUB_REPO_NAME || "HBS";
+  const repoName = process.env.GITHUB_REPO_NAME || "craftlyaura";
 
   try {
     const ghRes = await fetch(

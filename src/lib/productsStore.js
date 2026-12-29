@@ -1,20 +1,22 @@
 // src/lib/productsStore.js
 import fs from "fs";
 import path from "path";
+import { readTextWithFallback, writeTextWithFallback } from "./localStoreFallback";
 
 const PRODUCTS_FILE = path.resolve(process.cwd(), "backend/bags.json");
+const FALLBACK_KEY = "bags.json";
 const REPO_OWNER = process.env.GITHUB_REPO_OWNER || "HandHapiness";
-const REPO_NAME = process.env.GITHUB_REPO_NAME || "HBS";
+const REPO_NAME = process.env.GITHUB_REPO_NAME || "craftlyaura";
 const FILE_PATH = "backend/bags.json";
 const BRANCH = "main";
 
-const useGitHubStorage = () => Boolean(process.env.VERCEL && process.env.GITHUB_TOKEN);
+const shouldUseGitHubStorage = () => Boolean(process.env.VERCEL && process.env.GITHUB_TOKEN);
 
 export async function getProductsLive() {
-  if (!useGitHubStorage()) {
-    if (!fs.existsSync(PRODUCTS_FILE)) return { products: [], sha: null };
-    const raw = fs.readFileSync(PRODUCTS_FILE, "utf8");
-    return { products: JSON.parse(raw), sha: null };
+  if (!shouldUseGitHubStorage()) {
+    const res = readTextWithFallback(PRODUCTS_FILE, FALLBACK_KEY);
+    if (!res) return { products: [], sha: null };
+    return { products: JSON.parse(res.text), sha: null };
   }
 
   const token = process.env.GITHUB_TOKEN;
@@ -31,8 +33,9 @@ export async function getProductsLive() {
 
   if (!res.ok) {
     // Fallback to local snapshot if GitHub request fails
-    if (fs.existsSync(PRODUCTS_FILE)) {
-      return { products: JSON.parse(fs.readFileSync(PRODUCTS_FILE, "utf8")), sha: null };
+    const local = readTextWithFallback(PRODUCTS_FILE, FALLBACK_KEY);
+    if (local) {
+      return { products: JSON.parse(local.text), sha: null };
     }
     throw new Error(`Failed to fetch products from GitHub (${res.status})`);
   }
@@ -72,8 +75,8 @@ export async function saveProductsLive(
 ) {
   const jsonString = JSON.stringify(products, null, 2);
 
-  if (!useGitHubStorage()) {
-    fs.writeFileSync(PRODUCTS_FILE, jsonString, "utf8");
+  if (!shouldUseGitHubStorage()) {
+    writeTextWithFallback(PRODUCTS_FILE, FALLBACK_KEY, jsonString, "utf8");
     return;
   }
 

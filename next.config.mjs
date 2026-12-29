@@ -2,8 +2,9 @@
 const nextConfig = {
   ...(process.env.VERCEL ? {} : { output: 'standalone' }),
   outputFileTracingExcludes: {
-    '/api/*': ['./public/images/uploads/**/*'],
-    '/api/**/*': ['./public/images/uploads/**/*'],
+    '/*': ['./public/**/*'],
+    '/api/*': ['./public/**/*'],
+    '/api/**/*': ['./public/**/*'],
   },
   reactStrictMode: false,
   devIndicators: false,

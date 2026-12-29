@@ -177,18 +177,35 @@ async function persistFile(targetFolder, fileName, fileBuffer, labelKind) {
     throw new Error("Invalid output filename");
   }
 
-  // Local development: save directly to public/<targetFolder>/
+  // Local development: save directly to public/<targetFolder>/, falling back to /tmp if read-only
   if (!process.env.VERCEL) {
     const localDir = path.resolve(process.cwd(), "public", targetFolder);
-    if (!fs.existsSync(localDir)) {
-      fs.mkdirSync(localDir, { recursive: true });
-    }
     const destPath = path.resolve(localDir, fileName);
     if (!isInsideDir(destPath, localDir)) {
       throw new Error("Invalid upload destination");
     }
-    fs.writeFileSync(destPath, fileBuffer);
-    return `/${targetFolder}/${fileName}`;
+    try {
+      if (!fs.existsSync(localDir)) {
+        fs.mkdirSync(localDir, { recursive: true });
+      }
+      fs.writeFileSync(destPath, fileBuffer);
+      return `/${targetFolder}/${fileName}`;
+    } catch (err) {
+      const code = err?.code;
+      if (code === "EROFS" || code === "EACCES" || code === "EPERM" || code === "ENOENT") {
+        const tmpMediaDir = path.resolve(os.tmpdir(), "craftlyaura-media", targetFolder);
+        if (!fs.existsSync(tmpMediaDir)) {
+          fs.mkdirSync(tmpMediaDir, { recursive: true });
+        }
+        const tmpDest = path.resolve(tmpMediaDir, fileName);
+        if (!isInsideDir(tmpDest, tmpMediaDir)) {
+          throw new Error("Invalid fallback upload destination");
+        }
+        fs.writeFileSync(tmpDest, fileBuffer);
+        return `/api/media/${targetFolder}/${fileName}`;
+      }
+      throw err;
+    }
   }
 
   // Production (Vercel): commit file to GitHub public/<targetFolder>/ & serve via /api/media/
@@ -198,7 +215,7 @@ async function persistFile(targetFolder, fileName, fileBuffer, labelKind) {
   }
 
   const repoOwner = process.env.GITHUB_REPO_OWNER || "HandHapiness";
-  const repoName = process.env.GITHUB_REPO_NAME || "HBS";
+  const repoName = process.env.GITHUB_REPO_NAME || "craftlyaura";
   const githubPath = `public/${targetFolder}/${fileName}`;
 
   const putRes = await fetch(

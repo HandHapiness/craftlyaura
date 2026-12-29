@@ -12,8 +12,8 @@ export default async function handler(req, res) {
         }
 
         const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
-        const REPO_OWNER = 'HandHapiness';
-        const REPO_NAME = 'HBS';
+        const REPO_OWNER = process.env.GITHUB_REPO_OWNER || 'HandHapiness';
+        const REPO_NAME = process.env.GITHUB_REPO_NAME || 'craftlyaura';
         const FILE_PATH = 'backend/bags.json'; // الفيشي الحقيقي ديال السيت
 
         // 1. جلب لاليست الحالية من backend/bags.json فـ GitHub

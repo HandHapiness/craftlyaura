@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { readTextWithFallback, writeTextWithFallback } from "./localStoreFallback";
 
 const JWT_SECRET =
   process.env.CUSTOMER_JWT_SECRET ||
@@ -10,7 +11,7 @@ const JWT_SECRET =
   "hbs_customer_secret_key_2026_wholesale";
 
 const REPO_OWNER = process.env.GITHUB_REPO_OWNER || "HandHapiness";
-const REPO_NAME = process.env.GITHUB_REPO_NAME || "HBS";
+const REPO_NAME = process.env.GITHUB_REPO_NAME || "craftlyaura";
 const BRANCH = "main";
 
 const CUSTOMERS_REL = "backend/customers.json";
@@ -18,7 +19,7 @@ const ORDERS_REL = "backend/orders.json";
 const SUPPORT_REL = "backend/support_messages.json";
 const AGENTS_REL = "backend/agents.json";
 
-const useGitHubStorage = () => Boolean(process.env.VERCEL && process.env.GITHUB_TOKEN);
+const shouldUseGitHubStorage = () => Boolean(process.env.VERCEL && process.env.GITHUB_TOKEN);
 
 export const DEFAULT_SUPPORT_AGENTS = [
   {
@@ -61,8 +62,9 @@ export const SUPPORT_AGENTS = DEFAULT_SUPPORT_AGENTS;
 function readLocalJson(relPath, fallback = []) {
   try {
     const filePath = path.resolve(process.cwd(), relPath);
-    if (!fs.existsSync(filePath)) return fallback;
-    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+    const readRes = readTextWithFallback(filePath, path.basename(relPath));
+    if (!readRes) return fallback;
+    return JSON.parse(readRes.text);
   } catch (err) {
     console.error(`Error reading ${relPath}:`, err);
     return fallback;
@@ -70,7 +72,7 @@ function readLocalJson(relPath, fallback = []) {
 }
 
 async function readJsonLive(relPath, fallback = []) {
-  if (!useGitHubStorage()) {
+  if (!shouldUseGitHubStorage()) {
     return { data: readLocalJson(relPath, fallback), sha: null };
   }
 
@@ -128,11 +130,9 @@ async function readJsonLive(relPath, fallback = []) {
 async function writeJsonLive(relPath, data, commitMessage = `Update ${relPath} [skip ci]`) {
   const jsonString = JSON.stringify(data, null, 2);
 
-  if (!useGitHubStorage()) {
+  if (!shouldUseGitHubStorage()) {
     const filePath = path.resolve(process.cwd(), relPath);
-    const dir = path.dirname(filePath);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(filePath, jsonString, "utf8");
+    writeTextWithFallback(filePath, path.basename(relPath), jsonString, "utf8");
     return;
   }
 

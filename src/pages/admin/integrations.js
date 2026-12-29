@@ -374,6 +374,24 @@ export default function AdminIntegrationsPage() {
     );
   };
 
+  const handleSaveGmc = (nextGmc = gmc) => {
+    const cleanGmc = {
+      ...nextGmc,
+      shippingPrice: Number(nextGmc.shippingPrice ?? 15),
+      freeShippingThreshold: Number(nextGmc.freeShippingThreshold ?? 0),
+      minHandlingDays: Number(nextGmc.minHandlingDays ?? 3),
+      maxHandlingDays: Number(nextGmc.maxHandlingDays ?? 5),
+      minTransitDays: Number(nextGmc.minTransitDays ?? 3),
+      maxTransitDays: Number(nextGmc.maxTransitDays ?? 7),
+    };
+    savePayload(
+      { gmc: cleanGmc },
+      cleanGmc.enabled
+        ? "Google Merchant Center (GMC) feed enabled and saved."
+        : "Google Merchant Center (GMC) feed disabled and saved."
+    );
+  };
+
   const handleSaveSocial = () => {
     const igBody = {
       enabled: instagram.enabled,
@@ -1309,15 +1327,40 @@ export default function AdminIntegrationsPage() {
                 {/* GMC */}
                 <div style={cardStyle}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px", flexWrap: "wrap", gap: "12px" }}>
-                    <h2 style={{ fontSize: "17px", fontWeight: "700", margin: 0 }}>Google Merchant Center (GMC) &amp; Shipping Feed</h2>
-                    <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", cursor: "pointer" }}>
-                      <input
-                        type="checkbox"
-                        checked={gmc.enabled}
-                        onChange={(e) => setGmc((p) => ({ ...p, enabled: e.target.checked }))}
-                      />
-                      <span>Feed Enabled</span>
-                    </label>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                      <h2 style={{ fontSize: "17px", fontWeight: "700", margin: 0 }}>Google Merchant Center (GMC) &amp; Shipping Feed</h2>
+                      <span
+                        style={{
+                          padding: "3px 10px",
+                          borderRadius: "999px",
+                          fontSize: "11.5px",
+                          fontWeight: "600",
+                          background: gmc.enabled ? "rgba(34,197,94,0.14)" : "rgba(239,68,68,0.14)",
+                          color: gmc.enabled ? "#86efac" : "#fca5a5",
+                          border: gmc.enabled ? "1px solid rgba(34,197,94,0.35)" : "1px solid rgba(239,68,68,0.35)",
+                        }}
+                      >
+                        {gmc.enabled ? "Feed Active" : "Feed Disabled"}
+                      </span>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+                      <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", cursor: "pointer" }}>
+                        <input
+                          type="checkbox"
+                          checked={gmc.enabled}
+                          onChange={(e) => setGmc((p) => ({ ...p, enabled: e.target.checked }))}
+                        />
+                        <span>Feed Enabled</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => handleSaveGmc(gmc)}
+                        disabled={saving}
+                        style={{ ...btnSecondary, borderColor: "rgba(168,85,247,0.45)", color: "#e9d5ff" }}
+                      >
+                        {saving ? "Saving..." : "Save GMC Settings"}
+                      </button>
+                    </div>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(185px, 1fr))", gap: "14px" }}>
                     <div>
@@ -1473,9 +1516,13 @@ export default function AdminIntegrationsPage() {
                   </ol>
                 </div>
 
-                <button type="button" onClick={handleSaveSeo} disabled={saving} style={btnPrimary}>
-                  {saving ? "Saving..." : "Save & Publish SEO / GMC Settings"}
-                </button>
+                <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
+                  <button type="button" onClick={handleSaveSeo} disabled={saving} style={btnPrimary}>
+                    {saving ? "Saving..." : "Save & Publish SEO / GMC Settings"}
+                  </button>
+                  {notice && <span style={{ fontSize: "13px", color: "#86efac" }}>{notice}</span>}
+                  {error && <span style={{ fontSize: "13px", color: "#fca5a5" }}>{error}</span>}
+                </div>
               </div>
             )}
 

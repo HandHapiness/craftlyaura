@@ -41,7 +41,10 @@ export default function AdminOrdersPage() {
   }, []);
 
   useEffect(() => {
-    fetchOrders();
+    const t = setTimeout(() => {
+      fetchOrders();
+    }, 0);
+    return () => clearTimeout(t);
   }, [fetchOrders]);
 
   const updateDraft = (orderId, field, value) => {

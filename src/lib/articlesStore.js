@@ -1,15 +1,16 @@
 // src/lib/articlesStore.js
 // Server-only persistence & relationship matcher for CraftlyAura Editorial Journal.
-import fs from "fs";
 import path from "path";
 import { INITIAL_ARTICLES, ARTICLE_SECTIONS } from "./initialArticles";
 import { getCategoryMetaByBrandOrName, matchesProductCategory } from "./catalogCategories";
+import { readTextWithFallback, statWithFallback, writeTextWithFallback } from "./localStoreFallback";
 
 export { ARTICLE_SECTIONS };
 
 const ARTICLES_FILE = path.resolve(process.cwd(), "backend/articles.json");
+const FALLBACK_KEY = "articles.json";
 const REPO_OWNER = process.env.GITHUB_REPO_OWNER || "HandHapiness";
-const REPO_NAME = process.env.GITHUB_REPO_NAME || "HBS";
+const REPO_NAME = process.env.GITHUB_REPO_NAME || "craftlyaura";
 const FILE_PATH = "backend/articles.json";
 const BRANCH = "main";
 
@@ -107,22 +108,27 @@ function normalizeArticleRecord(raw = {}, idx = 0) {
 }
 
 function readLocalArticlesSync() {
-  if (!fs.existsSync(ARTICLES_FILE)) {
-    fs.writeFileSync(ARTICLES_FILE, JSON.stringify(INITIAL_ARTICLES, null, 2), "utf8");
-    const stat = fs.statSync(ARTICLES_FILE);
-    cachedState = { articles: INITIAL_ARTICLES, sha: null, mtimeMs: stat.mtimeMs };
+  const stat = statWithFallback(ARTICLES_FILE, FALLBACK_KEY);
+  if (!stat) {
+    const writeRes = writeTextWithFallback(
+      ARTICLES_FILE,
+      FALLBACK_KEY,
+      JSON.stringify(INITIAL_ARTICLES, null, 2),
+      "utf8"
+    );
+    cachedState = { articles: INITIAL_ARTICLES, sha: null, mtimeMs: writeRes.mtimeMs };
     return cachedState;
   }
-  const stat = fs.statSync(ARTICLES_FILE);
   if (cachedState && !isGitHubStorageEnabled() && cachedState.mtimeMs === stat.mtimeMs) {
     return cachedState;
   }
   try {
-    const parsed = JSON.parse(fs.readFileSync(ARTICLES_FILE, "utf8"));
+    const readRes = readTextWithFallback(ARTICLES_FILE, FALLBACK_KEY);
+    const parsed = JSON.parse(readRes?.text || "[]");
     const list = Array.isArray(parsed) && parsed.length > 0
       ? parsed.map((item, idx) => normalizeArticleRecord(item, idx))
       : INITIAL_ARTICLES;
-    cachedState = { articles: list, sha: null, mtimeMs: stat.mtimeMs };
+    cachedState = { articles: list, sha: null, mtimeMs: readRes?.mtimeMs || stat.mtimeMs };
     return cachedState;
   } catch {
     return { articles: INITIAL_ARTICLES, sha: null, mtimeMs: 0 };
@@ -184,9 +190,8 @@ export async function saveArticlesLive(articlesList, commitMessage = "Update jou
   const jsonString = JSON.stringify(normalized, null, 2);
 
   if (!isGitHubStorageEnabled()) {
-    fs.writeFileSync(ARTICLES_FILE, jsonString, "utf8");
-    const stat = fs.existsSync(ARTICLES_FILE) ? fs.statSync(ARTICLES_FILE) : { mtimeMs: Date.now() };
-    cachedState = { articles: normalized, sha: null, mtimeMs: stat.mtimeMs };
+    const writeRes = writeTextWithFallback(ARTICLES_FILE, FALLBACK_KEY, jsonString, "utf8");
+    cachedState = { articles: normalized, sha: null, mtimeMs: writeRes.mtimeMs };
     return normalized;
   }
 

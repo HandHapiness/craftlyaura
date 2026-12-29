@@ -2,9 +2,11 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { readTextWithFallback, writeTextWithFallback } from "./localStoreFallback";
 
 const JWT_SECRET = process.env.JWT_SECRET || "moroccan_crafts_secret_key_2026_xyz";
 const USERS_FILE = path.resolve(process.cwd(), "backend/users.json");
+const FALLBACK_KEY = "users.json";
 
 export function hashPassword(password, salt) {
   return crypto.pbkdf2Sync(password, salt, 1000, 64, "sha512").toString("hex");
@@ -16,8 +18,9 @@ export function generateSalt() {
 
 export function getUsers() {
   try {
-    if (!fs.existsSync(USERS_FILE)) return [];
-    return JSON.parse(fs.readFileSync(USERS_FILE, "utf8"));
+    const readRes = readTextWithFallback(USERS_FILE, FALLBACK_KEY);
+    if (!readRes) return [];
+    return JSON.parse(readRes.text);
   } catch (err) {
     console.error("Error reading users file:", err);
     return [];
@@ -26,7 +29,7 @@ export function getUsers() {
 
 export function saveUsers(users) {
   try {
-    fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), "utf8");
+    writeTextWithFallback(USERS_FILE, FALLBACK_KEY, JSON.stringify(users, null, 2), "utf8");
     return true;
   } catch (err) {
     console.error("Error writing users file:", err);

@@ -11,12 +11,6 @@ export function Rig({ gridW, gridH }) {
     const { camera, gl } = useThree();
     const prevPos = useRef(new THREE.Vector3());
     const hasSetInitialZoom = useRef(false);
-    useEffect(() => {
-        if (!hasSetInitialZoom.current && rigState.zoom) {
-            camera.position.z = rigState.zoom;
-            hasSetInitialZoom.current = true;
-        }
-    }, [camera]);
     const getBounds = () => {
         const dist = camera.position.z;
         const vFov = (camera.fov * Math.PI) / 180;
@@ -135,6 +129,10 @@ export function Rig({ gridW, gridH }) {
     }, [gl, camera, gridW, gridH]);
 
     useFrame((state, delta) => {
+        if (!hasSetInitialZoom.current && rigState.zoom) {
+            state.camera.position.setZ(rigState.zoom);
+            hasSetInitialZoom.current = true;
+        }
         easing.damp3(
             rigState.current,
             rigState.target,

@@ -37,6 +37,7 @@ export default function AdminProducts() {
   // Form modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
+  const [editProductId, setEditProductId] = useState(null);
 
   // Form fields
   const [title, setTitle] = useState("");
@@ -123,6 +124,7 @@ export default function AdminProducts() {
 
   const openAddModal = () => {
     setEditIndex(null);
+    setEditProductId(null);
     setTitle("");
     setSku("");
     setPrice("");
@@ -148,6 +150,7 @@ export default function AdminProducts() {
 
   const openEditModal = (index, product) => {
     setEditIndex(index);
+    setEditProductId(product.id || null);
     setTitle(product.title || "");
     setSku(product.sku || "");
     setPrice(product.price || "");
@@ -400,6 +403,7 @@ export default function AdminProducts() {
 
     const body = {
       product: {
+        ...(editProductId ? { id: editProductId } : {}),
         title,
         sku,
         price,
