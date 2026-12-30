@@ -194,8 +194,8 @@ export default function AdminLayout({ children }) {
       background: "#0a0a0a",
       color: "#f5f5f5",
       fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-      maxWidth: "100vw",
-      overflowX: "auto",
+      maxWidth: "100%",
+      overflowX: "clip",
     }}>
       <Head>
         <meta name="robots" content="noindex, nofollow" />

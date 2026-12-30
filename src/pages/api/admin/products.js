@@ -146,6 +146,15 @@ export default async function handler(req, res) {
             : [],
           status: product.status === "draft" ? "draft" : "active",
           gmcEnabled: product.gmcEnabled === true,
+          linkedArticleCategories: Array.isArray(product.linkedArticleCategories)
+            ? Array.from(
+                new Set(
+                  product.linkedArticleCategories
+                    .map((c) => String(c || "").trim())
+                    .filter(Boolean)
+                )
+              )
+            : [],
           createdAt: now,
           updatedAt: now,
           ...(product.details && typeof product.details === "object"
@@ -211,6 +220,17 @@ export default async function handler(req, res) {
           gmcEnabled: product.gmcEnabled !== undefined
             ? Boolean(product.gmcEnabled)
             : existing.gmcEnabled === true,
+          linkedArticleCategories: product.linkedArticleCategories !== undefined
+            ? (Array.isArray(product.linkedArticleCategories)
+                ? Array.from(
+                    new Set(
+                      product.linkedArticleCategories
+                        .map((c) => String(c || "").trim())
+                        .filter(Boolean)
+                    )
+                  )
+                : [])
+            : (Array.isArray(existing.linkedArticleCategories) ? existing.linkedArticleCategories : []),
           createdAt: existing.createdAt || now,
           updatedAt: now,
           ...(product.details && typeof product.details === "object"

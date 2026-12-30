@@ -70,6 +70,7 @@ export default function WholesaleAnnouncementBar() {
           cursor: pointer;
           font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
           overflow: hidden;
+          transform: translateZ(0);
           transition: background 0.18s ease;
         }
         .hbs-announcement-bar:hover {

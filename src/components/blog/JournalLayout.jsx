@@ -19,6 +19,7 @@ export default function JournalLayout({
     <div
       style={{
         minHeight: "100vh",
+        paddingTop: "var(--hbs-top-bar-offset, 28px)",
         background: isDark ? "#0d0d11" : "#faf7f2",
         color: isDark ? "#f4f1ea" : "#1f1812",
         transition: "background 0.25s ease, color 0.25s ease",
@@ -29,11 +30,13 @@ export default function JournalLayout({
       <header
         style={{
           position: "sticky",
-          top: 0,
+          top: "var(--hbs-top-bar-offset, 28px)",
           zIndex: 50,
-          background: isDark ? "rgba(13, 13, 17, 0.92)" : "rgba(250, 247, 242, 0.92)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
+          background: isDark ? "rgba(13, 13, 17, 0.94)" : "rgba(250, 247, 242, 0.94)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          transform: "translateZ(0)",
+          willChange: "transform",
           borderBottom: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(59, 35, 20, 0.1)",
         }}
       >
@@ -197,7 +200,7 @@ export default function JournalLayout({
         style={{
           maxWidth: wide ? "1320px" : "1140px",
           margin: "0 auto",
-          padding: "36px 20px 72px",
+          padding: "44px 20px 72px",
         }}
       >
         {children}

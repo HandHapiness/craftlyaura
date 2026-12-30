@@ -3,7 +3,7 @@ import React from "react";
 import Head from "next/head";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowLeft, ArrowRight, ChefHat, Clock, Layers, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChefHat, Clock, Users } from "lucide-react";
 import JournalLayout from "@/components/blog/JournalLayout";
 import { useStorefront } from "@/context/StorefrontContext";
 import { getArticlesLive, getRelatedProductsForArticle } from "@/lib/articlesStore";
@@ -51,7 +51,7 @@ export async function getServerSideProps({ params }) {
   }
 
   const article = articles[index];
-  const { items: relatedProducts, matchType } = getRelatedProductsForArticle(article, products, 16);
+  const { items: relatedProducts } = getRelatedProductsForArticle(article, products, 16);
 
   const prevArticle = index > 0 ? articles[index - 1] : null;
   const nextArticle = index < articles.length - 1 ? articles[index + 1] : null;
@@ -63,7 +63,6 @@ export async function getServerSideProps({ params }) {
     props: {
       article: JSON.parse(JSON.stringify(article)),
       relatedProducts: JSON.parse(JSON.stringify(relatedProducts)),
-      matchType,
       prevArticle: prevArticle
         ? { slug: prevArticle.slug, title: prevArticle.title, section: prevArticle.section }
         : null,
@@ -84,7 +83,6 @@ export async function getServerSideProps({ params }) {
 export default function BlogArticlePage({
   article,
   relatedProducts = [],
-  matchType = "category",
   prevArticle = null,
   nextArticle = null,
   sameSection = [],
@@ -135,6 +133,8 @@ export default function BlogArticlePage({
       : {}),
   };
 
+  const hasRelatedProducts = Array.isArray(relatedProducts) && relatedProducts.length > 0;
+
   return (
     <JournalLayout backHref="/blog" backLabel="All Journal Chapters" wide>
       <Head>
@@ -149,7 +149,7 @@ export default function BlogArticlePage({
         />
       </Head>
 
-      <div className="article-split-layout">
+      <div className={hasRelatedProducts ? "article-split-layout" : "article-single-layout"}>
         {/* LEFT COLUMN: Editorial Story, Craft & Recipe */}
         <article style={{ minWidth: 0 }}>
           {/* Breadcrumb & Meta */}
@@ -222,12 +222,6 @@ export default function BlogArticlePage({
               <Clock size={13} />
               {article.readTime || "5 min read"}
             </span>
-            {Array.isArray(article.relatedCategories) && article.relatedCategories.length > 0 && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", color: accentColor }}>
-                <Layers size={13} />
-                Linked Category: {article.relatedCategories.join(", ")}
-              </span>
-            )}
           </div>
 
           {/* Cover Media */}
@@ -601,7 +595,7 @@ export default function BlogArticlePage({
                       <img
                         src={rel.coverImage || "/images/blog/moroccan-cuisine.jpg"}
                         alt={rel.title}
-                        loading="lazy"
+                        decoding="async"
                         style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                       />
                     </div>
@@ -616,14 +610,15 @@ export default function BlogArticlePage({
           )}
         </article>
 
-        {/* RIGHT COLUMN: Interactive 3D Product Grid (Moroccan Kitchen & Related Pieces) */}
-        <div className="article-sidebar-col">
-          <ArticleProducts3DSidebar
-            products={relatedProducts}
-            matchType={matchType}
-            relatedCategories={article.relatedCategories || []}
-          />
-        </div>
+        {/* RIGHT COLUMN: Rendered ONLY when products are linked to this article's category */}
+        {hasRelatedProducts && (
+          <div className="article-sidebar-col">
+            <ArticleProducts3DSidebar
+              products={relatedProducts}
+              articleSection={article.section}
+            />
+          </div>
+        )}
       </div>
 
       <style jsx>{`
@@ -632,6 +627,10 @@ export default function BlogArticlePage({
           grid-template-columns: minmax(0, 1fr) 410px;
           gap: 34px;
           align-items: start;
+        }
+        .article-single-layout {
+          max-width: 820px;
+          margin: 0 auto;
         }
         @media (max-width: 1024px) {
           .article-split-layout {

@@ -122,9 +122,11 @@ export default function PolicyLayout({ title, subtitle, lastUpdated, children })
             position: "sticky",
             top: "var(--hbs-top-bar-offset, 28px)",
             zIndex: 30,
-            background: isDark ? "rgba(16, 16, 20, 0.88)" : "rgba(250, 250, 250, 0.85)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
+            background: isDark ? "rgba(16, 16, 20, 0.92)" : "rgba(250, 250, 250, 0.92)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
+            transform: "translateZ(0)",
+            willChange: "transform",
             borderBottom: isDark ? "1px solid rgba(255, 255, 255, 0.08)" : "1px solid rgba(0, 0, 0, 0.07)",
           }}
         >

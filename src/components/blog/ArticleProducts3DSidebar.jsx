@@ -140,8 +140,7 @@ function SidebarScene({ items, selectedIndex, onSelect, targetScrollRef }) {
 
 export default function ArticleProducts3DSidebar({
   products = [],
-  matchType = "category",
-  relatedCategories = [],
+  articleSection = "",
 }) {
   const { isDark, formatUsd } = useStorefront();
   const { addToCart, setCartDrawerOpen } = useCustomer();
@@ -160,23 +159,7 @@ export default function ArticleProducts3DSidebar({
   const safeIdx = selectedIndex < items.length ? selectedIndex : 0;
   const activeProduct = items[safeIdx] || null;
 
-  const isKitchenArticle = relatedCategories.some((c) =>
-    String(c || "").toLowerCase().includes("kitchen")
-  );
-
-  const headerLabel =
-    matchType === "category"
-      ? relatedCategories[0] || "Featured Pieces"
-      : isKitchenArticle
-      ? "Moroccan Kitchen Collection"
-      : "Artisan Studio Selection";
-
-  const subNote =
-    matchType === "category"
-      ? "Interactive 3D showcase · Click or drag any piece"
-      : isKitchenArticle
-      ? "Curated studio crafts · Items tagged Moroccan Kitchen appear here automatically"
-      : "Interactive 3D showcase · Click or drag to inspect";
+  const headerLabel = String(articleSection || "").trim() || "Related Products";
 
   const handleSelect = (idx) => {
     setSelectedIndex(idx);
@@ -208,10 +191,10 @@ export default function ArticleProducts3DSidebar({
 
   return (
     <aside
-      aria-label="Interactive 3D Related Products"
+      aria-label="Related Products"
       style={{
         position: "sticky",
-        top: "82px",
+        top: "calc(var(--hbs-top-bar-offset, 28px) + 76px)",
         borderRadius: "16px",
         border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(59,35,20,0.12)",
         background: isDark ? "#141419" : "#ffffff",
@@ -221,10 +204,10 @@ export default function ArticleProducts3DSidebar({
           : "0 14px 36px rgba(44,26,14,0.08)",
       }}
     >
-      {/* Header */}
+      {/* Minimal Header */}
       <div
         style={{
-          padding: "14px 16px",
+          padding: "12px 16px",
           borderBottom: isDark ? "1px solid rgba(255,255,255,0.08)" : "1px solid rgba(59,35,20,0.08)",
           display: "flex",
           alignItems: "center",
@@ -232,31 +215,20 @@ export default function ArticleProducts3DSidebar({
           gap: "10px",
         }}
       >
-        <div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              fontSize: "11px",
-              fontWeight: "700",
-              textTransform: "uppercase",
-              letterSpacing: "0.09em",
-              color: isDark ? "#d6b89c" : "#8b5a2b",
-            }}
-          >
-            <Box size={13} />
-            <span>3D Shop · {headerLabel}</span>
-          </div>
-          <p
-            style={{
-              margin: "3px 0 0",
-              fontSize: "11.5px",
-              color: isDark ? "#9f998e" : "#736357",
-            }}
-          >
-            {subNote}
-          </p>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            fontSize: "11.5px",
+            fontWeight: "700",
+            textTransform: "uppercase",
+            letterSpacing: "0.08em",
+            color: isDark ? "#d6b89c" : "#8b5a2b",
+          }}
+        >
+          <Box size={13} />
+          <span>{headerLabel}</span>
         </div>
 
         <span
@@ -265,12 +237,12 @@ export default function ArticleProducts3DSidebar({
             fontWeight: "600",
             color: isDark ? "#d4d4d8" : "#3b2314",
             background: isDark ? "rgba(255,255,255,0.08)" : "rgba(59,35,20,0.06)",
-            padding: "4px 8px",
+            padding: "3px 8px",
             borderRadius: "6px",
             whiteSpace: "nowrap",
           }}
         >
-          {items.length} pcs
+          {items.length}
         </span>
       </div>
 

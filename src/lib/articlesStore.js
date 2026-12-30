@@ -2,7 +2,6 @@
 // Server-only persistence & relationship matcher for CraftlyAura Editorial Journal.
 import path from "path";
 import { INITIAL_ARTICLES, ARTICLE_SECTIONS } from "./initialArticles";
-import { getCategoryMetaByBrandOrName, matchesProductCategory } from "./catalogCategories";
 import { readTextWithFallback, statWithFallback, writeTextWithFallback } from "./localStoreFallback";
 
 export { ARTICLE_SECTIONS };
@@ -246,11 +245,10 @@ export async function saveArticlesLive(articlesList, commitMessage = "Update jou
 }
 
 /**
- * Resolve products linked to an article for the interactive right-hand 3D product grid:
- * 1) Explicit product IDs / SKUs pinned on the article
- * 2) Products whose category matches article.relatedCategories (e.g. Moroccan Kitchen)
- * 3) If no direct category products exist yet, keyword matches across title/description
- * 4) If still empty, curated active workshop items as a graceful showcase fallback
+ * Resolve products explicitly linked to an article:
+ * 1) Explicit product IDs / SKUs pinned on the article (article.relatedProductIds)
+ * 2) Products whose linkedArticleCategories array includes the article's section/category
+ * Returns empty items when no products have been linked to this article category.
  */
 export function getRelatedProductsForArticle(article, allProducts = [], limit = 16) {
   const active = (Array.isArray(allProducts) ? allProducts : []).filter(
@@ -269,7 +267,7 @@ export function getRelatedProductsForArticle(article, allProducts = [], limit = 
     picked.push(p);
   };
 
-  // 1. Explicit SKUs / IDs
+  // 1. Explicit SKUs / IDs pinned directly on the article
   const pinnedIds = new Set(
     (article.relatedProductIds || []).map((v) => String(v).trim().toLowerCase()).filter(Boolean)
   );
@@ -283,14 +281,12 @@ export function getRelatedProductsForArticle(article, allProducts = [], limit = 
     }
   }
 
-  // 2. Category match (e.g. every product in Moroccan Kitchen appears automatically beside kitchen/cuisine articles)
-  const relCats = (article.relatedCategories || [])
-    .map((raw) => getCategoryMetaByBrandOrName(raw) || { brand: raw, name: raw, aliases: [] })
-    .filter(Boolean);
-
-  if (relCats.length > 0) {
+  // 2. Products explicitly linked to this article's category (section)
+  const articleSectionClean = String(article.section || "").trim().toLowerCase();
+  if (articleSectionClean) {
     for (const p of active) {
-      if (relCats.some((catDef) => matchesProductCategory(p, catDef))) {
+      const linked = Array.isArray(p.linkedArticleCategories) ? p.linkedArticleCategories : [];
+      if (linked.some((cat) => String(cat || "").trim().toLowerCase() === articleSectionClean)) {
         pushItem(p);
       }
     }
@@ -300,21 +296,5 @@ export function getRelatedProductsForArticle(article, allProducts = [], limit = 
     return { items: picked.slice(0, limit), matchType: "category" };
   }
 
-  // 3. Keyword match fallback while category items are still being populated
-  const kws = (article.relatedKeywords || []).map((k) => String(k).toLowerCase()).filter(Boolean);
-  if (kws.length > 0) {
-    for (const p of active) {
-      const hay = `${p.title || ""} ${p.description || ""} ${p.brand || ""}`.toLowerCase();
-      if (kws.some((kw) => hay.includes(kw))) {
-        pushItem(p);
-      }
-    }
-  }
-
-  if (picked.length > 0) {
-    return { items: picked.slice(0, limit), matchType: "keyword" };
-  }
-
-  // 4. Graceful studio fallback
-  return { items: active.slice(0, Math.min(8, limit)), matchType: "featured" };
+  return { items: [], matchType: "none" };
 }

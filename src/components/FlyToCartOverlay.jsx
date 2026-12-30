@@ -103,6 +103,8 @@ export default function FlyToCartOverlay() {
     };
   }, []);
 
+  if (flights.length === 0) return null;
+
   return (
     <div
       aria-hidden="true"

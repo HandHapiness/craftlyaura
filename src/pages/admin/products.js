@@ -17,6 +17,7 @@ import {
   getCategoryCounts,
   matchesProductCategory,
 } from "@/lib/catalogCategories";
+import { ARTICLE_SECTIONS } from "@/lib/initialArticles";
 
 export default function AdminProducts() {
   const router = useRouter();
@@ -58,6 +59,8 @@ export default function AdminProducts() {
   const [hasPersonalization, setHasPersonalization] = useState(false);
   const [personalizationPrompt, setPersonalizationPrompt] = useState("");
   const [gmcEnabled, setGmcEnabled] = useState(false);
+  const [linkedArticleCategories, setLinkedArticleCategories] = useState([]);
+  const [articleCategoriesList, setArticleCategoriesList] = useState(() => [...ARTICLE_SECTIONS]);
   const [socialPosting, setSocialPosting] = useState("");
   const [categories, setCategories] = useState(() => mergeAdminCategories([]));
 
@@ -114,6 +117,24 @@ export default function AdminProducts() {
         }
       })
       .catch(() => {});
+
+    const token = localStorage.getItem("admin_token");
+    if (token) {
+      fetch("/api/admin/articles", {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: "no-store",
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const arts = Array.isArray(data?.articles) ? data.articles : [];
+          const customSections = arts
+            .map((a) => String(a?.section || "").trim())
+            .filter(Boolean);
+          const merged = Array.from(new Set([...ARTICLE_SECTIONS, ...customSections]));
+          if (merged.length > 0) setArticleCategoriesList(merged);
+        })
+        .catch(() => {});
+    }
   }, []);
 
   useEffect(() => {
@@ -143,6 +164,7 @@ export default function AdminProducts() {
     setHasPersonalization(false);
     setPersonalizationPrompt("");
     setGmcEnabled(false);
+    setLinkedArticleCategories([]);
     setFormError("");
     setFormSuccess("");
     setIsModalOpen(true);
@@ -174,6 +196,11 @@ export default function AdminProducts() {
     setHasPersonalization(Boolean(v.hasPersonalization));
     setPersonalizationPrompt(v.personalizationPrompt || "");
     setGmcEnabled(product.gmcEnabled === true);
+    setLinkedArticleCategories(
+      Array.isArray(product.linkedArticleCategories)
+        ? product.linkedArticleCategories.map((c) => String(c || "").trim()).filter(Boolean)
+        : []
+    );
     setFormError("");
     setFormSuccess("");
     setIsModalOpen(true);
@@ -416,6 +443,7 @@ export default function AdminProducts() {
         description,
         gallery,
         gmcEnabled: Boolean(gmcEnabled),
+        linkedArticleCategories,
         variations: variationsPayload,
         ...(detailsEntries.length > 0 ? { details: detailsObj } : {}),
       },
@@ -2146,6 +2174,69 @@ export default function AdminProducts() {
                       style={{ ...inputStyle, padding: "7px 10px", fontSize: "12.5px" }}
                     />
                   )}
+                </div>
+
+                {/* Linked to Article Categories */}
+                <div style={{
+                  marginTop: "14px",
+                  padding: "12px 14px",
+                  borderRadius: "10px",
+                  background: "rgba(214,184,156,0.06)",
+                  border: "1px solid rgba(214,184,156,0.22)",
+                  display: "grid",
+                  gap: "10px",
+                }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                    <span style={{ fontSize: "12.5px", fontWeight: "700", color: "#e9d5c0" }}>
+                      Linked to Article Category(ies)
+                    </span>
+                    <span style={{ fontSize: "11px", color: "#a1a1aa" }}>
+                      {linkedArticleCategories.length > 0
+                        ? `${linkedArticleCategories.length} selected`
+                        : "None"}
+                    </span>
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                    {articleCategoriesList.map((sec) => {
+                      const isChecked = linkedArticleCategories.some(
+                        (c) => c.toLowerCase() === sec.toLowerCase()
+                      );
+                      return (
+                        <label
+                          key={sec}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "6px",
+                            padding: "6px 11px",
+                            borderRadius: "8px",
+                            fontSize: "12px",
+                            fontWeight: isChecked ? "600" : "500",
+                            color: isChecked ? "#f8f3ed" : "#d4d4d8",
+                            background: isChecked ? "rgba(168,85,247,0.24)" : "rgba(255,255,255,0.05)",
+                            border: isChecked
+                              ? "1px solid rgba(168,85,247,0.55)"
+                              : "1px solid rgba(255,255,255,0.12)",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => {
+                              setLinkedArticleCategories((prev) =>
+                                isChecked
+                                  ? prev.filter((c) => c.toLowerCase() !== sec.toLowerCase())
+                                  : [...prev, sec]
+                              );
+                            }}
+                            style={{ accentColor: "#a855f7", width: "14px", height: "14px" }}
+                          />
+                          <span>{sec}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Google Merchant Center & Manual Social Posting */}

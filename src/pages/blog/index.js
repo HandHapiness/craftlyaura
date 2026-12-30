@@ -487,7 +487,7 @@ export default function BlogJournalIndex({
                       <img
                         src={art.coverImage || "/images/blog/moroccan-crafts.jpg"}
                         alt={art.title}
-                        loading="lazy"
+                        decoding="async"
                         style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                       />
                     </div>
